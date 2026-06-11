@@ -360,7 +360,7 @@ Validation notes:
 - You can run backend syntax checks with `python -m py_compile` on changed backend modules.
 
 ---
-
+<!--
 ## Documentation Index
 
 - `documentation/PROJECT_SUMMARY.md`
