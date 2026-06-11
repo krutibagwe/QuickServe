@@ -1,0 +1,439 @@
+version: "3.1"
+nlu:
+
+# =========================
+# GREET
+# =========================
+- intent: greet
+  examples: |
+    - hey there
+    - what's up
+    - howdy
+    - hiya
+    - good evening
+    - yo what's good
+    - hey hey
+    - hi hi
+    - greetings friend
+    - hello hello
+    - good evening, hope you're open
+    - hello, I'm back again
+    - oh finally someone's here, hello
+    - hey I just walked in
+    - good afternoon, is anyone taking orders?
+    - hi, is this place still serving?
+    - hello, I've been waiting outside for ten minutes
+    - hey, my friend recommended this place
+    - oh great you're open, hi
+    - hello, first time ordering here
+    - hi there, is the kitchen still running?
+    - evening, just got off work and I'm starving
+    - hey, I called earlier about an order
+    - oh hello, the queue was so long outside
+    - hi, is this the right counter for takeaway?
+    - good evening, I came all the way from the other side of town
+    - hey, my office colleagues sent me to order for them
+    - hello, is this where I place a dine-in order?
+    - hi, I saw your advertisement on the bus stop
+    - just walked past and the smell pulled me in, hello
+    - hi, the security guard outside told me you're still open
+    - good evening, I've been craving this place all week
+    - hey, the parking was a nightmare but I made it
+    - hello, my neighbor keeps talking about this place
+    - hi, I'm the one who called five minutes ago
+    - evening, finally found this place after three wrong turns
+    - hey, I saw the rating online and had to come
+    - good afternoon, I rushed here during my lunch break
+    - hi, I came straight from the railway station
+    - hello, my daughter has been begging me to bring her here
+
+# =========================
+# GOODBYE
+# =========================
+- intent: goodbye
+  examples: |
+    - catch you later
+    - gotta bounce
+    - I'm outta here
+    - peace out
+    - until next time
+    - that's a wrap
+    - I'm all done here
+    - signing off
+    - done for today
+    - talk soon
+    - okay bye thanks
+    - alright that's it from me
+    - cool, I'm done here
+    - thanks, bye for now
+    - alright I need to catch my train, bye
+    - okay I'm leaving now, thanks for the help
+    - that's all from my side, goodbye
+    - my cab is here, gotta go
+    - perfect, I'll pick it up later, bye
+    - okay wrapping up, have a good night
+    - I think we're done here, see you tomorrow
+    - thanks a lot, heading out now
+    - okay I'll come back during lunch, bye
+    - my break is over, need to rush back
+    - that's everything, I'll leave now
+    - alright my auto is waiting, goodbye
+    - okay done for now, shutting off
+    - thanks for your patience, see you next weekend
+    - I'm sorted, catch you on the next craving
+    - the food better be as good as the service, bye
+    - my uber pool is about to leave, gotta run
+    - the wife is calling, I better head out now
+    - okay I need to get back to the office before my manager notices
+    - that'll do, see you after payday
+    - I'll be back when the cricket match starts, bye
+    - thanks a ton, rushing to catch the metro
+    - my auto meter is running, better leave now
+    - alright I'll swing by again this weekend, take care
+    - okay that's sorted, heading to the parking lot
+    - cheers, I'll tell my friends about this place
+
+# =========================
+# AFFIRM
+# =========================
+- intent: affirm
+  examples: |
+    - for sure
+    - that's right
+    - you bet
+    - uh huh
+    - correct answer
+    - that's accurate
+    - spot on
+    - bingo
+    - nailed it
+    - yes sir
+    - yes please
+    - yeah go ahead
+    - yup that's fine
+    - perfect do it
+    - okay correct
+    - hundred percent yes
+    - absolutely, go ahead and place it
+    - that's exactly what I wanted
+    - confirmed, no changes needed
+    - yes that looks right to me
+    - totally, finalize it
+    - yep, same as what I said
+    - couldn't be more correct
+    - that's spot on, proceed
+    - yes yes, just the way I want it
+    - affirmative, lock it in
+    - oh yes that's the one
+    - right right, that's my order
+    - perfect, you got it exactly
+    - yes, I double checked, it's correct
+    - that matches what I asked for
+    - no complaints, looks good
+    - exactly as I described it
+    - nothing to change, it's perfect
+    - you understood me correctly
+    - seal it, that's final
+    - dead on, proceed with that
+    - looks like we're on the same page
+    - that's the exact combination I need
+    - all good from my end, carry on
+
+# =========================
+# DENY
+# =========================
+- intent: deny
+  examples: |
+    - not quite
+    - that's incorrect
+    - you're mistaken
+    - off target
+    - not what I meant
+    - try again
+    - that ain't it
+    - way off
+    - far from it
+    - no no that's wrong
+    - nope not that one
+    - I didn't say that
+    - hold on that's completely wrong
+    - I never asked for that in the first place
+    - where did that come from, I didn't mention it
+    - no no no, you misheard me
+    - that's the opposite of what I wanted
+    - wait what, I didn't confirm anything
+    - absolutely not, go back and check
+    - wrong item entirely
+    - I said something very different from that
+    - are you sure? because I didn't say that
+    - please recheck, that's not what I told you
+    - no, I think there's been a misunderstanding
+    - that doesn't match what I told you at all
+    - I'm pretty sure I never mentioned that
+    - negative, listen again carefully
+    - you've got the wrong person maybe
+    - that's someone else's order, not mine
+    - I don't recognize any of that
+    - we're not on the same page at all
+    - you must be confusing me with another customer
+    - hold on, let me repeat myself because that was wrong
+    - I would never order that, you got it mixed up
+    - that's a complete misread of what I said
+    - no chance, I was very clear about what I wanted
+    - did you hear someone else? because I said nothing like that
+    - I literally said the opposite of that
+    - that bears no resemblance to my request
+    - you need to start over because none of that is right
+
+# =========================
+# ADD ITEM
+# =========================
+- intent: add_item
+  examples: |
+    - gimme [one](quantity) [Zinger Burger](item_name)
+    - hook me up with [Hot & Crispy Chicken](item_name)
+    - let me get [two](quantity) [Tower Burger](item_name)
+    - throw in [Popcorn Chicken](item_name) please
+    - slide me [three](quantity) [Regular Fries](item_name)
+    - load up [two](quantity) [Coca Cola](item_name)
+    - set me up with [Zinger Combo](item_name)
+    - get [Family Bucket](item_name) going
+    - add [one](quantity) [Zinger Burger](item_name) and [one](quantity) [Pepsi](item_name)
+    - give me [two](quantity) [Mighty Zinger](item_name) and [Large Fries](item_name)
+    - add [three](quantity) [Hot & Crispy Chicken](item_name) and [one](quantity) [Coca Cola](item_name)
+    - I want [one](quantity) [Classic Chicken Burger](item_name), actually make that [two](quantity)
+    - add [one](quantity) [Tower Burger](item_name) with [Regular Fries](item_name)
+    - put [two](quantity) [Pepsi](item_name) and [one](quantity) [Ice Cream Sundae](item_name)
+    - add [one](quantity) [Original Recipe Chicken](item_name)
+    - add [two](quantity) [Chocolate Lava Cake](item_name) quickly
+    - I need [one](quantity) [Zinger Combo](item_name) and [two](quantity) [Coca Cola](item_name)
+    - okay fine add [three](quantity) [Regular Fries](item_name)
+    - put [one](quantity) [Family Bucket](item_name) and [four](quantity) [Pepsi](item_name) for the family
+    - it's chilly and raining, add [two](quantity) [Hot & Crispy Chicken](item_name)
+    - the kids are screaming for [two](quantity) [Ice Cream Sundae](item_name) and [one](quantity) [Popcorn Chicken](item_name)
+    - ordering for the entire office, add [five](quantity) [Zinger Burger](item_name) and [five](quantity) [Coca Cola](item_name)
+    - salary just hit, treat me with [one](quantity) [Tower Burger](item_name) and [one](quantity) [Chocolate Lava Cake](item_name)
+    - I'm famished, start with [three](quantity) [Mighty Zinger](item_name)
+    - my cousin wants [one](quantity) [Classic Chicken Burger](item_name) and I'll take [one](quantity) [Zinger Combo](item_name)
+    - house party tonight, put [two](quantity) [Family Bucket](item_name) and [six](quantity) [Pepsi](item_name)
+    - almost forgot, add [one](quantity) [Coleslaw](item_name) as well
+    - oh wait also need [one](quantity) [Large Fries](item_name) on the side
+    - match night, get me [one](quantity) [Popcorn Chicken](item_name) and [two](quantity) [Coca Cola](item_name)
+    - it's my birthday so add [three](quantity) [Chocolate Lava Cake](item_name) for the table
+    - my roommate just texted, throw in [one](quantity) [Tower Burger](item_name) for him too
+    - skipped the canteen today, I need [two](quantity) [Zinger Burger](item_name) right now
+    - the weather is making me crave fried stuff, get [four](quantity) [Hot & Crispy Chicken](item_name)
+    - festive mood so add [one](quantity) [Family Bucket](item_name) and [three](quantity) [Regular Fries](item_name)
+    - my train is in thirty minutes, quickly add [one](quantity) [Zinger Combo](item_name)
+    - I promised the kids [two](quantity) [Ice Cream Sundae](item_name) if they behaved
+    - the whole building is ordering, put [ten](quantity) [Zinger Burger](item_name)
+    - I have guests coming over, add [one](quantity) [Family Bucket](item_name) and [four](quantity) [Mountain Dew](item_name)
+    - late night study session, add [two](quantity) [Popcorn Chicken](item_name) and [three](quantity) [Pepsi](item_name)
+    - the power cut is boring, at least feed me [one](quantity) [Mighty Zinger](item_name) and [one](quantity) [Large Fries](item_name)
+
+# =========================
+# REMOVE ITEM
+# =========================
+- intent: remove_item
+  examples: |
+    - scratch [Zinger Burger](item_name) off
+    - ditch the [Regular Fries](item_name)
+    - lose the [Pepsi](item_name)
+    - axe [Tower Burger](item_name)
+    - nix the [Coleslaw](item_name)
+    - remove [one](quantity) [Pepsi](item_name)
+    - take out [two](quantity) [Regular Fries](item_name)
+    - actually remove [Zinger Combo](item_name)
+    - cancel the [Popcorn Chicken](item_name) from my order
+    - delete [Chocolate Lava Cake](item_name)
+    - remove [Ice Cream Sundae](item_name), I don't want it
+    - drop [Family Bucket](item_name)
+    - take off [Mighty Zinger](item_name) from the order
+    - my friend just cancelled on me so remove [one](quantity) [Zinger Burger](item_name)
+    - I just realized I'm on a diet, take out the [Chocolate Lava Cake](item_name)
+    - that [Large Fries](item_name) was a mistake, please remove it
+    - I checked my wallet and I'm short on cash, remove [Tower Burger](item_name)
+    - the doctor told me no cold drinks, get rid of [Coca Cola](item_name)
+    - my mother just called and said she cooked, remove [Popcorn Chicken](item_name)
+    - on second thought I don't need the [Coleslaw](item_name)
+    - wait I already ate before coming, remove [one](quantity) [Mighty Zinger](item_name)
+    - my colleague backed out, so remove [two](quantity) [Pepsi](item_name)
+    - honestly the [Ice Cream Sundae](item_name) was an impulse decision, take it off
+    - I overordered, remove the [Family Bucket](item_name) for now
+    - turns out I'm lactose intolerant, remove the [Ice Cream Sundae](item_name)
+    - that [Original Recipe Chicken](item_name) shouldn't be there, remove it
+    - the traffic is bad so my friends won't make it, pull out [two](quantity) [Zinger Burger](item_name)
+    - my expenses this month are insane, cut the [Tower Burger](item_name)
+    - I just saw the calories, remove [Chocolate Lava Cake](item_name) immediately
+    - the sugar is too much for me, take off [Mountain Dew](item_name)
+    - that [Classic Chicken Burger](item_name) was for someone who just left, remove it
+    - I miscounted the people, remove [one](quantity) [Hot & Crispy Chicken](item_name)
+    - the meeting got cancelled so pull [three](quantity) [Coca Cola](item_name) off
+    - strike [Zinger Combo](item_name) from the list, I'll get it next time
+    - I was daydreaming when I said [Popcorn Chicken](item_name), remove that
+
+# =========================
+# MODIFY ITEM
+# =========================
+- intent: update_item
+  examples: |
+    - bump [Regular Fries](item_name) to [large](size)
+    - switch [Pepsi](item_name) to [small](size)
+    - crank [Zinger Burger](item_name) up to [two](quantity)
+    - dial [Hot & Crispy Chicken](item_name) to [extra spicy](modifier)
+    - tweak [Tower Burger](item_name) with [no onions](modifier)
+    - actually make the [Zinger Burger](item_name) [large](size)
+    - change [Pepsi](item_name) to [large](size)
+    - increase [Popcorn Chicken](item_name) to [three](quantity)
+    - reduce [Coca Cola](item_name) to [one](quantity)
+    - wait change [Regular Fries](item_name) to [small](size)
+    - make [Original Recipe Chicken](item_name) [less spicy](modifier)
+    - change quantity of [Mighty Zinger](item_name) to [four](quantity)
+    - make [Tower Combo](item_name) [medium spicy](modifier)
+    - scale down [Large Fries](item_name) to [regular](size)
+    - add [extra cheese](modifier) to [Zinger Burger](item_name)
+    - my grandmother can't handle heat so make [Hot & Crispy Chicken](item_name) [not spicy at all](modifier)
+    - I'm sharing with my younger brother so increase [Popcorn Chicken](item_name) to [two](quantity)
+    - the summer heat is killing me, make the [Pepsi](item_name) [large](size) please
+    - I changed my mind about the portion, make [Regular Fries](item_name) [medium](size)
+    - my sister wants [no mayonnaise](modifier) in her [Tower Burger](item_name)
+    - we need more food, bump [Classic Chicken Burger](item_name) to [three](quantity)
+    - the group grew so change [Coca Cola](item_name) to [six](quantity)
+    - can you put [extra crispy](modifier) on the [Original Recipe Chicken](item_name)
+    - I have a function later so make [Zinger Burger](item_name) [no garlic](modifier)
+    - it's scorching out there, make [Coca Cola](item_name) [large](size)
+    - my friend has an allergy, put [no nuts](modifier) on the [Chocolate Lava Cake](item_name)
+    - I underestimated my hunger, change [Mighty Zinger](item_name) to [three](quantity)
+    - the office air conditioning broke, make [Pepsi](item_name) quantity [four](quantity)
+    - I want my [Zinger Combo](item_name) to be [extra spicy](modifier), I love the burn
+    - one of my guests is vegetarian adjacent so make [Hot & Crispy Chicken](item_name) [mild](modifier)
+    - the portion looked small last time, make [Regular Fries](item_name) [extra large](size)
+    - I have acidity issues so make the [Zinger Burger](item_name) [no chili sauce](modifier)
+    - the client meeting just doubled in size, increase [Popcorn Chicken](item_name) to [five](quantity)
+    - my kid doesn't like spice at all, make [Classic Chicken Burger](item_name) [plain](modifier)
+    - I need it to be filling, make [Tower Burger](item_name) [large](size)
+    - swap out [Pepsi]{"entity": "item_name", "role": "from_item"} for [Mountain Dew]{"entity": "item_name", "role": "to_item"}
+    - trade [Regular Fries]{"entity": "item_name", "role": "from_item"} for [Coleslaw]{"entity": "item_name", "role": "to_item"}
+    - switch [Zinger Burger]{"entity": "item_name", "role": "from_item"} to [Tower Burger]{"entity": "item_name", "role": "to_item"}
+    - actually replace [Coca Cola]{"entity": "item_name", "role": "from_item"} with [Pepsi]{"entity": "item_name", "role": "to_item"}
+    - change [Mighty Zinger]{"entity": "item_name", "role": "from_item"} to [Classic Chicken Burger]{"entity": "item_name", "role": "to_item"}
+    - instead of [Hot & Crispy Chicken]{"entity": "item_name", "role": "from_item"} give me [Original Recipe Chicken]{"entity": "item_name", "role": "to_item"}
+    - take out [Ice Cream Sundae]{"entity": "item_name", "role": "from_item"} and put in [Chocolate Lava Cake]{"entity": "item_name", "role": "to_item"}
+    - swap [Tower Combo]{"entity": "item_name", "role": "from_item"} with [Zinger Combo]{"entity": "item_name", "role": "to_item"}
+    - my friend hates cola so swap [Coca Cola]{"entity": "item_name", "role": "from_item"} for [Mountain Dew]{"entity": "item_name", "role": "to_item"}
+    - on second thought give me [Tower Burger]{"entity": "item_name", "role": "to_item"} instead of the [Classic Chicken Burger]{"entity": "item_name", "role": "from_item"}
+    - I just remembered I had [Regular Fries]{"entity": "item_name", "role": "from_item"} yesterday, switch to [Coleslaw]{"entity": "item_name", "role": "to_item"}
+    - my colleague wants [Original Recipe Chicken]{"entity": "item_name", "role": "to_item"} not the [Hot & Crispy Chicken]{"entity": "item_name", "role": "from_item"} I ordered
+    - wait I always confuse these two, I meant [Zinger Combo]{"entity": "item_name", "role": "to_item"} not [Tower Combo]{"entity": "item_name", "role": "from_item"}
+    - I think [Popcorn Chicken]{"entity": "item_name", "role": "to_item"} would be better than [Regular Fries]{"entity": "item_name", "role": "from_item"} for the movie
+    - the kids changed their mind, replace [Ice Cream Sundae]{"entity": "item_name", "role": "from_item"} with [Chocolate Lava Cake]{"entity": "item_name", "role": "to_item"}
+    - I want to try something new today so swap [Zinger Burger]{"entity": "item_name", "role": "from_item"} with [Mighty Zinger]{"entity": "item_name", "role": "to_item"}
+    - my doctor said less sugar so change [Pepsi]{"entity": "item_name", "role": "from_item"} to [Mountain Dew]{"entity": "item_name", "role": "to_item"}
+    - actually I'd prefer [Family Bucket]{"entity": "item_name", "role": "to_item"} over the [Tower Combo]{"entity": "item_name", "role": "from_item"}
+    - my roommate texted saying he wants [Mighty Zinger]{"entity": "item_name", "role": "to_item"} not the [Zinger Burger]{"entity": "item_name", "role": "from_item"} I picked
+    - the weather changed my mood, replace [Ice Cream Sundae]{"entity": "item_name", "role": "from_item"} with [Hot & Crispy Chicken]{"entity": "item_name", "role": "to_item"}
+    - I saw someone else's order and now I want [Tower Burger]{"entity": "item_name", "role": "to_item"} instead of [Classic Chicken Burger]{"entity": "item_name", "role": "from_item"}
+    - my wife just called and said she wants [Original Recipe Chicken]{"entity": "item_name", "role": "to_item"} instead of [Popcorn Chicken]{"entity": "item_name", "role": "from_item"}
+    - the table next to us got [Family Bucket]{"entity": "item_name", "role": "to_item"} and it looks amazing, swap my [Tower Combo]{"entity": "item_name", "role": "from_item"} for that
+    - I Googled and apparently [Mighty Zinger]{"entity": "item_name", "role": "to_item"} is better than [Zinger Burger]{"entity": "item_name", "role": "from_item"}, change it
+    - my nutritionist would kill me for [Large Fries]{"entity": "item_name", "role": "from_item"}, replace with [Coleslaw]{"entity": "item_name", "role": "to_item"}
+
+# =========================
+# CLEAR ORDER
+# =========================
+- intent: clear_order
+  examples: |
+    - nuke my order
+    - wipe the slate clean
+    - trash everything I said
+    - start from zero
+    - reset to blank
+    - scrap the entire order
+    - empty out the whole cart
+    - start fresh from nothing
+    - okay scrap the whole thing
+    - I just realized I left my wallet at home, cancel the full order
+    - my plans changed completely, wipe the entire order
+    - forget everything I just said, start over
+    - I need to rethink this, clear the whole order
+    - everyone in my group changed their mind, void everything
+    - the budget doesn't allow this, scrap all of it
+    - I got confused between two restaurants, empty the entire cart
+    - my mother just cooked dinner, throw the whole order away
+    - look I messed up badly, just reset everything please
+    - too many changes already, let's begin from scratch
+    - this is getting too complicated, blank out the entire order
+    - I need a fresh start, destroy whatever I ordered so far
+    - I'm overthinking this, please just clear everything
+    - you know what, forget all of that completely
+    - the power went out at home so nobody's there to eat, cancel it all
+    - I just got a call that dinner plans shifted, wipe my entire order
+    - the boss said the party is off, liquidate the entire cart
+    - I was ordering for the wrong group chat, nuke the whole thing
+    - my card just got declined, void everything in one shot
+    - complete restart, pretend I never said anything
+    - I'm going to a different branch, obliterate this order
+    - the traffic is so bad I won't reach in time, demolish the full order
+    - we decided to cook at home instead, annihilate everything
+    - scratch all of it, I'll come back with a clearer head
+    - none of that final, blow away the entire order
+
+# =========================
+# ASK MENU
+# =========================
+- intent: ask_full_menu
+  examples: |
+    - what's cooking today
+    - run me through your options
+    - lay out the choices
+    - hit me with the menu
+    - break down the offerings
+    - what's available right now
+    - can you show the full menu
+    - what drinks do you have?
+    - tell me all the burger options
+    - what's today's special?
+    - do you have combo meals?
+    - I just moved to this neighborhood, what do you guys serve
+    - this is my first time here, walk me through everything
+    - I can't see the display board from here, tell me what you have
+    - what do you have for someone who doesn't eat too spicy
+    - list out everything under the chicken category
+    - what desserts can I choose from
+    - what do you have that goes well with cold weather
+    - I'm hosting a cricket watching party, what's on the menu for groups
+    - show me whatever you've got in the fries section
+    - is there anything new that wasn't on the menu last month
+    - what are the side dish options
+    - I'm curious what beverages you carry
+    - what can a college student on a budget get here
+    - what's the most filling thing you serve
+    - what's the crowd favorite here
+    - what do most people end up ordering
+    - what's your best seller
+    - what would you suggest for two people
+    - any good combo deals available?
+    - what should a first timer try?
+    - what's trending right now
+    - give me your top pick from the menu
+    - I just finished a twelve hour shift, what's heavy and satisfying on the menu
+    - what do people usually order when the weather is hot
+    - I've never been here before, what do the regulars swear by
+    - my friend said you have one standout item, which one is it
+    - what would impress someone on a first date from this menu
+    - what would you personally pick if you ate here
+    - what's worth every penny on this menu
+    - what's that one item people come from far away for
+    - I love spice, what's the most fiery option on the menu
+    - what's the safest choice for picky eaters
+    - something light for an evening snack, what do you have
+    - what item gets the most repeat orders
+    - what are the college crowd favorites
+    - if I could only pick one thing, what should it be
+    - I'm treating my parents, what's the premium option
+    - what's the go-to order when it's pouring outside
+    - I have a sweet tooth, what dessert is unmissable
+    - I've been here a hundred times, what's something different I should try
+    - what pairs well with a cold drink on a summer evening
+    - I have guests from out of town, what would make a good impression
+    - which combos give the best value for money

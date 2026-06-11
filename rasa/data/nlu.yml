@@ -1,0 +1,3408 @@
+version: "3.1"
+
+# =============================================================================
+# QuickServe NLU Training Data
+# Intent design philosophy:
+#   - Intents split by USER GOAL, not surface phrasing
+#   - Each intent has 15-30 examples covering paraphrase variety
+#   - Entities annotated inline using [value](entity) and [value](entity:role)
+#   - Lookup tables + synonyms defined at the bottom for robust matching
+# =============================================================================
+
+nlu:
+
+# ---------------------------------------------------------------------------
+# SOCIAL / CHITCHAT
+# ---------------------------------------------------------------------------
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good evening
+    - good afternoon
+    - howdy
+    - what's up
+    - hey there
+    - hi there
+    - hola
+    - yo
+    - sup
+    - heya
+    - hello there
+    - hi I'd like to order
+    - hey can I place an order
+    - hiii
+    - hellooo
+    - heyy there
+    - morning
+    - evening
+    - afternoon
+    - hiiiii
+    - helllo
+    - helo
+    - wassup
+    - whats up
+    - wazzup
+    - hey hey
+    - yo yo
+    - hi hi
+    - ello
+    - namaste
+    - hy
+    - hii there
+    - heyyy
+    - good day
+    - heyya
+    - yooo
+    - supp
+    - hiya
+    - hola amigo
+    - ola
+    - hii I want to order something
+    - hey I'm hungry
+    - hi I wanna eat
+    - hello I'm starving
+    - hey can you help me order
+    - hi there I need food
+    - yo can I get some food
+    - hey I'm here to order
+    - hi quick order please
+    - hello hungry person here
+    - heya need to place an order
+    - sup I want food
+    - hi I'm craving chicken
+    - hey there starving here
+    - hello I need something to eat
+    - yo hook me up with some food
+    - hey let's order
+    - hi help me order please
+    - hmm hi
+    - uh hello
+    - oh hey there
+    - umm hi
+    - wait hi
+    - oh hi
+    - uh helo
+    - hey uh can I order
+    - hi um I want food
+    - hello uh
+    - hey um yeah hi
+    - hi sorry to bother
+    - hello is anyone there
+    - hi can someone help
+    - hey excuse me
+    - hello hello
+    - anyone there hi
+    - hi I'm new here
+    - hey first time ordering
+    - hi can I order from here
+    - hello is this the ordering bot
+    - hey I need help ordering
+    - hi I want to place my first order
+    - hello I heard you have good food
+    - hey my friend recommended this
+    - hi I saw your menu online
+    - hello I want to try your food
+    - heyo
+    - yo yo yo
+    - hiii there
+    - hi friend
+    - hey buddy
+    - hello friend
+    - hey mate
+    - hi mate
+    - g'day
+    - good mornin
+    - gud morning
+    - gud evening
+    - gm
+    - ge
+    - ga
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - that's all thanks
+    - thanks bye
+    - have a good day
+    - I'll go now
+    - ok thanks bye
+    - cheers
+    - take care
+    - later
+    - see ya
+    - thank you goodbye
+    - all good bye
+    - I think that's everything bye
+    - byeee
+    - byee
+    - bai
+    - bbye
+    - good bye
+    - gotta go
+    - gotta run
+    - I'm out
+    - peace
+    - peace out
+    - cya
+    - c ya
+    - laters
+    - laterz
+    - ttyl
+    - tata
+    - ta ta
+    - catch you later
+    - until next time
+    - thanks that's it
+    - perfect thanks bye
+    - great thanks bye
+    - awesome thanks goodbye
+    - thanks a lot bye
+    - thank u bye
+    - thx bye
+    - thnks bye
+    - ty bye
+    - thanks so much bye
+    - appreciate it bye
+    - thanks for the help bye
+    - that was quick thanks bye
+    - perfect order done bye
+    - alright bye then
+    - ok bye
+    - okay bye
+    - cool bye
+    - right bye
+    - fine bye
+    - got it bye
+    - noted bye
+    - hmm ok bye
+    - uh bye
+    - wait that's all bye
+    - um bye
+    - oh ok bye then
+    - nothing else bye
+    - no more bye
+    - I'm good bye
+    - that'll do bye
+    - that should be it bye
+    - all done bye
+    - order complete bye
+    - done ordering bye
+    - finished bye
+    - I'm finished bye
+    - that completes it bye
+    - I'm satisfied bye
+    - happy with that bye
+    - sounds good bye
+    - looking forward to it bye
+    - excited bye
+    - can't wait bye
+    - see you soon
+    - see u later
+    - see ya later
+    - talk later
+    - speak soon
+    - till next time
+    - have a nice day
+    - have a great day
+    - enjoy your day
+    - nice talking bye
+    - pleasure bye
+    - thanks again bye
+    - bye now
+    - byebye
+    - bye bye
+    - buh bye
+    - adios
+    - sayonara
+    - ok I'm leaving bye
+    - alright I'm done bye
+    - k bye
+    - kk bye
+    - okay thanks
+    - ok thats all
+    - thats it thanks
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - yep
+    - yup
+    - sure
+    - correct
+    - that's right
+    - definitely
+    - absolutely
+    - ok
+    - okay
+    - sounds good
+    - perfect
+    - exactly
+    - right
+    - yes please
+    - that works
+    - all good
+    - of course
+    - looks good
+    - yea
+    - ya
+    - yah
+    - yass
+    - yesss
+    - yepp
+    - yupp
+    - yeahhh
+    - yas
+    - yus
+    - yis
+    - ye
+    - si
+    - oui
+    - positive
+    - affirmative
+    - roger that
+    - totally
+    - for sure
+    - oh yes
+    - yes yes
+    - uh huh
+    - mhmm
+    - mm hmm
+    - yes that's correct
+    - yes that's it
+    - yeah that's right
+    - yep exactly
+    - correct that's what I want
+    - right that's the one
+    - yes perfect
+    - yeah perfect
+    - yup sounds good
+    - yes looks good
+    - yeah works for me
+    - sure thing
+    - sure go ahead
+    - sure please
+    - absolutely yes
+    - definitely yes
+    - yes definitely
+    - yes absolutely
+    - great
+    - awesome
+    - excellent
+    - good
+    - fine
+    - nice
+    - cool
+    - sweet
+    - alright
+    - okay sure
+    - ok yes
+    - k
+    - kk
+    - kay
+    - okie
+    - that's fine
+    - that'll work
+    - that sounds right
+    - I agree
+    - agreed
+    - make it so
+    - let's do it
+    - let's go
+    - I'm fine with that
+    - that's what I wanted
+    - exactly what I want
+    - spot on
+    - you got it
+    - bingo
+    - that's the one
+    - nailed it
+    - perfect choice
+    - good choice
+    - I like that
+    - I'll take it
+    - works
+    - deal
+    - sold
+    - confirm that
+    - yes add it
+    - yes I want that
+    - that's correct add it
+    - yes confirm
+    - yes place the order
+    - right let's do it
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - no thanks
+    - not really
+    - that's wrong
+    - incorrect
+    - nah
+    - no way
+    - never mind
+    - not that
+    - skip it
+    - negative
+    - no need
+    - that's okay I'm fine
+    - na
+    - naah
+    - nahh
+    - noo
+    - nooo
+    - nup
+    - nuhuh
+    - nuh uh
+    - uh no
+    - um no
+    - wait no
+    - oh no
+    - no no
+    - not at all
+    - absolutely not
+    - definitely not
+    - certainly not
+    - of course not
+    - no way jose
+    - not a chance
+    - forget it
+    - forget that
+    - leave it
+    - drop it
+    - cancel that
+    - scratch that
+    - scrap that
+    - undo that
+    - take that back
+    - I don't want that
+    - I don't need that
+    - don't want it
+    - don't need it
+    - I'll pass
+    - pass
+    - I'm good without it
+    - I'm okay without it
+    - not interested
+    - not for me
+    - not today
+    - not right now
+    - maybe later
+    - hold on
+    - wait
+    - stop
+    - hold up
+    - wrong
+    - wrong item
+    - wrong order
+    - that's not right
+    - that's incorrect
+    - that's not what I said
+    - that's not what I meant
+    - that's not what I wanted
+    - I didn't say that
+    - I didn't mean that
+    - I didn't want that
+    - misunderstanding
+    - you misheard
+    - you got it wrong
+    - no that's not it
+    - nope wrong one
+    - no different one
+    - not this one
+    - the other one
+    - something else
+    - try again
+    - nope not that
+    - no sorry
+    - sorry no
+    - afraid not
+    - I'm afraid not
+    - can't do that
+    - won't work
+    - doesn't work for me
+    - no can do
+    - not gonna happen
+    - denied
+    - rejected
+    - hard pass
+    - strong no
+    - don't add that
+    - don't order that
+    - cancel the order
+    - stop the order
+    - I changed my mind no
+    - actually no
+    - wait no cancel
+
+- intent: out_of_scope
+  examples: |
+    - do you have pizza
+    - I want pasta
+    - can I get sushi
+    - any biryani
+    - do you serve noodles
+    - what about tacos
+    - any indian food
+    - chinese food please
+    - mexican options
+    - italian food
+    - thai food
+    - japanese food
+    - do you have momos
+    - any samosa
+    - kebab please
+    - shawarma available
+    - I want dal
+    - any roti
+    - naan please
+    - paneer dish
+    - mutton biryani
+    - fish and chips
+    - seafood options
+    - shrimp please
+    - lobster
+    - crab
+    - steak
+    - beef burger
+    - pork
+    - bacon
+    - ham
+    - what's the weather
+    - tell me a joke
+    - who are you
+    - what can you do
+    - play music
+    - set an alarm
+    - call someone
+    - send a message
+    - book a cab
+    - order groceries
+    - what's the news
+    - stock prices
+    - sports scores
+    - movie recommendations
+    - book a table
+    - reservation please
+    - how are you
+    - what's your name
+    - are you a robot
+    - are you human
+    - who made you
+    - what's the meaning of life
+    - tell me about yourself
+    - do you have feelings
+    - can you help with homework
+    - translate this
+    - what language is this
+    - convert currency
+    - calculate something
+    - math problem
+    - I need directions
+    - navigate to somewhere
+    - find nearest ATM
+    - hospital nearby
+    - emergency services
+    - call police
+    - ambulance
+    - fire department
+    - random question
+    - something completely different
+    - nothing related to food
+    - I'm just browsing
+    - just looking
+    - not ordering
+    - window shopping
+    - change topic
+    - different subject
+    - let's talk about something else
+
+# ---------------------------------------------------------------------------
+# MENU BROWSING
+# ---------------------------------------------------------------------------
+
+- intent: ask_full_menu
+  examples: |
+    - show me the menu
+    - what's on the menu
+    - what do you have
+    - show menu
+    - menu please
+    - what can I order
+    - what do you serve
+    - let me see the menu
+    - what are the options
+    - show me everything you have
+    - what's available
+    - can I see the full menu
+    - give me the menu
+    - I want to look at the menu
+    - pull up the menu
+    - menu
+    - the menu
+    - full menu
+    - complete menu
+    - entire menu
+    - whole menu
+    - all items
+    - everything
+    - what you got
+    - whatcha got
+    - whatcha have
+    - what u have
+    - what u got
+    - wat do u have
+    - wats on menu
+    - show me wat u got
+    - lemme see the menu
+    - let me check the menu
+    - can I browse the menu
+    - I wanna see the menu
+    - display menu
+    - display the menu
+    - open menu
+    - bring up the menu
+    - show me all options
+    - list everything
+    - list all items
+    - all menu items
+    - every item
+    - complete list
+    - full list
+    - what's there to eat
+    - what food do you have
+    - what all can I get
+    - what stuff do you have
+    - what items are there
+    - hmm what do you have
+    - uh show me the menu
+    - umm menu please
+    - wait what's available
+    - let me think show menu
+    - uhh what can I order
+    - I'm confused show menu
+    - not sure show me options
+    - help me decide show menu
+    - what are my choices
+    - what choices do I have
+    - what can I choose from
+    - options please
+    - give me my options
+    - show all available items
+    - what's being served
+    - what's cooking
+    - what's on offer
+    - what do you offer
+    - what's on sale
+    - today's menu
+    - current menu
+    - what's there
+    - anything good
+    - what's good
+    - got menu
+    - got a menu
+    - do you have a menu
+    - is there a menu
+    - where's the menu
+    - can you show me the menu
+    - would you show me the menu
+    - could I see the menu
+    - may I see the menu
+    - I'd like to see the menu
+    - I would like to see the menu
+    - please show me the menu
+    - kindly show the menu
+    - can you please show menu
+    - menu card please
+    - menu list
+    - food menu
+    - your menu
+    - show ur menu
+    - show your menu
+    - show me ur menu
+    - I'm hungry show me options
+    - starving what do you have
+    - need food show menu
+    - looking for food show menu
+    - want to order show menu first
+    - before ordering show menu
+    - first show me the menu
+    - menu pls
+    - menu plz
+    - menuu
+    - manu
+    - menue
+
+- intent: ask_category_menu
+  examples: |
+    - what [burgers](category) do you have
+    - show me your [beverages](category)
+    - what [sides](category) are available
+    - any [desserts](category)
+    - what [chicken](category) items do you have
+    - show me the [combo](category) options
+    - what are your [burger](category) options
+    - list your [beverages](category)
+    - what [combos](category) do you offer
+    - do you have [vegetarian](category) options
+    - what [deals](category) are available
+    - show me [snacks](category)
+    - any [value meals](category)
+    - tell me about your [buckets](category)
+    - what [beverages](category) do you carry
+    - [chicken](category) menu
+    - [burgers](category) menu
+    - [sides](category) menu
+    - [beverages](category) menu
+    - [desserts](category) menu
+    - [combos](category) menu
+    - [rice bowls](category) menu
+    - show [chicken](category)
+    - show [burgers](category)
+    - show [sides](category)
+    - show [beverages](category)
+    - show [desserts](category)
+    - show [combos](category)
+    - show [rice bowls](category)
+    - list [chicken](category) items
+    - list [burger](category) items
+    - list [side](category) items
+    - list [beverage](category) items
+    - list [dessert](category) items
+    - list [combo](category) items
+    - list [rice bowl](category) items
+    - what [chicken](category) options
+    - what [burger](category) options
+    - what [side](category) options
+    - what [beverage](category) options
+    - what [dessert](category) options
+    - what [combo](category) options
+    - what [rice bowl](category) options
+    - any [chicken](category)
+    - any [burgers](category)
+    - any [sides](category)
+    - any [drinks](category)
+    - any [desserts](category)
+    - any [combos](category)
+    - any [rice bowls](category)
+    - got any [chicken](category)
+    - got any [burgers](category)
+    - got any [sides](category)
+    - got any [drinks](category)
+    - got any [desserts](category)
+    - got any [combos](category)
+    - got any [rice bowls](category)
+    - do u have [chicken](category)
+    - do u have [burgers](category)
+    - do u have [fries](category)
+    - do u have [drinks](category)
+    - do u have [desserts](category)
+    - do u have [combos](category)
+    - do u have [rice bowls](category)
+    - I want to see [chicken](category)
+    - I want to see [burgers](category)
+    - I want to see [sides](category)
+    - I want to see [beverages](category)
+    - I want to see [desserts](category)
+    - I want to see [combos](category)
+    - I want to see [rice bowls](category)
+    - show me [fried chicken](category)
+    - show me [hot and crispy](category)
+    - show me [crispy chicken](category)
+    - show me [bucket options](category)
+    - show me [meal boxes](category)
+    - show me [meal deals](category)
+    - what [veg](category) items do you have
+    - any [vegetarian](category) food
+    - [veg](category) options please
+    - show [veg](category) menu
+    - only [vegetarian](category) items
+    - list all [veg](category) things
+    - [non veg](category) menu
+    - show me [non veg](category) options
+    - only [non vegetarian](category) items
+    - what's in the [chicken](category) section
+    - what's in the [burger](category) section
+    - what's in the [sides](category) section
+    - what's in the [drinks](category) section
+    - what's in the [dessert](category) section
+    - what's in the [combo](category) section
+    - what's in the [rice bowl](category) section
+    - hmm what [burgers](category) do you have
+    - uh show me [chicken](category) items
+    - umm any [desserts](category)
+    - wait what [sides](category) are there
+    - let me see [beverages](category)
+    - I'm craving [chicken](category) show me options
+    - want something [spicy](category) what do you have
+    - looking for [combos](category)
+    - interested in [meal deals](category)
+    - tell me about [family](category) options
+    - any [family size](category) items
+    - [family](category) meals please
+    - [sharing](category) options
+    - what [buckets](category) do you have
+    - bucket [options](category)
+    - any [ice cream](category)
+    - got any [sweets](category)
+    - show me [cold drinks](category)
+    - what [soft drinks](category) are there
+    - any [sodas](category)
+    - [fizzy drinks](category) please
+    - any [snack](category) items
+    - small [bites](category) please
+    - [quick bites](category) menu
+    - any [starter](category) options
+    - what's in [sides](category) category
+    - anything in [desserts](category)
+    - [spicy](category) items only
+    - show [spicy](category) menu
+    - only [hot](category) items
+    - [premium](category) items please
+    - any [premium](category) burgers
+    - show me [popular](category) items
+    - your [best](category) items
+
+- intent: ask_item_details
+  examples: |
+    - what's in the [Zinger Burger Box](item)
+    - tell me about the [Double Chicken Zinger](item)
+    - what does the [Ultimate Savings Bucket](item) include
+    - describe the [Tandoori Zinger Burger](item)
+    - what comes with the [Zinger Burger Box](item)
+    - what's inside the [Ultimate Savings Bucket](item)
+    - ingredients in [Classic Chicken Burger](item)
+    - what is the [2 Pc Hot & Crispy Chicken](item)
+    - is the [Veg Zinger Burger](item) spicy
+    - how big is the [Ultimate Savings Bucket](item)
+    - is [Large Chicken Popcorn](item) a snack or main
+    - what sides come with the [Veg Zinger Box](item)
+    - tell me about [6 Pc Hot & Crispy Chicken](item)
+    - what's the [All-in-One Bucket](item) all about
+    - describe [Peri Peri Fries](item)
+    - what's [Chicken Rice Bowl](item) like
+    - info on [Chocolate Lava Cake](item)
+    - details about [Hot Wings](item)
+    - explain [Zinger Pro Burger](item)
+    - what is [Popcorn Chicken Rice Bowl](item)
+    - tell me more about [10 Pc Strips Bucket](item)
+    - what does [Chicken Meal Box](item) contain
+    - describe [Veg Rice Bowl](item)
+    - what's special about [Classic Zinger Burger](item)
+    - is [8 Pc Peri Peri Chicken](item) very spicy
+    - how spicy is [6 Pc Peri Peri Chicken](item)
+    - is [Tandoori Zinger Burger](item) hot
+    - what's the heat level of [Hot Wings](item)
+    - is [Chicken Zinger Burger](item) mild or spicy
+    - is [Veg Strips](item) crispy
+    - whats in [zinger box](item)
+    - wat does [ultimate bucket](item) have
+    - wats inside [all in one bucket](item)
+    - tell me bout [double zinger](item)
+    - explain [tandoori zinger](item) to me
+    - gimme info on [chicken strips](item)
+    - i need details on [popcorn chicken](item)
+    - how many pieces in [6 Pc Hot & Crispy Chicken](item)
+    - how many pieces in [8 pc chicken](item)
+    - how many strips in [10 Pc Strips Bucket](item)
+    - portion size of [Large Chicken Popcorn](item)
+    - how big is [Large Fries](item)
+    - what's the size of [regular popcorn](item)
+    - is [Ultimate Savings Bucket](item) enough for family
+    - will [All-in-One Bucket](item) feed four people
+    - is [4 Pc Hot & Crispy Chicken](item) enough for two
+    - is [Soft Serve Ice Cream](item) chocolate or vanilla
+    - what flavor is [Chocolate Sundae](item)
+    - does [Cheese Fries](item) have a lot of cheese
+    - what sauce is on [Chicken Zinger Burger](item)
+    - does [Veg Zinger Burger](item) have mayo
+    - is there lettuce in [Classic Chicken Burger](item)
+    - hmm tell me about [zinger](item)
+    - uh what's in the [bucket](item)
+    - wait describe [double chicken zinger](item) again
+    - umm what comes with [zinger box](item)
+    - I forgot what's in [Popcorn Chicken Box](item)
+    - remind me what [Chicken Meal Box](item) has
+    - can you explain [Veg Zinger Box](item) again
+    - last time I had [Ultimate Savings Bucket](item) what was in it
+    - my friend said [Zinger Pro Burger](item) is good what's in it
+    - I heard [Hot Wings](item) are spicy how spicy
+    - someone recommended [Double Chicken Zinger](item) describe it
+    - what makes [Zinger Pro Burger](item) special
+    - why is [Tandoori Zinger Burger](item) different
+    - difference between [Chicken Zinger Burger](item) and [Double Chicken Zinger](item)
+    - how is [Classic Zinger Burger](item) different from regular
+    - whats unique about [Peri Peri Fries](item)
+    - why should I get [Ultimate Savings Bucket](item)
+    - is [Veg Rice Bowl](item) healthy
+    - is [Chicken Rice Bowl](item) filling
+    - is [Chocolate Lava Cake](item) gooey inside
+    - does [lava cake](item) have molten center
+    - is [sundae](item) cold
+    - is [soft serve](item) refreshing
+    - what drink is [Pepsi](item)
+    - what's [Mountain Dew](item) taste like
+    - is [7Up](item) sweet
+    - what kind of drink is [Mirinda](item)
+    - is [French Fries](item) salted
+    - are [fries](item) crispy
+    - what's on [Cheese Fries](item)
+    - [zinger burger](item) description please
+    - [hot wings](item) details
+    - about [chicken strips](item)
+    - more on [popcorn chicken](item)
+    - [rice bowl](item) info
+    - [lava cake](item) what is it
+    - [sundae](item) description
+    - explain [12 Pc Hot & Crispy Chicken](item)
+    - tell me about [10 Pc Hot & Crispy Chicken](item)
+    - what's [8 Pc Hot & Crispy Chicken](item)
+    - details on [4 Pc Hot & Crispy Chicken](item)
+    - describe [2 piece chicken](item)
+    - what is [8 piece peri peri](item)
+    - explain [6 piece peri peri chicken](item)
+
+- intent: ask_price
+  examples: |
+    - how much is the [Veg Zinger Burger](item)
+    - price of [Ultimate Savings Bucket](item)
+    - what does the [Double Chicken Zinger](item) cost
+    - how much for a [Pepsi](item)
+    - what's the price of [Large Fries](item)
+    - cost of [Zinger Burger Box](item)
+    - how expensive is the [Veg Zinger Box](item)
+    - [Tandoori Zinger Burger](item) price please
+    - how much is [Large Chicken Popcorn](item)
+    - price check on [Chocolate Sundae](item)
+    - how much do [French Fries](item) cost
+    - [Chicken Zinger Burger](item) price
+    - [Double Chicken Zinger](item) cost
+    - what's [Hot Wings](item) price
+    - price for [Chicken Strips](item)
+    - [6 Pc Hot & Crispy Chicken](item) how much
+    - how much for [8 Pc Peri Peri Chicken](item)
+    - cost of [Chocolate Lava Cake](item)
+    - [Soft Serve Ice Cream](item) price
+    - how much is [Mountain Dew](item)
+    - [7Up](item) cost
+    - price of [Mirinda](item)
+    - [Cheese Fries](item) how much
+    - [Peri Peri Fries](item) price
+    - what's the cost of [Veg Rice Bowl](item)
+    - [Chicken Rice Bowl](item) price please
+    - how much for [Popcorn Chicken Rice Bowl](item)
+    - [All-in-One Bucket](item) cost
+    - price for [10 Pc Strips Bucket](item)
+    - [Chicken Meal Box](item) how much
+    - [Popcorn Chicken Box](item) price
+    - [Veg Strips](item) cost
+    - how much is [Classic Chicken Burger](item)
+    - [Zinger Pro Burger](item) price
+    - [Classic Zinger Burger](item) how much
+    - cost of [12 Pc Hot & Crispy Chicken](item)
+    - price for [10 Pc Hot & Crispy Chicken](item)
+    - [8 Pc Hot & Crispy Chicken](item) cost
+    - [4 Pc Hot & Crispy Chicken](item) price
+    - how much for [2 Pc Hot & Crispy Chicken](item)
+    - [6 Pc Peri Peri Chicken](item) cost
+    - how much is [regular popcorn](item)
+    - price of [large popcorn chicken](item)
+    - wat does [zinger](item) cost
+    - how much for [double zinger](item)
+    - [tandoori zinger](item) price pls
+    - cost of [classic burger](item)
+    - [zinger pro](item) how much
+    - price for [bucket](item)
+    - [savings bucket](item) cost
+    - [all in one](item) price
+    - how much is [zinger box](item)
+    - [veg box](item) cost
+    - price of [chicken meal](item)
+    - [strips bucket](item) how much
+    - [popcorn box](item) price
+    - how much for [fries](item)
+    - [large fries](item) cost
+    - [cheese fries](item) price
+    - [peri peri fries](item) how much
+    - price of [veg strips](item)
+    - how much is [rice bowl](item)
+    - [veg rice bowl](item) cost
+    - [chicken rice bowl](item) price
+    - [popcorn rice bowl](item) how much
+    - price for [lava cake](item)
+    - [sundae](item) cost
+    - how much is [soft serve](item)
+    - [ice cream](item) price
+    - how much for [pepsi](item)
+    - [mirinda](item) cost
+    - [mountain dew](item) price
+    - [7up](item) how much
+    - how much does [hot wings](item) cost
+    - [wings](item) price
+    - [chicken wings](item) how much
+    - price of [strips](item)
+    - [popcorn chicken](item) cost
+    - how much for [hot and crispy](item)
+    - [crispy chicken](item) price
+    - [peri peri chicken](item) cost
+    - what will [Zinger Burger Box](item) cost me
+    - how much should I pay for [Ultimate Savings Bucket](item)
+    - what's the damage for [Double Chicken Zinger](item)
+    - gonna cost me how much for [Hot Wings](item)
+    - is [Chicken Zinger Burger](item) expensive
+    - is [Ultimate Savings Bucket](item) worth the price
+    - is [Veg Zinger Box](item) affordable
+    - cheap option like [French Fries](item) how much
+    - budget friendly like [Pepsi](item) price
+    - expensive one like [Zinger Pro Burger](item) cost
+    - total for [2](quantity) [Chicken Zinger Burger](item)
+    - how much for [3](quantity) [Hot Wings](item)
+    - price of [2](quantity) [Pepsi](item)
+    - cost for [4](quantity) [French Fries](item)
+    - what's the rate for [Chocolate Lava Cake](item)
+    - [Chicken Strips](item) kitna hai
+    - [zinger](item) ka price
+    - [bucket](item) cost kya hai
+    - price btao [fries](item) ka
+    - hmm how much is [zinger](item)
+    - uh price of [bucket](item)
+    - wait what's the cost of [double zinger](item)
+    - umm [hot wings](item) price please
+    - let me check [Veg Zinger Burger](item) price
+    - before I order what's [Ultimate Savings Bucket](item) price
+
+- intent: ask_recommendation
+  examples: |
+    - what do you recommend
+    - what's your best seller
+    - what's popular
+    - what should I try
+    - any suggestions
+    - what's good here
+    - what's your favorite
+    - what do most people order
+    - what's the most ordered item
+    - surprise me
+    - what's trending
+    - what would you suggest
+    - what's a good combo
+    - any deals I should know about
+    - what's the crowd favorite
+    - recommend something
+    - suggest something
+    - give me a recommendation
+    - help me choose
+    - help me decide
+    - I can't decide
+    - I'm confused what to order
+    - what's best here
+    - what's famous here
+    - what's your specialty
+    - what's special
+    - signature item
+    - what's your signature dish
+    - best item on menu
+    - top seller
+    - most popular item
+    - what do people usually get
+    - what does everyone order
+    - customer favorite
+    - fan favorite
+    - what's everyone ordering
+    - what's hot right now
+    - what's selling
+    - what sells the most
+    - bestseller
+    - best seller please
+    - top pick
+    - your pick
+    - dealer's choice
+    - chef's choice
+    - chef's recommendation
+    - house special
+    - today's special
+    - anything special today
+    - what's on special
+    - any specials
+    - any offers
+    - best deal
+    - best value
+    - value for money
+    - what gives best value
+    - what's worth it
+    - what should I get
+    - what would you get
+    - if you were me what would you order
+    - what's a must try
+    - must have item
+    - can't miss item
+    - what can't I miss
+    - first time here what should I try
+    - new here suggest something
+    - I'm new recommend something good
+    - never ordered before what's good
+    - suggest something tasty
+    - recommend something delicious
+    - what's yummy
+    - what's tasty
+    - what's delicious
+    - something really good
+    - your best stuff
+    - show me your best
+    - give me your best
+    - hit me with your best
+    - something amazing
+    - something special
+    - something unique
+    - something different
+    - what's different here
+    - what makes you special
+    - I want the best
+    - only the best
+    - top quality stuff
+    - premium recommendation
+    - recommend something premium
+    - suggest something filling
+    - what's most filling
+    - what's a good meal
+    - complete meal suggestion
+    - combo recommendation
+    - suggest a good combo
+    - what combo is best
+    - family recommendation
+    - what's good for family
+    - suggest for group of four
+    - what should a family order
+    - spicy recommendation
+    - suggest something spicy
+    - what's your spiciest
+    - hottest item
+    - something with a kick
+    - mild recommendation
+    - not too spicy suggestion
+    - something not spicy
+    - light recommendation
+    - something light
+    - quick snack suggestion
+    - suggest a snack
+    - something small
+    - chicken recommendation
+    - best chicken item
+    - suggest chicken
+    - burger recommendation
+    - best burger
+    - suggest a burger
+    - dessert recommendation
+    - best dessert
+    - suggest something sweet
+    - drink recommendation
+    - best beverage
+    - what drink goes well
+    - hmm what should I get
+    - uh suggest something
+    - umm I don't know what to order
+    - wait help me pick
+    - I'm indecisive help
+    - too many options suggest one
+    - overwhelmed by choices suggest
+    - can't make up my mind
+    - you decide for me
+    - pick something for me
+    - order for me
+    - just get me something good
+    - I'll have whatever's best
+    - gimme something nice
+    - get me something tasty
+    - hook me up with something good
+
+# ---------------------------------------------------------------------------
+# CART OPERATIONS
+# ---------------------------------------------------------------------------
+
+- intent: add_item
+  examples: |
+    - I want a [Veg Zinger Burger](item)
+    - give me [2](quantity) [Veg Zinger Burger](item)
+    - add a [Double Chicken Zinger](item)
+    - I'd like [Large Fries](item)
+    - can I get a [Pepsi](item)
+    - [one](quantity) [Tandoori Zinger Burger](item) please
+    - add [Large Chicken Popcorn](item) to my order
+    - I'll have a [Zinger Burger Box](item)
+    - get me [3](quantity) pieces of [Chicken Strips](item)
+    - I want [2](quantity) [Mirinda](item)
+    - add [Chocolate Lava Cake](item) please
+    - can I have [Ultimate Savings Bucket](item)
+    - [Large](size) [Fries](item) please
+    - I want a [large](size) [Pepsi](item)
+    - [Zinger Burger Box](item) with [large](size) drink
+    - [Chocolate Sundae](item) for dessert
+    - I'll take the [Veg Zinger Box](item)
+    - add [2](quantity) [regular](size) [Pepsi](item)
+    - [Cheese Fries](item) on the side please
+    - I want [Mountain Dew](item)
+    - throw in a [Chocolate Lava Cake](item)
+    - also add [French Fries](item)
+    - [2 Pc Hot & Crispy Chicken](item) for me
+    - make it [2](quantity) [Zinger Burger Box](item)
+    - [4](quantity) pieces of [Chicken Strips](item) please
+    - one [small](size) [Pepsi](item)
+    - I'll also have [Cheese Fries](item)
+    - add [extra crispy](modifier) [2 Pc Hot & Crispy Chicken](item)
+    - [Double Chicken Zinger](item) with [large](size) fries
+    - [2](quantity) [Tandoori Zinger Burger](item) please
+    - get me a [Veg Zinger Burger](item) and [French Fries](item)
+    - [zinger](item)
+    - [fries](item)
+    - [pepsi](item)
+    - [popcorn](item)
+    - [wings](item)
+    - [strips](item)
+    - [bucket](item)
+    - [sundae](item)
+    - [lava cake](item)
+    - [rice bowl](item)
+    - [chicken](item)
+    - [burger](item)
+    - [zinger burger](item)
+    - [double zinger](item)
+    - [tandoori zinger](item)
+    - [classic burger](item)
+    - [hot wings](item)
+    - [hot and crispy](item)
+    - [peri peri chicken](item)
+    - [cheese fries](item)
+    - [peri peri fries](item)
+    - [chicken rice bowl](item)
+    - [veg rice bowl](item)
+    - [soft serve](item)
+    - [ice cream](item)
+    - [7up](item)
+    - [mountain dew](item)
+    - [mirinda](item)
+    - gimme a [Chicken Zinger Burger](item)
+    - gimme [2](quantity) [Hot Wings](item)
+    - get me [Popcorn Chicken Box](item)
+    - hook me up with [Double Chicken Zinger](item)
+    - lemme get a [Zinger Pro Burger](item)
+    - lemme have [Chicken Strips](item)
+    - I need a [Classic Zinger Burger](item)
+    - I need [2](quantity) [Chocolate Sundae](item)
+    - I gotta have [Hot Wings](item)
+    - gotta get that [Ultimate Savings Bucket](item)
+    - yo give me [6 Pc Hot & Crispy Chicken](item)
+    - yo [2](quantity) [Pepsi](item)
+    - bro get me a [Double Chicken Zinger](item)
+    - dude I want [Cheese Fries](item)
+    - man I need [Hot Wings](item)
+    - hey add [Regular Chicken Popcorn](item)
+    - please add [Veg Strips](item)
+    - kindly add [French Fries](item)
+    - could you add [Mirinda](item)
+    - would you add [Chocolate Lava Cake](item)
+    - may I have [Chicken Rice Bowl](item)
+    - I would like [Soft Serve Ice Cream](item)
+    - I'd appreciate a [Veg Zinger Burger](item)
+    - if possible add [Mountain Dew](item)
+    - [6 Pc Hot & Crispy Chicken](item) for us
+    - [8 Pc Hot & Crispy Chicken](item) please
+    - [10 Pc Hot & Crispy Chicken](item) for the family
+    - [12 Pc Hot & Crispy Chicken](item) for party
+    - [4 Pc Hot & Crispy Chicken](item) for two
+    - [2 Pc Hot & Crispy Chicken](item) just for me
+    - [6 Pc Peri Peri Chicken](item) the spicy one
+    - [8 Pc Peri Peri Chicken](item) extra hot
+    - [Regular Chicken Popcorn](item) small portion
+    - [Large Chicken Popcorn](item) bigger one
+    - [large](size) [popcorn chicken](item) please
+    - [regular](size) [popcorn](item) for me
+    - [All-in-One Bucket](item) for sharing
+    - [10 Pc Strips Bucket](item) for kids
+    - [Chicken Meal Box](item) complete meal
+    - [Popcorn Chicken Box](item) with sides
+    - [Popcorn Chicken Rice Bowl](item) for lunch
+    - [Veg Rice Bowl](item) healthy option
+    - one [2 piece chicken](item)
+    - one [4 piece hot crispy](item)
+    - one [6 pc chicken](item)
+    - one [8 pc hot and crispy](item)
+    - [two](quantity) [zinger](item)
+    - [three](quantity) [hot wings](item)
+    - [four](quantity) [pepsi](item)
+    - [five](quantity) [fries](item)
+    - a [couple](quantity) [Chicken Zinger Burger](item)
+    - a [pair](quantity) [Hot Wings](item)
+    - [few](quantity) [French Fries](item)
+    - [some](quantity) [Chicken Strips](item)
+    - [another](quantity) [Pepsi](item)
+    - [one more](quantity) [Chocolate Lava Cake](item)
+    - [extra](quantity) [Cheese Fries](item)
+    - [additional](quantity) [7Up](item)
+    - [half dozen](quantity) [Hot Wings](item)
+    - [family pack](quantity) [Ultimate Savings Bucket](item)
+    - [Chicken Zinger Burger](item) [no mayo](modifier)
+    - [Double Chicken Zinger](item) [extra spicy](modifier)
+    - [Tandoori Zinger Burger](item) [less spicy](modifier)
+    - [Classic Chicken Burger](item) [no onions](modifier)
+    - [Veg Zinger Burger](item) [extra sauce](modifier)
+    - [Hot Wings](item) [extra crispy](modifier)
+    - [2 Pc Hot & Crispy Chicken](item) [well done](modifier)
+    - [French Fries](item) [no salt](modifier)
+    - [Cheese Fries](item) [extra cheese](modifier)
+    - [Peri Peri Fries](item) [mild](modifier)
+    - [spicy](modifier) [Chicken Zinger Burger](item)
+    - [mild](modifier) [Hot Wings](item)
+    - [extra hot](modifier) [6 Pc Peri Peri Chicken](item)
+    - [plain](modifier) [French Fries](item)
+    - [crispy](modifier) [Chicken Strips](item)
+    - I'll take [Zinger Burger Box](item) [Pepsi](item) and [French Fries](item)
+    - [Double Chicken Zinger](item) with [Cheese Fries](item) and [Mountain Dew](item)
+    - [Ultimate Savings Bucket](item) plus [2](quantity) [Pepsi](item)
+    - [Chicken Zinger Burger](item) [French Fries](item) [Pepsi](item) combo
+    - [Hot Wings](item) and [Regular Chicken Popcorn](item)
+    - [Chocolate Lava Cake](item) and [Soft Serve Ice Cream](item)
+    - [Veg Zinger Burger](item) [Veg Rice Bowl](item) and [7Up](item)
+    - [2](quantity) [Chicken Zinger Burger](item) [2](quantity) [Pepsi](item) [1](quantity) [Large Fries](item)
+    - add [zingr](item)
+    - i want [chickin zinger](item)
+    - [dubble zinger](item) pls
+    - gimme [chese fries](item)
+    - [hot wing](item) plz
+    - [popsorn chicken](item)
+    - [choclate lava cake](item)
+    - [mountan dew](item)
+    - [frech fries](item)
+    - [pepis](item) please
+    - [zingerr burger](item)
+    - [chiken strips](item)
+    - umm [Chicken Zinger Burger](item)
+    - uh give me [Hot Wings](item)
+    - hmm I'll have [French Fries](item)
+    - wait add [Pepsi](item)
+    - actually [Double Chicken Zinger](item)
+    - oh and [Chocolate Lava Cake](item)
+    - let me think [Cheese Fries](item)
+    - hmm hmm [Chicken Strips](item)
+    - uh uh [Mountain Dew](item)
+    - I guess [Veg Zinger Burger](item)
+    - maybe [Hot Wings](item)
+    - probably [Regular Chicken Popcorn](item)
+    - I think [Zinger Burger Box](item)
+    - that [Chicken Zinger Burger](item)
+    - the [Double Chicken Zinger](item) one
+    - that one [Hot Wings](item)
+    - the spicy one [Tandoori Zinger Burger](item)
+    - the crispy one [2 Pc Hot & Crispy Chicken](item)
+    - that chicken thing [Chicken Strips](item)
+    - the popcorn thing [Regular Chicken Popcorn](item)
+    - something spicy like [6 Pc Peri Peri Chicken](item)
+    - something sweet like [Chocolate Lava Cake](item)
+    - something cold like [Soft Serve Ice Cream](item)
+    - something filling like [Ultimate Savings Bucket](item)
+    - something light like [French Fries](item)
+    - I'm craving [Hot Wings](item)
+    - I'm in the mood for [Double Chicken Zinger](item)
+    - feeling like [Chicken Zinger Burger](item) today
+    - today I want [Zinger Pro Burger](item)
+    - this time [Tandoori Zinger Burger](item)
+    - let's try [Classic Zinger Burger](item)
+    - wanna try [Popcorn Chicken Rice Bowl](item)
+    - I heard [Chocolate Lava Cake](item) is good add it
+    - my friend said [Hot Wings](item) are amazing
+    - everyone says [Ultimate Savings Bucket](item) is great
+    - last time I had [Chicken Zinger Burger](item) get me that
+    - same as before [Double Chicken Zinger](item)
+    - usual [Zinger Burger Box](item)
+    - my regular [Chicken Strips](item)
+    - put [Veg Zinger Burger](item) in cart
+    - add to cart [Hot Wings](item)
+    - cart me [Cheese Fries](item)
+    - order [Pepsi](item)
+    - placing order for [Ultimate Savings Bucket](item)
+    - booking [Zinger Burger Box](item)
+    - just [fries](item)
+    - only [Pepsi](item)
+    - simply [Chicken Zinger Burger](item)
+    - [Chocolate Sundae](item) nothing else
+    - that's it [Hot Wings](item)
+    - [Chicken Zinger Burger](item) and that's all
+    - start with [French Fries](item)
+    - begin with [Regular Chicken Popcorn](item)
+    - first [Pepsi](item)
+    - then [Hot Wings](item)
+    - next [Cheese Fries](item)
+    - followed by [Chocolate Lava Cake](item)
+    - also [Mountain Dew](item)
+    - plus [7Up](item)
+    - and [Mirinda](item)
+    - with [French Fries](item)
+    - along with [Pepsi](item)
+    - together with [Cheese Fries](item)
+    - as well as [Hot Wings](item)
+    - including [Chocolate Sundae](item)
+    - don't forget [Chicken Strips](item)
+    - make sure to add [Peri Peri Fries](item)
+    - remember [Soft Serve Ice Cream](item)
+    - oh also [Veg Strips](item)
+    - almost forgot [Chicken Rice Bowl](item)
+    - add a quick [Regular Chicken Popcorn](item)
+    - throw in [Large Fries](item)
+    - toss in [Hot Wings](item)
+    - slip in [Chocolate Lava Cake](item)
+    - sneak in [Cheese Fries](item)
+    - [zinger](item) de do
+    - [hot wings](item) chahiye
+    - [fries](item) bhi dena
+    - mujhe [Chicken Zinger Burger](item) do
+    - [Double Chicken Zinger](item) laga do
+    - ek [pepsi](item) daal do
+    - [bucket](item) pack kar do
+    - for my kid [Soft Serve Ice Cream](item)
+    - for the kids [Regular Chicken Popcorn](item)
+    - for wife [Veg Zinger Burger](item)
+    - for myself [Double Chicken Zinger](item)
+    - for takeaway [Ultimate Savings Bucket](item)
+    - to go [Zinger Burger Box](item)
+    - dine in [Chicken Meal Box](item)
+    - [1](quantity) [Chicken Zinger Burger](item) [1](quantity) [French Fries](item) [1](quantity) [Pepsi](item)
+    - [2](quantity) [Double Chicken Zinger](item) [2](quantity) [Large Fries](item) [2](quantity) [Mountain Dew](item)
+    - [1](quantity) [Ultimate Savings Bucket](item) [4](quantity) [Pepsi](item)
+    - [3](quantity) [Hot Wings](item) [1](quantity) [Cheese Fries](item)
+    - [1](quantity) [Veg Zinger Box](item) [1](quantity) [Chocolate Lava Cake](item)
+    - [6 Pc Hot & Crispy Chicken](item) with [2](quantity) [Pepsi](item) and [1](quantity) [Large Fries](item)
+    - [2]{"entity": "quantity", "group": "1"} [2 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [2 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [2 piece hot and crispy chicken]{"entity": "item", "group": "1"}
+    - [4]{"entity": "quantity", "group": "1"} [4 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [4]{"entity": "quantity", "group": "1"} [4 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - [4]{"entity": "quantity", "group": "1"} [4 piece hot and crispy]{"entity": "item", "group": "1"}
+    - [6]{"entity": "quantity", "group": "1"} [6 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [6]{"entity": "quantity", "group": "1"} [6 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - [6]{"entity": "quantity", "group": "1"} [6 piece hot and crispy chicken]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [8 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [8 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [8 piece hot and crispy]{"entity": "item", "group": "1"}
+    - [10]{"entity": "quantity", "group": "1"} [10 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [10]{"entity": "quantity", "group": "1"} [10 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - [12]{"entity": "quantity", "group": "1"} [12 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [12]{"entity": "quantity", "group": "1"} [12 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - [two]{"entity": "quantity", "group": "1"} [2 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [two]{"entity": "quantity", "group": "1"} [2 piece hot and crispy chicken]{"entity": "item", "group": "1"}
+    - [four]{"entity": "quantity", "group": "1"} [4 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [four]{"entity": "quantity", "group": "1"} [4 piece hot crispy]{"entity": "item", "group": "1"}
+    - [six]{"entity": "quantity", "group": "1"} [6 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [six]{"entity": "quantity", "group": "1"} [6 piece hot crispy]{"entity": "item", "group": "1"}
+    - [eight]{"entity": "quantity", "group": "1"} [8 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [ten]{"entity": "quantity", "group": "1"} [10 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [twelve]{"entity": "quantity", "group": "1"} [12 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - [6]{"entity": "quantity", "group": "1"} [6 pc peri peri chicken]{"entity": "item", "group": "1"}
+    - [6]{"entity": "quantity", "group": "1"} [6 piece peri peri chicken]{"entity": "item", "group": "1"}
+    - [6]{"entity": "quantity", "group": "1"} [6 piece peri peri]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [8 pc peri peri chicken]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [8 piece peri peri chicken]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [8 piece peri peri]{"entity": "item", "group": "1"}
+    - [six]{"entity": "quantity", "group": "1"} [6 pc peri peri chicken]{"entity": "item", "group": "1"}
+    - [eight]{"entity": "quantity", "group": "1"} [8 pc peri peri chicken]{"entity": "item", "group": "1"}
+    - [1]{"entity": "quantity", "group": "1"} [chicken zinger burger]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [chicken zinger burger]{"entity": "item", "group": "1"}
+    - [1]{"entity": "quantity", "group": "1"} [veg zinger burger]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [veg zinger burger]{"entity": "item", "group": "1"}
+    - [1]{"entity": "quantity", "group": "1"} [double chicken zinger]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [double chicken zinger]{"entity": "item", "group": "1"}
+    - [one]{"entity": "quantity", "group": "1"} [chicken zinger burger]{"entity": "item", "group": "1"}
+    - [one]{"entity": "quantity", "group": "1"} [veg zinger burger]{"entity": "item", "group": "1"}
+    - [two]{"entity": "quantity", "group": "1"} [double chicken zinger]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [hot crispy]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [hot and crispy]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [peri peri]{"entity": "item", "group": "1"}
+    - [8]{"entity": "quantity", "group": "1"} [peri peri chicken]{"entity": "item", "group": "1"}
+    - [1]{"entity": "quantity", "group": "1"} [zinger]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [zinger]{"entity": "item", "group": "1"}
+    - I want [2]{"entity": "quantity", "group": "1"} [2 pc hot crispy chicken]{"entity": "item", "group": "1"} and [1]{"entity": "quantity", "group": "2"} [pepsi]{"entity": "item", "group": "2"}
+    - get me [8]{"entity": "quantity", "group": "1"} [8 piece peri peri chicken]{"entity": "item", "group": "1"} and [hot wings]{"entity": "item", "group": "2"}
+    - [4]{"entity": "quantity", "group": "1"} [4 pc hot crispy]{"entity": "item", "group": "1"} and [2]{"entity": "quantity", "group": "2"} [mountain dew]{"entity": "item", "group": "2"}
+    - [6]{"entity": "quantity", "group": "1"} [6 piece hot and crispy chicken]{"entity": "item", "group": "1"} with [fries]{"entity": "item", "group": "2"}
+    - gimme [2]{"entity": "quantity", "group": "1"} [chicken zinger burger]{"entity": "item", "group": "1"} and [1]{"entity": "quantity", "group": "2"} [7up]{"entity": "item", "group": "2"}
+    - I get [2]{"entity": "quantity", "group": "1"} [2 piece hot and crispy chicken]{"entity": "item", "group": "1"}
+    - give me [8]{"entity": "quantity", "group": "1"} [8 pc peri peri chicken]{"entity": "item", "group": "1"}
+    - I'll take [4]{"entity": "quantity", "group": "1"} [4 piece hot crispy]{"entity": "item", "group": "1"}
+    - add [6]{"entity": "quantity", "group": "1"} [6 pc hot crispy chicken]{"entity": "item", "group": "1"}
+    - can I have [10]{"entity": "quantity", "group": "1"} [10 piece hot crispy chicken]{"entity": "item", "group": "1"}
+    - add [another]{"entity": "quantity", "group": "1"} [chicken strips]{"entity": "item", "group": "1"}
+    - [one more]{"entity": "quantity", "group": "1"} [pepsi]{"entity": "item", "group": "1"}
+    - [additional]{"entity": "quantity", "group": "1"} [hot wings]{"entity": "item", "group": "1"}
+    - gimme [another]{"entity": "quantity", "group": "1"} [chicken zinger burger]{"entity": "item", "group": "1"}
+    - I want [2]{"entity": "quantity", "group": "1"} piece [hot and crispy chicken]{"entity": "item", "group": "1"}
+    - get me [8]{"entity": "quantity", "group": "1"} piece [peri peri chicken]{"entity": "item", "group": "1"}
+    - [2]{"entity": "quantity", "group": "1"} [hot crispy chicken]{"entity": "item", "group": "1"} please
+    - [8]{"entity": "quantity", "group": "1"} [peri peri]{"entity": "item", "group": "1"} please
+    - order [6]{"entity": "quantity", "group": "1"} [6 pc hot crispy]{"entity": "item", "group": "1"}
+    - add [Pepsi](item) only
+    - just add [Mountain Dew](item)
+    - include [Chicken Strips](item) please
+    - add [Veg Rice Bowl](item), do not remove anything
+    - add [Hot Wings](item) and nothing else
+
+- intent: remove_item
+  examples: |
+    - remove the [Fries](item)
+    - take out the [Pepsi](item)
+    - I don't want the [Cheese Fries](item) anymore
+    - cancel the [Veg Zinger Burger](item)
+    - delete [Large Chicken Popcorn](item)
+    - drop the [Fries](item) from my order
+    - remove [one](quantity) [Veg Zinger Burger](item)
+    - take [Mirinda](item) off my order
+    - I changed my mind about the [Chocolate Sundae](item)
+    - no more [Fries](item) please
+    - get rid of the [Cheese Fries](item)
+    - actually skip the [Chocolate Lava Cake](item)
+    - scratch the [Pepsi](item)
+    - remove [Large Fries](item) please
+    - I don't need the [Mountain Dew](item)
+    - take off [one](quantity) [Chicken Strips](item)
+    - cancel [Large Chicken Popcorn](item)
+    - forget the [Chocolate Sundae](item)
+    - remove [Chicken Zinger Burger](item)
+    - take out [Double Chicken Zinger](item)
+    - cancel [Hot Wings](item)
+    - delete [Tandoori Zinger Burger](item)
+    - drop [Classic Chicken Burger](item)
+    - scratch [Zinger Pro Burger](item)
+    - forget [Classic Zinger Burger](item)
+    - remove [6 Pc Hot & Crispy Chicken](item)
+    - cancel [8 Pc Peri Peri Chicken](item)
+    - take off [Chicken Strips](item)
+    - delete [Popcorn Chicken Rice Bowl](item)
+    - drop [Veg Rice Bowl](item)
+    - remove [Chicken Rice Bowl](item)
+    - cancel [Ultimate Savings Bucket](item)
+    - take out [All-in-One Bucket](item)
+    - delete [10 Pc Strips Bucket](item)
+    - drop [Zinger Burger Box](item)
+    - remove [Veg Zinger Box](item)
+    - cancel [Chicken Meal Box](item)
+    - take off [Popcorn Chicken Box](item)
+    - remove [Soft Serve Ice Cream](item)
+    - delete [7Up](item)
+    - cancel [Peri Peri Fries](item)
+    - drop [Veg Strips](item)
+    - remove [2](quantity) [Pepsi](item)
+    - take out [3](quantity) [Hot Wings](item)
+    - cancel [1](quantity) [Chicken Zinger Burger](item)
+    - delete [2](quantity) [French Fries](item)
+    - drop [1](quantity) [Chocolate Lava Cake](item)
+    - remove [zinger](item)
+    - cancel [fries](item)
+    - delete [pepsi](item)
+    - drop [wings](item)
+    - take out [popcorn](item)
+    - scratch [strips](item)
+    - forget [bucket](item)
+    - remove [sundae](item)
+    - cancel [lava cake](item)
+    - delete [rice bowl](item)
+    - drop [soft serve](item)
+    - take off [ice cream](item)
+    - I dont want [Chicken Zinger Burger](item)
+    - dont need [Hot Wings](item)
+    - no [Cheese Fries](item)
+    - no [Pepsi](item) please
+    - not the [Double Chicken Zinger](item)
+    - skip [Chocolate Lava Cake](item)
+    - nope remove [French Fries](item)
+    - nah take out [Mountain Dew](item)
+    - actually no [Chicken Strips](item)
+    - wait remove [Veg Zinger Burger](item)
+    - hmm cancel [Hot Wings](item)
+    - uh delete [Pepsi](item)
+    - umm take off [Cheese Fries](item)
+    - hold on remove [Large Chicken Popcorn](item)
+    - oops remove [Chocolate Sundae](item)
+    - my bad cancel [Tandoori Zinger Burger](item)
+    - sorry take out [Zinger Burger Box](item)
+    - mistake delete [All-in-One Bucket](item)
+    - wrong item remove [Veg Rice Bowl](item)
+    - didn't mean to add [Hot Wings](item) remove it
+    - accidentally added [Cheese Fries](item) remove
+    - that was wrong remove [Pepsi](item)
+    - I clicked wrong cancel [Mountain Dew](item)
+    - [Chicken Zinger Burger](item) nikal do
+    - [fries](item) hata do
+    - [pepsi](item) cancel karo
+    - [wings](item) mat rakhna
+    - remove that [zinger](item) thing
+    - take out the [burger](item) I added
+    - cancel the [chicken](item) piece
+    - delete that [drink](item)
+    - drop the [dessert](item)
+    - remove the [side](item) item
+    - I changed my mind no [Chicken Zinger Burger](item)
+    - not feeling [Hot Wings](item) anymore remove
+    - don't want [Cheese Fries](item) now
+    - skip [Chocolate Lava Cake](item) for today
+    - maybe next time remove [Chicken Strips](item)
+    - not today cancel [Popcorn Chicken Box](item)
+    - too expensive remove [Ultimate Savings Bucket](item)
+    - trying to save remove [Double Chicken Zinger](item)
+    - on diet remove [Cheese Fries](item)
+    - watching calories delete [Chocolate Sundae](item)
+    - too much food remove [Hot Wings](item)
+    - that's enough cancel [Large Chicken Popcorn](item)
+    - can you remove [Pepsi](item)
+    - could you take out [French Fries](item)
+    - would you cancel [Hot Wings](item)
+    - please remove [Cheese Fries](item)
+    - kindly delete [Chocolate Lava Cake](item)
+    - pls remove [zinger](item)
+    - plz cancel [fries](item)
+    - rmv [Pepsi](item)
+    - del [Hot Wings](item)
+    - x [Cheese Fries](item)
+    - minus [Chicken Strips](item)
+    - - [Chocolate Sundae](item)
+    - remove [Pepsi](item) only
+    - just remove [Mountain Dew](item)
+    - remove [Veg Rice Bowl](item), do not add anything
+    - I only want to remove [Cheese Fries](item)
+    - take out [Hot Wings](item) and nothing else
+
+- intent: update_item
+  examples: |
+    - change the [Fries](item) to [large](size)
+    - make it [2](quantity) [Veg Zinger Burger](item) instead
+    - update the [Pepsi](item) to [large](size)
+    - make my [Pepsi](item) a [large](size)
+    - I want [extra spicy](modifier) [2 Pc Hot & Crispy Chicken](item)
+    - update quantity to [3](quantity) for [Large Chicken Popcorn](item)
+    - change the size of [Fries](item) to [regular](size)
+    - [no mayo](modifier) on the [Double Chicken Zinger](item)
+    - I want it [extra crispy](modifier)
+    - make the [Veg Zinger Burger](item) [extra spicy](modifier)
+    - add [extra sauce](modifier) to my [Veg Zinger Burger](item)
+    - make that [2](quantity) [Pepsis](item)
+    - change to [3](quantity) pieces please
+    - [no onions](modifier) on the [Tandoori Zinger Burger](item)
+    - upgrade fries to [large](size)
+    - increase the [Veg Zinger Burger](item) to [2](quantity)
+    - make [2 Pc Hot & Crispy Chicken](item) [mild](modifier)
+    - [no pickles](modifier) on my [Classic Chicken Burger](item)
+    - change [Cheese Fries](item) quantity to [2](quantity)
+    - I want the [Pepsi](item) [small](size) not large
+    - make [Chicken Zinger Burger](item) [extra spicy](modifier)
+    - add [extra cheese](modifier) to [Cheese Fries](item)
+    - put [extra sauce](modifier) on [Hot Wings](item)
+    - make [French Fries](item) [no salt](modifier)
+    - change [Peri Peri Fries](item) to [mild](modifier)
+    - [less spicy](modifier) for [6 Pc Peri Peri Chicken](item)
+    - [well done](modifier) for [Chicken Strips](item)
+    - make [Tandoori Zinger Burger](item) [no lettuce](modifier)
+    - [no tomato](modifier) on [Classic Zinger Burger](item)
+    - [extra crispy](modifier) on [2 Pc Hot & Crispy Chicken](item)
+    - change [Hot Wings](item) to [3](quantity)
+    - make [Chicken Strips](item) [4](quantity) pieces
+    - update [Pepsi](item) to [2](quantity)
+    - increase [French Fries](item) to [3](quantity)
+    - reduce [Hot Wings](item) to [2](quantity)
+    - decrease [Large Chicken Popcorn](item) to [1](quantity)
+    - bump up [Pepsi](item) to [3](quantity)
+    - modify [Double Chicken Zinger](item) to [no mayo](modifier)
+    - adjust [Tandoori Zinger Burger](item) [less spicy](modifier)
+    - tweak [Veg Zinger Burger](item) [extra sauce](modifier)
+    - customize [Hot Wings](item) [extra crispy](modifier)
+    - make [fries](item) [large](size)
+    - change [pepsi](item) size to [regular](size)
+    - [zinger](item) make it [spicy](modifier)
+    - [wings](item) should be [extra hot](modifier)
+    - [popcorn](item) change to [large](size)
+    - [burger](item) with [no onions](modifier)
+    - [strips](item) make [crispy](modifier)
+    - [rice bowl](item) [extra rice](modifier)
+    - change [Pepsi](item) to [large](size) size
+    - make [Fries](item) [large](size)
+    - update [Hot Wings](item) to [3](quantity)
+    - increase [Chicken Strips](item) to [5](quantity)
+    - add [extra spicy](modifier) to [Tandoori Zinger Burger](item)
+    - make [Double Chicken Zinger](item) with [no mayo](modifier)
+    - upsize [Pepsi](item) please
+    - change quantity of [French Fries](item) to [2](quantity)
+    - can you make [Chicken Zinger Burger](item) [spicy](modifier)
+    - could you change [Fries](item) to [large](size)
+    - would you add [extra cheese](modifier) to [Cheese Fries](item)
+    - please make [Hot Wings](item) [extra crispy](modifier)
+    - upgrade [Pepsi](item) to [large](size)
+    - upsize [fries](item)
+    - downgrade [Large Fries](item) to [regular](size)
+    - make [fries](item) smaller
+    - make [Pepsi](item) bigger
+    - [2](quantity) more [Hot Wings](item)
+    - add [1](quantity) more to [Cheese Fries](item)
+    - actually make [zinger](item) [2](quantity)
+    - change my mind [mild](modifier) [Tandoori Zinger Burger](item)
+    - on second thought [extra crispy](modifier) [Chicken Strips](item)
+    - replace [Veg Zinger Burger]{"entity": "item", "role": "from"} with [Double Chicken Zinger]{"entity": "item", "role": "to"}
+    - swap [Pepsi]{"entity": "item", "role": "from"} for [Mirinda]{"entity": "item", "role": "to"}
+    - change [Tandoori Zinger Burger]{"entity": "item", "role": "from"} to [Classic Chicken Burger]{"entity": "item", "role": "to"}
+    - instead of [Fries]{"entity": "item", "role": "from"} I want [Cheese Fries]{"entity": "item", "role": "to"}
+    - switch [Mountain Dew]{"entity": "item", "role": "from"} to [Pepsi]{"entity": "item", "role": "to"}
+    - replace my [Zinger Burger Box]{"entity": "item", "role": "from"} with [Veg Zinger Box]{"entity": "item", "role": "to"}
+    - I'd like [Double Chicken Zinger]{"entity": "item", "role": "to"} instead of [Veg Zinger Burger]{"entity": "item", "role": "from"}
+    - swap the [French Fries]{"entity": "item", "role": "from"} for [Large Fries]{"entity": "item", "role": "to"}
+    - not [Regular Chicken Popcorn]{"entity": "item", "role": "from"} give me [2 Pc Hot & Crispy Chicken]{"entity": "item", "role": "to"}
+    - change [Mirinda]{"entity": "item", "role": "from"} to [Mountain Dew]{"entity": "item", "role": "to"}
+    - actually I want [Veg Zinger Box]{"entity": "item", "role": "to"} not [Zinger Burger Box]{"entity": "item", "role": "from"}
+    - switch the [Chocolate Lava Cake]{"entity": "item", "role": "from"} to [Chocolate Sundae]{"entity": "item", "role": "to"}
+    - make it [Chicken Strips]{"entity": "item", "role": "to"} instead of [2 Pc Hot & Crispy Chicken]{"entity": "item", "role": "from"}
+    - replace [Cheese Fries]{"entity": "item", "role": "from"} with [Large Fries]{"entity": "item", "role": "to"}
+    - replace [Chicken Zinger Burger]{"entity": "item", "role": "from"} with [Tandoori Zinger Burger]{"entity": "item", "role": "to"}
+    - swap [Hot Wings]{"entity": "item", "role": "from"} for [Chicken Strips]{"entity": "item", "role": "to"}
+    - change [Classic Chicken Burger]{"entity": "item", "role": "from"} to [Zinger Pro Burger]{"entity": "item", "role": "to"}
+    - instead of [Peri Peri Fries]{"entity": "item", "role": "from"} I want [French Fries]{"entity": "item", "role": "to"}
+    - switch [7Up]{"entity": "item", "role": "from"} to [Mirinda]{"entity": "item", "role": "to"}
+    - replace [Soft Serve Ice Cream]{"entity": "item", "role": "from"} with [Chocolate Lava Cake]{"entity": "item", "role": "to"}
+    - swap [Chicken Rice Bowl]{"entity": "item", "role": "from"} for [Popcorn Chicken Rice Bowl]{"entity": "item", "role": "to"}
+    - change [Veg Rice Bowl]{"entity": "item", "role": "from"} to [Chicken Rice Bowl]{"entity": "item", "role": "to"}
+    - instead of [Ultimate Savings Bucket]{"entity": "item", "role": "from"} I want [All-in-One Bucket]{"entity": "item", "role": "to"}
+    - swap [6 Pc Hot & Crispy Chicken]{"entity": "item", "role": "from"} for [8 Pc Hot & Crispy Chicken]{"entity": "item", "role": "to"}
+    - change [4 Pc Hot & Crispy Chicken]{"entity": "item", "role": "from"} to [6 Pc Hot & Crispy Chicken]{"entity": "item", "role": "to"}
+    - instead of [6 Pc Peri Peri Chicken]{"entity": "item", "role": "from"} give me [8 Pc Peri Peri Chicken]{"entity": "item", "role": "to"}
+    - switch [Regular Chicken Popcorn]{"entity": "item", "role": "from"} to [Large Chicken Popcorn]{"entity": "item", "role": "to"}
+    - replace [Classic Zinger Burger]{"entity": "item", "role": "from"} with [Double Chicken Zinger]{"entity": "item", "role": "to"}
+    - swap [zinger]{"entity": "item", "role": "from"} for [double zinger]{"entity": "item", "role": "to"}
+    - change [fries]{"entity": "item", "role": "from"} to [cheese fries]{"entity": "item", "role": "to"}
+    - instead of [pepsi]{"entity": "item", "role": "from"} I want [7up]{"entity": "item", "role": "to"}
+    - switch [wings]{"entity": "item", "role": "from"} to [strips]{"entity": "item", "role": "to"}
+    - replace [popcorn]{"entity": "item", "role": "from"} with [hot wings]{"entity": "item", "role": "to"}
+    - swap [burger]{"entity": "item", "role": "from"} for [rice bowl]{"entity": "item", "role": "to"}
+    - change [sundae]{"entity": "item", "role": "from"} to [lava cake]{"entity": "item", "role": "to"}
+    - instead of [soft serve]{"entity": "item", "role": "from"} give me [sundae]{"entity": "item", "role": "to"}
+    - replace [veg burger]{"entity": "item", "role": "from"} with [chicken burger]{"entity": "item", "role": "to"}
+    - swap [tandoori]{"entity": "item", "role": "from"} for [classic]{"entity": "item", "role": "to"}
+    - replace [Pepsi]{"entity": "item", "role": "from"} with [Mountain Dew]{"entity": "item", "role": "to"}
+    - swap [French Fries]{"entity": "item", "role": "from"} for [Cheese Fries]{"entity": "item", "role": "to"}
+    - exchange [Hot Wings]{"entity": "item", "role": "from"} for [Chicken Strips]{"entity": "item", "role": "to"}
+    - instead of [Chicken Zinger Burger]{"entity": "item", "role": "from"} give me [Double Chicken Zinger]{"entity": "item", "role": "to"}
+    - not [Pepsi]{"entity": "item", "role": "from"} I want [7Up]{"entity": "item", "role": "to"}
+    - switch [Veg Zinger Burger]{"entity": "item", "role": "from"} to [Tandoori Zinger Burger]{"entity": "item", "role": "to"}
+    - change from [Chocolate Sundae]{"entity": "item", "role": "from"} to [Chocolate Lava Cake]{"entity": "item", "role": "to"}
+    - I want [Large Fries]{"entity": "item", "role": "to"} not [French Fries]{"entity": "item", "role": "from"}
+    - can you replace [Pepsi]{"entity": "item", "role": "from"} with [7Up]{"entity": "item", "role": "to"}
+    - could you swap [French Fries]{"entity": "item", "role": "from"} for [Large Fries]{"entity": "item", "role": "to"}
+    - would you change [Hot Wings]{"entity": "item", "role": "from"} to [Chicken Strips]{"entity": "item", "role": "to"}
+    - please switch [Cheese Fries]{"entity": "item", "role": "from"} to [Peri Peri Fries]{"entity": "item", "role": "to"}
+    - I changed my mind want [Double Chicken Zinger]{"entity": "item", "role": "to"} instead of [Chicken Zinger Burger]{"entity": "item", "role": "from"}
+    - on second thought [Cheese Fries]{"entity": "item", "role": "to"} not [French Fries]{"entity": "item", "role": "from"}
+    - actually prefer [Tandoori Zinger Burger]{"entity": "item", "role": "to"} over [Classic Chicken Burger]{"entity": "item", "role": "from"}
+    - you know what replace [Pepsi]{"entity": "item", "role": "from"} with [Mountain Dew]{"entity": "item", "role": "to"}
+    - let me change [Chocolate Lava Cake]{"entity": "item", "role": "from"} to [Chocolate Sundae]{"entity": "item", "role": "to"}
+    - better idea swap [Veg Rice Bowl]{"entity": "item", "role": "from"} for [Chicken Rice Bowl]{"entity": "item", "role": "to"}
+    - upgrade [French Fries]{"entity": "item", "role": "from"} to [Cheese Fries]{"entity": "item", "role": "to"}
+    - upgrade [Regular Chicken Popcorn]{"entity": "item", "role": "from"} to [Large Chicken Popcorn]{"entity": "item", "role": "to"}
+    - upgrade [4 Pc Hot & Crispy Chicken]{"entity": "item", "role": "from"} to [6 Pc Hot & Crispy Chicken]{"entity": "item", "role": "to"}
+    - downgrade [Large Fries]{"entity": "item", "role": "from"} to [French Fries]{"entity": "item", "role": "to"}
+    - downgrade [8 Pc Hot & Crispy Chicken]{"entity": "item", "role": "from"} to [6 Pc Hot & Crispy Chicken]{"entity": "item", "role": "to"}
+    - make it the bigger one [8 Pc Peri Peri Chicken]{"entity": "item", "role": "to"} not [6 Pc Peri Peri Chicken]{"entity": "item", "role": "from"}
+    - make it the smaller one [French Fries]{"entity": "item", "role": "to"} not [Large Fries]{"entity": "item", "role": "from"}
+    - I meant [Double Chicken Zinger]{"entity": "item", "role": "to"} not [Chicken Zinger Burger]{"entity": "item", "role": "from"}
+    - sorry wrong one replace [Chicken Zinger Burger]{"entity": "item", "role": "from"} with [Zinger Pro Burger]{"entity": "item", "role": "to"}
+    - my mistake change [Hot Wings]{"entity": "item", "role": "from"} to [Large Chicken Popcorn]{"entity": "item", "role": "to"}
+    - that was wrong I want [Tandoori Zinger Burger]{"entity": "item", "role": "to"} instead of [Classic Chicken Burger]{"entity": "item", "role": "from"}
+    - wait not [fries]{"entity": "item", "role": "from"} I meant [cheese fries]{"entity": "item", "role": "to"}
+    - no no not [Pepsi]{"entity": "item", "role": "from"} the [Mirinda]{"entity": "item", "role": "to"}
+
+# ===========================================================================
+# CONTRASTING EXAMPLES - Reduce confusion between update_item and remove_item
+# ===========================================================================
+# These help the model distinguish between similar-sounding requests
+
+# REMOVE vs UPDATE - emphasize complete removal keywords (no replacement/modification)
+- intent: remove_item
+  examples: |
+    - remove [Pepsi](item) completely
+    - delete [Hot Wings](item) from my order
+    - cancel [Cheese Fries](item) entirely
+    - take out [Chicken Strips](item) from cart
+    - don't want [Chicken Zinger Burger](item) at all
+    - get rid of [French Fries](item)
+    - scratch [Mountain Dew](item) off the list
+    - no [Chocolate Lava Cake](item) please
+    - just remove it entirely
+    - take it out completely
+    - I don't want it anymore
+    - cancel that item completely
+
+- intent: clear_order
+  examples: |
+    - cancel my order
+    - clear everything
+    - start over
+    - remove everything
+    - cancel all items
+    - I want to start fresh
+    - reset my order
+    - take everything off
+    - forget my order
+    - clear the cart
+    - I changed my mind about everything
+    - wipe my order
+    - scrap the whole order
+    - cancel all
+    - let's restart
+    - remove all items
+    - delete everything and let me start again
+    - cancel entire order
+    - delete all items
+    - empty the cart
+    - empty my cart
+    - clear cart
+    - reset cart
+    - wipe cart
+    - scrap everything
+    - trash the order
+    - dump the order
+    - throw away the order
+    - discard everything
+    - discard the order
+    - get rid of everything
+    - remove all
+    - take off all items
+    - cancel the whole thing
+    - cancel everything
+    - forget everything
+    - forget all items
+    - delete the order
+    - delete my order
+    - delete whole order
+    - start again
+    - begin again
+    - new order
+    - fresh order
+    - fresh start
+    - clean slate
+    - blank cart
+    - zero out
+    - clear all
+    - reset all
+    - wipe all
+    - scratch everything
+    - scratch the order
+    - nvm cancel everything
+    - nevermind cancel all
+    - changed my mind clear order
+    - dont want anything anymore
+    - I dont want any of this
+    - remove it all
+    - take it all off
+    - clear this order
+    - reset this order
+    - cancel this order
+    - delete this order
+    - hmm clear everything
+    - uh cancel my order
+    - wait remove everything
+    - actually start over
+    - umm forget my order
+    - hold on cancel all
+    - sorry cancel entire order
+    - my bad clear everything
+    - oops remove all items
+    - wrong order cancel everything
+    - mistake delete all
+    - I messed up clear cart
+    - start from scratch
+    - back to zero
+    - back to beginning
+    - go back to start
+    - redo the order
+    - redo my order
+    - order from start
+    - order fresh
+    - can you cancel my order
+    - could you clear everything
+    - would you remove all items
+    - please cancel all
+    - kindly clear the cart
+    - pls remove everything
+    - plz cancel order
+    - cancel kr do
+    - sab hata do
+    - poora order cancel
+    - sab clear kar do
+    - full reset
+    - complete reset
+    - total cancel
+    - absolute clear
+    - everything out
+    - all out
+    - nothing now
+    - want nothing
+    - cancel sab
+    - hata sab kuch
+
+# ---------------------------------------------------------------------------
+# CART STATE & CHECKOUT
+# ---------------------------------------------------------------------------
+
+- intent: view_cart
+  examples: |
+    - what's in my order
+    - show my cart
+    - what have I ordered so far
+    - show my current order
+    - read back my order
+    - what do I have
+    - what's my order
+    - cart please
+    - review my order
+    - what have I added
+    - tell me what I've got
+    - order summary please
+    - show me what I've ordered
+    - recap my order
+    - what's in the cart
+    - show cart
+    - my cart
+    - my order
+    - current order
+    - order status
+    - order so far
+    - what's ordered
+    - whats in cart
+    - whats in my cart
+    - whats my order
+    - wat have I ordered
+    - wat do I have
+    - show me my order
+    - display my order
+    - display cart
+    - list my order
+    - list my items
+    - list cart items
+    - view order
+    - view my order
+    - view cart
+    - view my cart
+    - see my order
+    - see my cart
+    - see what I ordered
+    - check my order
+    - check my cart
+    - check what I have
+    - look at my order
+    - look at cart
+    - what did I order
+    - what did I add
+    - what did I get
+    - what all did I order
+    - what have I got
+    - what have I gotten
+    - what items did I add
+    - what's been ordered
+    - order details
+    - order info
+    - order information
+    - cart details
+    - cart info
+    - cart summary
+    - order overview
+    - order review
+    - order recap
+    - quick summary
+    - summary please
+    - recap please
+    - details please
+    - read my order
+    - read order back
+    - tell me my order
+    - tell me what's in cart
+    - repeat my order
+    - repeat back my order
+    - say my order
+    - confirm what I have
+    - confirm my items
+    - verify my order
+    - verify cart
+    - double check order
+    - hmm what's in my order
+    - uh show cart
+    - wait what did I order
+    - umm what have I added
+    - let me see what I ordered
+    - let me check my order
+    - let me check cart
+    - can I see my order
+    - can I see my cart
+    - can you show my order
+    - could you show my cart
+    - would you read my order
+    - please show my order
+    - please tell me what I ordered
+    - kindly recap my order
+    - pls show cart
+    - plz show order
+    - order dikhao
+    - cart dikhao
+    - kya order kiya
+    - mera order kya hai
+    - how much so far
+    - total so far
+    - bill so far
+    - running total
+    - current total
+    - order total
+    - cart total
+    - how many items
+    - how many items in cart
+    - count my items
+    - number of items
+    - is there anything in cart
+    - did I order anything
+    - have I ordered anything
+    - anything in my order
+    - anything in cart
+    - is cart empty
+    - is my order empty
+    - do I have items
+    - do I have anything
+    - show my cart only
+    - display my order only
+    - just list my cart items
+    - tell me what I have right now only
+
+- intent: confirm_order
+  examples: |
+    - that's all
+    - I'm done ordering
+    - place the order
+    - checkout
+    - finalize my order
+    - that's everything
+    - submit my order
+    - go ahead and place it
+    - I'm ready to order
+    - confirm my order
+    - done place it
+    - yes place it
+    - proceed with the order
+    - let's go with that
+    - confirm and submit
+    - that's my complete order
+    - place order
+    - place my order
+    - confirm order
+    - submit order
+    - finalize order
+    - complete order
+    - complete my order
+    - finish order
+    - finish my order
+    - done ordering
+    - done with order
+    - order done
+    - order complete
+    - that's it
+    - that is all
+    - that would be all
+    - that will be all
+    - nothing else
+    - nothing more
+    - no more items
+    - no more additions
+    - all done
+    - I'm all done
+    - I'm finished
+    - I'm done
+    - finished ordering
+    - finished with order
+    - order is complete
+    - order is done
+    - order is finalized
+    - ready to place
+    - ready to checkout
+    - ready to submit
+    - ready to confirm
+    - ready to order
+    - let's checkout
+    - let's place order
+    - let's confirm
+    - let's finalize
+    - let's complete
+    - go ahead
+    - go for it
+    - proceed
+    - continue
+    - move forward
+    - process order
+    - process my order
+    - process it
+    - book order
+    - book my order
+    - book it
+    - send order
+    - send my order
+    - send it
+    - make it happen
+    - do it
+    - execute order
+    - execute
+    - confirm
+    - confirmed
+    - submit
+    - submitted
+    - finalize
+    - finalized
+    - complete
+    - completed
+    - place
+    - placed
+    - done
+    - thats all
+    - thats it
+    - thats everything
+    - dats all
+    - dats it
+    - dats everything
+    - ok place order
+    - okay confirm order
+    - alright submit order
+    - sure place it
+    - yes confirm it
+    - yeah finalize it
+    - yep complete it
+    - yup proceed
+    - hmm that's all
+    - uh I'm done
+    - wait that's everything
+    - umm place order
+    - actually I'm done
+    - ok I'm finished
+    - alright that's it
+    - can you place my order
+    - could you confirm order
+    - would you submit it
+    - please place order
+    - please confirm
+    - kindly finalize
+    - pls place order
+    - plz submit
+    - order kr do
+    - confirm kr do
+    - place kr do
+    - ho gaya order
+    - bas itna hi
+    - itna hi chahiye
+    - all good place it
+    - looks good confirm
+    - perfect submit
+    - great place order
+    - awesome confirm it
+    - cool finalize
+    - sounds good proceed
+    - order looks right place it
+    - cart is correct confirm
+    - everything correct submit
+    - no changes place it
+    - happy with order confirm
+    - satisfied submit order
+    - that's my final order
+    - final order
+    - lock it in
+    - lock order
+    - close order
+    - seal the deal
+    - make the order
+    - ring me up
+    - cash me out
+    - check me out
+    - I'm good
+    - good to go
+    - all set
+    - we're good
+    - order now
+    - order it now
+    - place it now
+    - confirm now
+    - submit now
+    - confirm the order now
+    - place my order now
+    - finalize the order now
+    - checkout now
+
+# ---------------------------------------------------------------------------
+# STANDALONE SPECIAL REQUESTS (no item referenced in the utterance)
+# ---------------------------------------------------------------------------
+
+- intent: add_special_request
+  examples: |
+    - [no mayo](modifier) please
+    - [extra spicy](modifier)
+    - [no onions](modifier)
+    - [extra sauce](modifier) on the side
+    - [well done](modifier) please
+    - [no pickles](modifier)
+    - make it [mild](modifier)
+    - [extra crispy](modifier) please
+    - without [ketchup](modifier)
+    - [less salt](modifier) on the fries
+    - [no cheese](modifier) please
+    - keep it [plain](modifier)
+    - [no lettuce](modifier)
+    - [extra hot](modifier) please
+    - [lightly salted](modifier) fries
+    - [no tomato](modifier)
+    - [extra cheese](modifier)
+    - [extra ketchup](modifier)
+    - [extra mustard](modifier)
+    - [no mustard](modifier)
+    - [double sauce](modifier)
+    - [light sauce](modifier)
+    - [heavy sauce](modifier)
+    - [no sauce](modifier)
+    - [spicy](modifier) please
+    - [very spicy](modifier)
+    - [not spicy](modifier)
+    - [less spicy](modifier)
+    - [medium spicy](modifier)
+    - [mild heat](modifier)
+    - [extra heat](modifier)
+    - [no heat](modifier)
+    - [crispy](modifier) please
+    - [extra crispy](modifier) please
+    - [super crispy](modifier)
+    - [less crispy](modifier)
+    - [soft](modifier) please
+    - [fresh](modifier) please
+    - [hot](modifier) and [fresh](modifier)
+    - [warm](modifier) please
+    - [no ice](modifier) in drink
+    - [extra ice](modifier)
+    - [less ice](modifier)
+    - [light ice](modifier)
+    - [no straw](modifier)
+    - [extra napkins](modifier)
+    - [no napkins](modifier)
+    - [cut in half](modifier)
+    - [not cut](modifier)
+    - [separate sauce](modifier)
+    - [sauce on side](modifier)
+    - [dressing on side](modifier)
+    - [toasted bun](modifier)
+    - [untoasted](modifier)
+    - [extra toasted](modifier)
+    - [no bun](modifier)
+    - [double meat](modifier)
+    - [extra meat](modifier)
+    - [less meat](modifier)
+    - [extra veggies](modifier)
+    - [no veggies](modifier)
+    - [extra lettuce](modifier)
+    - [extra onions](modifier)
+    - [grilled onions](modifier)
+    - [raw onions](modifier)
+    - [extra pickles](modifier)
+    - [extra jalapeños](modifier)
+    - [no jalapeños](modifier)
+    - [add jalapeños](modifier)
+    - make it [gluten free](modifier)
+    - [dairy free](modifier) please
+    - [no egg](modifier)
+    - [vegan](modifier) option
+    - [halal](modifier) please
+    - can you make it [spicy](modifier)
+    - could it be [extra crispy](modifier)
+    - would you make it [mild](modifier)
+    - please [no mayo](modifier)
+    - kindly [extra sauce](modifier)
+    - pls [no onions](modifier)
+    - plz [extra cheese](modifier)
+    - I want it [plain](modifier)
+    - I need it [spicy](modifier)
+    - give me [extra crispy](modifier)
+    - make mine [no lettuce](modifier)
+    - keep mine [simple](modifier)
+    - [thoda spicy](modifier)
+    - [zyada spicy](modifier)
+    - [kam spicy](modifier)
+    - [ekdum plain](modifier)
+    - [extra chatpata](modifier)
+    - hmm [no mayo](modifier)
+    - uh [extra spicy](modifier)
+    - wait [no onions](modifier)
+    - actually [extra sauce](modifier)
+    - umm [mild](modifier) please
+    - hold on [extra crispy](modifier)
+    - oh [no pickles](modifier)
+    - and [extra cheese](modifier)
+    - also [no lettuce](modifier)
+    - plus [extra ketchup](modifier)
+    - with [extra sauce](modifier)
+    - can I get [extra spicy](modifier)
+    - could I have [no mayo](modifier)
+    - would you do [extra crispy](modifier)
+    - is [mild](modifier) possible
+    - [allergen free](modifier) please
+    - [nut free](modifier)
+    - [peanut free](modifier)
+    - I'm allergic make it [no nuts](modifier)
+    - allergy so [no cheese](modifier)
+
+# ---------------------------------------------------------------------------
+# COMPARISON / INQUIRY INTENTS
+# ---------------------------------------------------------------------------
+
+- intent: compare_items
+  examples: |
+    - which is better [Chicken Zinger Burger](item) or [Double Chicken Zinger](item)
+    - what's the difference between [zinger](item) and [double zinger](item)
+    - [Hot Wings](item) vs [Chicken Strips](item)
+    - compare [French Fries](item) and [Cheese Fries](item)
+    - which one is spicier [Tandoori Zinger Burger](item) or [Chicken Zinger Burger](item)
+    - is [Double Chicken Zinger](item) bigger than [Chicken Zinger Burger](item)
+    - [Ultimate Savings Bucket](item) or [All-in-One Bucket](item) which is better value
+    - what's better [Pepsi](item) or [Mountain Dew](item)
+    - [Chocolate Lava Cake](item) vs [Chocolate Sundae](item)
+    - should I get [Chicken Rice Bowl](item) or [Popcorn Chicken Rice Bowl](item)
+    - difference between [zinger box](item) and [veg zinger box](item)
+    - [6 Pc Hot & Crispy Chicken](item) vs [6 Pc Peri Peri Chicken](item)
+    - which has more pieces [Ultimate Savings Bucket](item) or [All-in-One Bucket](item)
+    - is [Zinger Pro Burger](item) worth it over [Classic Zinger Burger](item)
+    - which is more filling [bucket](item) or [zinger box](item)
+    - [wings](item) or [popcorn](item) which is tastier
+    - compare [peri peri fries](item) with [cheese fries](item)
+    - which should I pick [tandoori zinger](item) or [classic zinger](item)
+    - [strips](item) vs [wings](item)
+    - which is spicier [peri peri chicken](item) or [hot wings](item)
+    - better deal [Zinger Burger Box](item) or [Chicken Meal Box](item)
+    - [veg rice bowl](item) or [chicken rice bowl](item) more filling
+    - is [large fries](item) much bigger than [regular fries](item)
+    - [soft serve](item) or [sundae](item) for dessert
+    - which combo is bigger
+    - which is more popular
+    - which one do people prefer
+    - whats the difference
+    - compare these two
+    - help me choose between them
+    - which should I get
+    - which is better value for money
+    - which has more food
+    - which is healthier
+
+
+# ---------------------------------------------------------------------------
+# MULTI-INTENT COMBINATIONS
+# These compound intents handle messages with multiple user goals
+# ---------------------------------------------------------------------------
+
+- intent: add_item+view_cart
+  examples: |
+    - add a [zinger burger](item) and show me my order
+    - can I get a [pepsi](item) and also view my cart
+    - throw in [large fries](item) and then show what I have so far
+    - [2](quantity) [hot wings](item) and let me see my cart
+    - add [mountain dew](item) and check my order please
+    - [chicken strips](item) and show me the cart
+    - put in [cheese fries](item) and view cart
+    - add [chocolate sundae](item) then show order
+    - get me [mirinda](item) and display my cart
+    - add [zinger box](item) and what's in my order
+    - [tandoori zinger](item) and show cart
+    - put [chicken popcorn](item) in and view order
+    - [double zinger](item) and let me see what I have
+    - add [peri peri chicken](item) and show order
+    - get [lava cake](item) and view my cart
+    - [veg zinger](item) and display cart please
+    - add [chicken rice bowl](item) then show cart
+    - throw in [hot wings](item) and see my order
+    - [ultimate bucket](item) and show what's there
+    - put in [classic burger](item) and view cart
+    - add [regular fries](item) and check cart
+    - get [chocolate sundae](item) and show order
+    - [sprite](item) and view my order please
+    - add [chicken meal box](item) then display cart
+    - throw in [veg rice bowl](item) and show cart
+    - [10 pc strips](item) and let me see order
+    - add [cheese fries](item) and view what I have
+    - get me [pepsi](item) and show my cart
+    - [zinger pro](item) and display order
+    - put [french fries](item) in and show cart
+    - add [all in one bucket](item) and view order
+    - [6 pc hot and crispy](item) and show cart
+    - throw in [soft serve](item) and let me see
+    - add [mountain dew](item) and check my order
+    - get [veg strips](item) and view cart please
+    - [8 pc peri peri](item) and show order
+    - add [chicken strips bucket](item) then display cart
+    - put in [mirinda](item) and show what's there
+    - [large popcorn](item) and view my order
+
+- intent: remove_item+view_cart
+  examples: |
+    - remove the [pepsi](item) and show my cart
+    - take out [fries](item) and show what's left
+    - delete [chicken strips](item) from my order and show cart
+    - drop the [hot wings](item) and view my order
+    - remove [zinger burger](item) and let me see what I have
+    - cancel [mountain dew](item) and show cart
+    - get rid of [cheese fries](item) and view my order
+    - pull out [mirinda](item) and display cart
+    - remove [chocolate sundae](item) and show what's there
+    - take out [tandoori zinger](item) and view cart
+    - delete [veg zinger](item) and show order
+    - drop [chicken popcorn](item) and let me see
+    - remove [sprite](item) and display my cart
+    - cancel [double zinger](item) and view order
+    - get rid of [peri peri fries](item) and show cart
+    - take out [lava cake](item) and see my order
+    - delete [chicken rice bowl](item) and view cart
+    - remove [ultimate bucket](item) and show what I have
+    - drop [french fries](item) and display order
+    - cancel [soft serve](item) and view my cart
+    - get rid of [classic burger](item) and show cart
+    - pull out [veg rice bowl](item) and let me see
+    - remove [10 pc strips](item) and view order
+    - take out [chicken meal box](item) and show cart
+    - delete [all in one bucket](item) and display my order
+    - drop [6 pc hot and crispy](item) and view cart
+    - remove [8 pc peri peri](item) and show what's there
+    - cancel [large popcorn](item) and let me see order
+    - get rid of [zinger pro](item) and view my cart
+    - take out [veg strips](item) and show order
+
+- intent: add_item+remove_item
+  examples: |
+    - remove the [chicken strips]{"entity":"item","role":"from"} and add [mountain dew]{"entity":"item","role":"to"}
+    - take out [pepsi]{"entity":"item","role":"from"} and put in [7up]{"entity":"item","role":"to"}
+    - drop [fries]{"entity":"item","role":"from"} and add [cheese fries]{"entity":"item","role":"to"}
+    - remove [hot wings]{"entity":"item","role":"from"} and add [chicken popcorn]{"entity":"item","role":"to"}
+    - cancel [mirinda]{"entity":"item","role":"from"} and add [mountain dew]{"entity":"item","role":"to"}
+    - delete [zinger burger]{"entity":"item","role":"from"} and add [double chicken zinger]{"entity":"item","role":"to"}
+    - get rid of [large fries]{"entity":"item","role":"from"} and add [peri peri fries]{"entity":"item","role":"to"}
+    - remove [sundae]{"entity":"item","role":"from"} and add [lava cake]{"entity":"item","role":"to"}
+    - take out [sprite]{"entity":"item","role":"from"} and add [pepsi]{"entity":"item","role":"to"}
+    - drop [veg zinger]{"entity":"item","role":"from"} and add [tandoori zinger]{"entity":"item","role":"to"}
+    - remove [chicken rice bowl]{"entity":"item","role":"from"} and add [popcorn rice bowl]{"entity":"item","role":"to"}
+    - cancel [classic burger]{"entity":"item","role":"from"} and add [zinger pro]{"entity":"item","role":"to"}
+    - delete [regular fries]{"entity":"item","role":"from"} and add [large fries]{"entity":"item","role":"to"}
+    - remove [soft serve]{"entity":"item","role":"from"} and add [chocolate sundae]{"entity":"item","role":"to"}
+    - take out [chicken meal box]{"entity":"item","role":"from"} and add [zinger box]{"entity":"item","role":"to"}
+    - remove [6 pc hot and crispy]{"entity":"item","role":"from"} and add [8 pc peri peri]{"entity":"item","role":"to"}
+    - drop [veg rice bowl]{"entity":"item","role":"from"} and add [chicken rice bowl]{"entity":"item","role":"to"}
+    - cancel [french fries]{"entity":"item","role":"from"} and add [cheese fries]{"entity":"item","role":"to"}
+    - delete [10 pc strips]{"entity":"item","role":"from"} and add [ultimate bucket]{"entity":"item","role":"to"}
+    - remove [small popcorn]{"entity":"item","role":"from"} and add [large popcorn]{"entity":"item","role":"to"}
+    - take out [all in one bucket]{"entity":"item","role":"from"} and add [zinger burger box]{"entity":"item","role":"to"}
+    - remove [veg strips]{"entity":"item","role":"from"} and add [chicken strips]{"entity":"item","role":"to"}
+    - drop [mirinda]{"entity":"item","role":"from"} and add [sprite]{"entity":"item","role":"to"}
+    - cancel [tandoori zinger]{"entity":"item","role":"from"} and add [double zinger]{"entity":"item","role":"to"}
+    - delete [lava cake]{"entity":"item","role":"from"} and add [chocolate sundae]{"entity":"item","role":"to"}
+    - remove [peri peri fries]{"entity":"item","role":"from"} and add [regular fries]{"entity":"item","role":"to"}
+    - take out [chicken popcorn]{"entity":"item","role":"from"} and add [hot wings]{"entity":"item","role":"to"}
+    - remove [zinger pro]{"entity":"item","role":"from"} and add [classic burger]{"entity":"item","role":"to"}
+    - drop [8 pc chicken]{"entity":"item","role":"from"} and add [6 pc chicken]{"entity":"item","role":"to"}
+    - cancel [popcorn rice bowl]{"entity":"item","role":"from"} and add [veg rice bowl]{"entity":"item","role":"to"}
+    - remove [Large Fries]{"entity":"item","role":"from"} and add [Cheese Fries]{"entity":"item","role":"to"}
+    - remove [Pepsi]{"entity":"item","role":"from"} then add [Mountain Dew]{"entity":"item","role":"to"}
+    - remove [Regular Chicken Popcorn]{"entity":"item","role":"from"} and add [Chicken Strips]{"entity":"item","role":"to"}
+    - remove [2](quantity) [Large Fries]{"entity":"item","role":"from"} and add [1](quantity) [Cheese Fries]{"entity":"item","role":"to"}
+    - remove [Pepsi]{"entity":"item","role":"from"} and add [Mountain Dew]{"entity":"item","role":"to"}
+    - [Pepsi]{"entity":"item","role":"from"} hatao aur [Mountain Dew]{"entity":"item","role":"to"} add karo
+    - [Large Fries]{"entity":"item","role":"from"} nikal do and [Chicken Strips]{"entity":"item","role":"to"} daal do
+    - remove [Chocolate Sundae]{"entity":"item","role":"from"} and add [Chocolate Lava Cake]{"entity":"item","role":"to"}
+    - remove [Veg Zinger Box]{"entity":"item","role":"from"} and add [Zinger Burger Box]{"entity":"item","role":"to"}
+    - remove [Hot Wings]{"entity":"item","role":"from"} and add [Chicken Strips]{"entity":"item","role":"to"}
+    - remove [small](size) [French Fries]{"entity":"item","role":"from"} and add [large](size) [Large Fries]{"entity":"item","role":"to"}
+
+- intent: add_item+confirm_order
+  examples: |
+    - add [fries](item) and place the order
+    - get me [pepsi](item) and confirm
+    - add [zinger burger](item) and that's all
+    - throw in [chicken strips](item) and place order
+    - [mountain dew](item) and confirm my order
+    - add [cheese fries](item) and finalize
+    - get [hot wings](item) and place the order please
+    - add [chocolate sundae](item) and confirm order
+    - [mirinda](item) and that's everything
+    - throw in [tandoori zinger](item) and place order
+    - add [veg zinger](item) and I'm done
+    - get me [double zinger](item) and confirm
+    - add [chicken popcorn](item) and finalize order
+    - [lava cake](item) and place the order
+    - throw in [peri peri fries](item) and confirm
+    - add [sprite](item) and that's all I need
+    - get [chicken rice bowl](item) and place order
+    - add [ultimate bucket](item) and confirm my order
+    - [veg rice bowl](item) and finalize everything
+    - throw in [classic burger](item) and place order please
+    - add [french fries](item) and that's it
+    - get me [soft serve](item) and confirm order
+    - add [chicken meal box](item) and I'm ready
+    - [10 pc strips](item) and place the order
+    - throw in [all in one bucket](item) and confirm
+    - add [6 pc hot and crispy](item) and finalize
+    - get [8 pc peri peri](item) and place order
+    - add [large popcorn](item) and that's everything
+    - [zinger pro](item) and confirm my order please
+    - throw in [veg strips](item) and place order
+    - add [popcorn rice bowl](item) and I'm done ordering
+    - get me [chicken strips bucket](item) and confirm
+    - add [large fries](item) and finalize my order
+    - [zinger box](item) and that's all place order
+    - add [regular fries](item) and confirm please
+    - get [chocolate sundae](item) and I'm ready to order
+    - add [pepsi](item) then place my order
+    - throw in [mountain dew](item) then confirm
+
+- intent: remove_item+confirm_order
+  examples: |
+    - remove the [fries](item) and confirm
+    - take out [pepsi](item) and place the order
+    - delete [chicken strips](item) and that's all
+    - drop [hot wings](item) and confirm order
+    - remove [zinger burger](item) and finalize
+    - cancel [mountain dew](item) and place order
+    - get rid of [cheese fries](item) and confirm
+    - take out [mirinda](item) and that's everything
+    - remove [chocolate sundae](item) and place the order
+    - delete [tandoori zinger](item) and confirm my order
+    - drop the [veg zinger](item) and finalize
+    - remove [double zinger](item) and I'm done
+    - cancel [chicken popcorn](item) and place order
+    - get rid of [lava cake](item) and confirm
+    - take out [peri peri fries](item) and that's it
+    - remove [sprite](item) and place the order please
+    - delete [chicken rice bowl](item) and confirm order
+    - drop [ultimate bucket](item) and finalize everything
+    - remove [veg rice bowl](item) and that's all
+    - cancel [classic burger](item) and place order
+    - get rid of [french fries](item) and confirm
+    - take out [soft serve](item) and I'm ready
+    - remove [chicken meal box](item) and place the order
+    - delete [10 pc strips](item) and confirm my order
+    - drop [all in one bucket](item) and finalize
+    - remove [6 pc hot and crispy](item) and that's everything
+    - cancel [8 pc peri peri](item) and place order
+    - get rid of [large popcorn](item) and confirm
+    - take out [zinger pro](item) and place the order please
+    - remove [veg strips](item) and I'm done ordering
+
+- intent: view_cart+confirm_order
+  examples: |
+    - show my cart and then confirm
+    - view my order and place it
+    - let me see what I have and confirm
+    - display my cart and finalize
+    - show me my order then place it
+    - check my cart and confirm order
+    - view what's there and finalize
+    - show order and confirm
+    - display cart then place order
+    - let me see my cart and I'm done
+    - show what I ordered and confirm
+    - view my cart and that's all
+    - check my order and place it
+    - show me the cart and finalize
+    - display my order and confirm
+    - let me see what's in my cart then confirm
+    - show cart and place the order
+    - view order and finalize everything
+    - check what I have and confirm
+    - show my order and I'm ready
+    - display cart and place order please
+    - view my cart then confirm order
+    - show me what's there and finalize
+    - let me see the order and confirm
+    - check cart and place it
+    - show order then confirm
+    - display what I have and finalize
+    - view cart and I'm done
+    - show my cart and place order
+    - check my order then confirm
+
+
+# ===========================================================================
+# LOOKUP TABLES — boost entity recognition for known menu items, sizes, etc.
+# ===========================================================================
+
+- lookup: item
+  examples: |
+    - 2 Pc Hot & Crispy Chicken
+    - 4 Pc Hot & Crispy Chicken
+    - 6 Pc Hot & Crispy Chicken
+    - 8 Pc Hot & Crispy Chicken
+    - 10 Pc Hot & Crispy Chicken
+    - 12 Pc Hot & Crispy Chicken
+    - 6 Pc Peri Peri Chicken
+    - 8 Pc Peri Peri Chicken
+    - Large Chicken Popcorn
+    - Regular Chicken Popcorn
+    - Chicken Strips
+    - Hot Wings
+    - Veg Zinger Burger
+    - Chicken Zinger Burger
+    - Double Chicken Zinger
+    - Tandoori Zinger Burger
+    - Classic Chicken Burger
+    - Zinger Pro Burger
+    - Classic Zinger Burger
+    - Ultimate Savings Bucket
+    - All-in-One Bucket
+    - 10 Pc Strips Bucket
+    - Zinger Burger Box
+    - Veg Zinger Box
+    - Chicken Meal Box
+    - Popcorn Chicken Box
+    - Veg Strips
+    - French Fries
+    - Large Fries
+    - Peri Peri Fries
+    - Cheese Fries
+    - Veg Rice Bowl
+    - Chicken Rice Bowl
+    - Popcorn Chicken Rice Bowl
+    - Chocolate Lava Cake
+    - Chocolate Sundae
+    - Soft Serve Ice Cream
+    - Pepsi
+    - Mirinda
+    - 7Up
+    - Mountain Dew
+    - zinger
+    - double zinger
+    - tandoori zinger
+    - classic zinger
+    - zinger pro
+    - veg zinger
+    - chicken zinger
+    - hot wings
+    - wings
+    - chicken wings
+    - spicy wings
+    - popcorn chicken
+    - chicken popcorn
+    - popcorn
+    - strips
+    - chicken strips
+    - hot and crispy
+    - hot crispy
+    - crispy chicken
+    - peri peri chicken
+    - peri peri
+    - fries
+    - french fries
+    - large fries
+    - cheese fries
+    - cheesy fries
+    - peri peri fries
+    - spicy fries
+    - rice bowl
+    - chicken rice bowl
+    - veg rice bowl
+    - popcorn rice bowl
+    - lava cake
+    - choco lava
+    - chocolate cake
+    - sundae
+    - chocolate sundae
+    - ice cream sundae
+    - soft serve
+    - ice cream
+    - bucket
+    - family bucket
+    - savings bucket
+    - ultimate bucket
+    - all in one
+    - all in one bucket
+    - strips bucket
+    - zinger box
+    - zinger meal
+    - veg box
+    - veg meal
+    - chicken meal
+    - popcorn box
+    - pepsi
+    - mirinda
+    - 7up
+    - seven up
+    - mountain dew
+    - dew
+    - veg strips
+
+- lookup: category
+  examples: |
+    - chicken
+    - burgers
+    - combos
+    - sides
+    - rice_bowls
+    - desserts
+    - beverages
+    - burger
+    - combo
+    - side
+    - rice bowl
+    - rice bowls
+    - dessert
+    - beverage
+    - drinks
+    - drink
+    - snacks
+    - snack
+    - meals
+    - meal
+    - buckets
+    - bucket
+    - boxes
+    - box
+    - value meals
+    - family meals
+    - family
+    - vegetarian
+    - veg
+    - non veg
+    - non vegetarian
+    - spicy
+    - crispy
+    - fried
+    - fried chicken
+    - hot and crispy
+    - peri peri
+    - tandoori
+    - premium
+    - popular
+    - best sellers
+    - trending
+    - sweets
+    - ice cream
+    - cold drinks
+    - soft drinks
+    - sodas
+    - fries
+    - starters
+    - appetizers
+    - mains
+    - entrees
+
+- lookup: size
+  examples: |
+    - small
+    - regular
+    - medium
+    - large
+    - big
+    - jumbo
+    - family size
+    - mini
+    - tiny
+    - XL
+    - extra large
+    - super size
+    - king size
+    - mega
+    - standard
+    - normal
+    - default
+    - bigger
+    - smaller
+    - larger
+    - full size
+    - half size
+
+- lookup: modifier
+  examples: |
+    - extra spicy
+    - mild
+    - no mayo
+    - no onions
+    - extra sauce
+    - extra crispy
+    - no pickles
+    - no ketchup
+    - no lettuce
+    - no cheese
+    - lightly salted
+    - extra hot
+    - plain
+    - well done
+    - less salt
+    - spicy
+    - very spicy
+    - not spicy
+    - less spicy
+    - medium spicy
+    - extra cheese
+    - extra ketchup
+    - extra mustard
+    - no mustard
+    - double sauce
+    - light sauce
+    - heavy sauce
+    - no sauce
+    - crispy
+    - super crispy
+    - less crispy
+    - soft
+    - fresh
+    - hot and fresh
+    - warm
+    - no ice
+    - extra ice
+    - less ice
+    - light ice
+    - no straw
+    - extra napkins
+    - cut in half
+    - separate sauce
+    - sauce on side
+    - toasted
+    - extra toasted
+    - no tomato
+    - extra tomato
+    - no veggies
+    - extra veggies
+    - extra lettuce
+    - extra onions
+    - grilled onions
+    - raw onions
+    - extra pickles
+    - extra jalapeños
+    - no jalapeños
+    - add jalapeños
+    - gluten free
+    - dairy free
+    - no egg
+    - vegan
+    - halal
+    - no bun
+    - extra meat
+    - double meat
+    - less meat
+    - allergy free
+    - nut free
+    - peanut free
+    - no nuts
+    - thoda spicy
+    - zyada spicy
+    - kam spicy
+    - ekdum plain
+    - chatpata
+
+# ===========================================================================
+# SYNONYMS — normalise surface forms to canonical entity values
+# ===========================================================================
+
+- synonym: veg_zinger_burger
+  examples: |
+    - veg zinger burger
+    - veg zinger
+    - veg burger
+    - zinger veg
+    - vegetarian zinger
+    - veggie zinger
+    - veg zingr
+    - veg zingerr
+
+- synonym: chicken_zinger_burger
+  examples: |
+    - chicken zinger burger
+    - chicken zinger
+    - zinger
+    - zinger burger
+    - zingerr
+    - zingr
+    - zingr burger
+    - chickin zinger
+    - chicken zingr
+
+- synonym: double_chicken_zinger
+  examples: |
+    - double chicken zinger
+    - double zinger
+    - double chicken
+    - dbl zinger
+    - double zingerr
+    - dubble zinger
+    - 2x zinger
+    - twin zinger
+
+- synonym: tandoori_zinger_burger
+  examples: |
+    - tandoori zinger burger
+    - tandoori zinger
+    - tandoori burger
+    - tandoori
+    - tandori zinger
+    - tanduri zinger
+    - tandoori zingerr
+
+- synonym: classic_chicken_burger
+  examples: |
+    - classic chicken burger
+    - classic chicken
+    - classic burger
+    - plain chicken burger
+    - regular chicken burger
+    - simple burger
+    - basic burger
+
+- synonym: zinger_pro_burger
+  examples: |
+    - zinger pro burger
+    - zinger pro
+    - pro zinger
+    - zingerpro
+    - zinger professional
+    - premium zinger
+
+- synonym: classic_zinger_burger
+  examples: |
+    - classic zinger burger
+    - classic zinger
+    - original zinger
+    - regular zinger
+    - standard zinger
+
+- synonym: 2_pc_hot_crispy_chicken
+  examples: |
+    - 2 pc hot crispy chicken
+    - hot and crispy
+    - hot & crispy
+    - hot crispy
+    - crispy chicken
+    - 2 piece hot crispy
+    - 2 pc chicken
+    - 2 piece chicken
+    - two piece chicken
+    - 2 pc hot and crispy
+    - 2 pc crispy
+    - two piece hot crispy
+
+- synonym: 4_pc_hot_crispy_chicken
+  examples: |
+    - 4 pc hot crispy chicken
+    - 4 piece chicken
+    - 4 pc chicken
+    - four piece chicken
+    - 4 pc hot crispy
+    - 4 piece hot and crispy
+    - 4 pc crispy
+
+- synonym: 6_pc_hot_crispy_chicken
+  examples: |
+    - 6 pc hot crispy chicken
+    - 6 piece chicken
+    - 6 pc chicken
+    - six piece chicken
+    - 6 pc hot crispy
+    - 6 piece hot and crispy
+    - half dozen chicken
+
+- synonym: 8_pc_hot_crispy_chicken
+  examples: |
+    - 8 pc hot crispy chicken
+    - 8 piece chicken
+    - 8 pc chicken
+    - eight piece chicken
+    - 8 pc hot crispy
+    - 8 piece hot and crispy
+
+- synonym: 10_pc_hot_crispy_chicken
+  examples: |
+    - 10 pc hot crispy chicken
+    - 10 piece chicken
+    - 10 pc chicken
+    - ten piece chicken
+    - 10 pc hot crispy
+
+- synonym: 12_pc_hot_crispy_chicken
+  examples: |
+    - 12 pc hot crispy chicken
+    - 12 piece chicken
+    - 12 pc chicken
+    - dozen chicken
+    - twelve piece chicken
+    - 12 pc hot crispy
+
+- synonym: 6_pc_peri_peri_chicken
+  examples: |
+    - 6 pc peri peri chicken
+    - 6 piece peri peri
+    - 6 pc peri peri
+    - six piece peri peri
+    - 6 peri peri chicken
+    - peri peri 6 pc
+
+- synonym: 8_pc_peri_peri_chicken
+  examples: |
+    - 8 pc peri peri chicken
+    - 8 piece peri peri
+    - 8 pc peri peri
+    - eight piece peri peri
+    - 8 peri peri chicken
+    - peri peri 8 pc
+
+- synonym: chicken_strips
+  examples: |
+    - chicken strips
+    - strips
+    - crispy strips
+    - tenders
+    - chicken tenders
+    - strip
+
+- synonym: regular_chicken_popcorn
+  examples: |
+    - regular chicken popcorn
+    - popcorn chicken
+    - popcorn
+    - regular popcorn
+    - chicken popcorn
+    - small popcorn
+    - popcorn regular
+    - popsorn chicken
+    - popcorn chickn
+
+- synonym: large_chicken_popcorn
+  examples: |
+    - large chicken popcorn
+    - large popcorn
+    - large popcorn chicken
+    - big popcorn
+    - popcorn large
+
+- synonym: hot_wings
+  examples: |
+    - hot wings
+    - wings
+    - chicken wings
+    - spicy wings
+    - hot wing
+    - hotwings
+    - hot wingss
+    - wingss
+
+- synonym: ultimate_savings_bucket
+  examples: |
+    - ultimate savings bucket
+    - ultimate bucket
+    - savings bucket
+    - family bucket
+    - big bucket
+    - ultimate savings
+    - bucket deal
+    - bucket combo
+
+- synonym: all_in_one_bucket
+  examples: |
+    - all in one bucket
+    - all in one
+    - all-in-one
+    - aio bucket
+    - complete bucket
+    - everything bucket
+
+- synonym: 10_pc_strips_bucket
+  examples: |
+    - 10 pc strips bucket
+    - strips bucket
+    - 10 strips
+    - ten strips bucket
+    - strip bucket
+    - bucket strips
+
+- synonym: zinger_burger_box
+  examples: |
+    - zinger burger box
+    - zinger box
+    - zinger meal
+    - zinger combo
+    - burger box
+    - zinger meal box
+
+- synonym: veg_zinger_box
+  examples: |
+    - veg zinger box
+    - veg box
+    - veg zinger meal
+    - veg meal box
+    - vegetarian box
+    - veggie box
+
+- synonym: chicken_meal_box
+  examples: |
+    - chicken meal box
+    - chicken meal
+    - chicken box
+    - meal box chicken
+
+- synonym: popcorn_chicken_box
+  examples: |
+    - popcorn chicken box
+    - popcorn box
+    - popcorn meal
+    - popcorn chicken meal
+
+- synonym: french_fries
+  examples: |
+    - french fries
+    - fries
+    - regular fries
+    - normal fries
+    - small fries
+    - frech fries
+    - friess
+    - french friess
+
+- synonym: large_fries
+  examples: |
+    - large fries
+    - big fries
+    - large french fries
+    - large friess
+
+- synonym: peri_peri_fries
+  examples: |
+    - peri peri fries
+    - peri fries
+    - spicy fries
+    - peri peri french fries
+    - hot fries
+
+- synonym: cheese_fries
+  examples: |
+    - cheese fries
+    - cheesy fries
+    - fries with cheese
+    - chese fries
+    - cheese friess
+
+- synonym: veg_strips
+  examples: |
+    - veg strips
+    - vegetarian strips
+    - veggie strips
+    - veg strip
+
+- synonym: veg_rice_bowl
+  examples: |
+    - veg rice bowl
+    - veg bowl
+    - vegetarian rice bowl
+    - veggie rice bowl
+    - veg rice
+
+- synonym: chicken_rice_bowl
+  examples: |
+    - chicken rice bowl
+    - chicken bowl
+    - rice bowl chicken
+    - chicken rice
+
+- synonym: popcorn_chicken_rice_bowl
+  examples: |
+    - popcorn chicken rice bowl
+    - popcorn bowl
+    - popcorn rice bowl
+    - popcorn chicken bowl
+    - rice bowl popcorn
+
+- synonym: chocolate_sundae
+  examples: |
+    - chocolate sundae
+    - sundae
+    - ice cream sundae
+    - chocolate ice cream
+    - choco sundae
+    - sundaee
+
+- synonym: chocolate_lava_cake
+  examples: |
+    - chocolate lava cake
+    - lava cake
+    - choco lava
+    - molten cake
+    - chocolate cake
+    - choco lava cake
+    - choclate lava cake
+    - lava cakee
+
+- synonym: soft_serve_ice_cream
+  examples: |
+    - soft serve ice cream
+    - soft serve
+    - ice cream
+    - soft ice cream
+    - softserve
+    - softy
+    - cone
+
+- synonym: pepsi
+  examples: |
+    - pepsi
+    - pepis
+    - pepsy
+    - pepsii
+    - cola
+
+- synonym: mirinda
+  examples: |
+    - mirinda
+    - miranda
+    - mirindaa
+    - orange drink
+    - orange soda
+
+- synonym: 7up
+  examples: |
+    - 7up
+    - 7 up
+    - seven up
+    - sevenup
+    - 7upp
+    - lemon drink
+    - lemon soda
+
+- synonym: mountain_dew
+  examples: |
+    - mountain dew
+    - dew
+    - mountain
+    - mountan dew
+    - mtn dew
+    - moutain dew
+
+- synonym: "1"
+  examples: |
+    - one
+    - a
+    - an
+    - single
+    - 1 pc
+    - 1 piece
+    - ek
+    - uno
+
+- synonym: "2"
+  examples: |
+    - two
+    - a couple
+    - a pair
+    - double
+    - 2 pc
+    - 2 piece
+    - do
+    - dos
+    - couple of
+
+- synonym: "3"
+  examples: |
+    - three
+    - triple
+    - 3 pc
+    - 3 piece
+    - teen
+    - tres
+
+- synonym: "4"
+  examples: |
+    - four
+    - quad
+    - 4 pc
+    - 4 piece
+    - chaar
+
+- synonym: "5"
+  examples: |
+    - five
+    - 5 pc
+    - 5 piece
+    - paanch
+
+- synonym: "6"
+  examples: |
+    - six
+    - half dozen
+    - 6 pc
+    - 6 piece
+    - che
+
+- synonym: "8"
+  examples: |
+    - eight
+    - 8 pc
+    - 8 piece
+    - aath
+
+- synonym: "10"
+  examples: |
+    - ten
+    - 10 pc
+    - 10 piece
+    - das
+
+- synonym: "12"
+  examples: |
+    - twelve
+    - dozen
+    - 12 pc
+    - 12 piece
+    - barah
+
+- synonym: large
+  examples: |
+    - big
+    - jumbo
+    - XL
+    - extra large
+    - bada
+    - large size
+    - bigger
+    - largest
+
+- synonym: regular
+  examples: |
+    - medium
+    - normal
+    - standard
+    - default
+    - regular size
+    - mid size
+
+- synonym: small
+  examples: |
+    - mini
+    - tiny
+    - little
+    - chhota
+    - small size
+    - smallest
+
+# ===========================================================================
+# LOOKUP TABLES - Help model recognize entities from predefined lists
+# ===========================================================================
+
+- lookup: item
+  examples: |
+    - 2 pc hot and crispy chicken
+    - 2 pc hot crispy chicken
+    - 2 piece hot and crispy chicken
+    - 2 piece hot crispy chicken
+    - 4 pc hot and crispy chicken
+    - 4 pc hot crispy chicken
+    - 4 piece hot and crispy chicken
+    - 4 piece hot crispy chicken
+    - 6 pc hot and crispy chicken
+    - 6 pc hot crispy chicken
+    - 6 piece hot and crispy chicken
+    - 6 piece hot crispy chicken
+    - 8 pc hot and crispy chicken
+    - 8 pc hot crispy chicken
+    - 8 piece hot and crispy chicken
+    - 8 piece hot crispy chicken
+    - 10 pc hot and crispy chicken
+    - 10 pc hot crispy chicken
+    - 10 piece hot and crispy chicken
+    - 10 piece hot crispy chicken
+    - 12 pc hot and crispy chicken
+    - 12 pc hot crispy chicken
+    - 12 piece hot and crispy chicken
+    - 12 piece hot crispy chicken
+    - hot and crispy chicken
+    - hot crispy chicken
+    - hot and crispy
+    - hot crispy
+    - 6 pc peri peri chicken
+    - 6 piece peri peri chicken
+    - 8 pc peri peri chicken
+    - 8 piece peri peri chicken
+    - peri peri chicken
+    - peri peri
+    - chicken strips
+    - hot wings
+    - chicken zinger burger
+    - veg zinger burger
+    - double chicken zinger
+    - tandoori zinger burger
+    - classic zinger burger
+    - zinger pro burger
+    - zinger burger
+    - zinger
+    - chicken popcorn
+    - popcorn chicken
+    - popcorn
+    - french fries
+    - fries
+    - cheese fries
+    - peri peri fries
+    - pepsi
+    - mountain dew
+    - 7up
+    - mirinda
+    - coca cola
+    - coke
+    - chocolate lava cake
+    - lava cake
+    - chocolate sundae
+    - sundae
+    - soft serve ice cream
+    - ice cream
+    - chicken rice bowl
+    - veg rice bowl
+    - rice bowl
+    - ultimate savings bucket
+    - bucket
+    - zinger burger box
+    - chicken meal box
+    - veg zinger box
+    - popcorn chicken box
+
+- lookup: quantity
+  examples: |
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 15
+    - 20
+    - one
+    - two
+    - three
+    - four
+    - five
+    - six
+    - seven
+    - eight
+    - nine
+    - ten
+    - eleven
+    - twelve
+    - fifteen
+    - twenty
+    - a
+    - an
+    - couple
+    - few
+    - some
+    - another
+    - one more
+    - additional
+    - extra
+    - half dozen
+    - dozen
+

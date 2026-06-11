@@ -1,0 +1,248 @@
+[
+  {
+    "id": 1,
+    "name": "2 Pc Hot & Crispy Chicken",
+    "canonical_id": "2_pc_hot_crispy_chicken",
+    "image_url": "/menu-images/2_pc_hot_crispy_chicken.jpg"
+  },
+  {
+    "id": 2,
+    "name": "4 Pc Hot & Crispy Chicken",
+    "canonical_id": "4_pc_hot_crispy_chicken",
+    "image_url": "/menu-images/4_pc_hot_crispy_chicken.jpg"
+  },
+  {
+    "id": 3,
+    "name": "6 Pc Hot & Crispy Chicken",
+    "canonical_id": "6_pc_hot_crispy_chicken",
+    "image_url": "/menu-images/6_pc_hot_crispy_chicken.jpg"
+  },
+  {
+    "id": 4,
+    "name": "8 Pc Hot & Crispy Chicken",
+    "canonical_id": "8_pc_hot_crispy_chicken",
+    "image_url": "/menu-images/8_pc_hot_crispy_chicken.jpg"
+  },
+  {
+    "id": 5,
+    "name": "10 Pc Hot & Crispy Chicken",
+    "canonical_id": "10_pc_hot_crispy_chicken",
+    "image_url": "/menu-images/10_pc_hot_crispy_chicken.jpg"
+  },
+  {
+    "id": 6,
+    "name": "12 Pc Hot & Crispy Chicken",
+    "canonical_id": "12_pc_hot_crispy_chicken",
+    "image_url": "/menu-images/12_pc_hot_crispy_chicken.jpg"
+  },
+  {
+    "id": 7,
+    "name": "6 Pc Peri Peri Chicken",
+    "canonical_id": "6_pc_peri_peri_chicken",
+    "image_url": "/menu-images/6_pc_peri_peri_chicken.jpg"
+  },
+  {
+    "id": 8,
+    "name": "8 Pc Peri Peri Chicken",
+    "canonical_id": "8_pc_peri_peri_chicken",
+    "image_url": "/menu-images/8_pc_peri_peri_chicken.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Regular Chicken Popcorn",
+    "canonical_id": "regular_chicken_popcorn",
+    "image_url": "/menu-images/regular_chicken_popcorn.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Large Chicken Popcorn",
+    "canonical_id": "large_chicken_popcorn",
+    "image_url": "/menu-images/large_chicken_popcorn.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Chicken Strips",
+    "canonical_id": "chicken_strips",
+    "image_url": "/menu-images/chicken_strips.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Hot Wings",
+    "canonical_id": "hot_wings",
+    "image_url": "/menu-images/hot_wings.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Veg Zinger Burger",
+    "canonical_id": "veg_zinger_burger",
+    "image_url": "/menu-images/veg_zinger_burger.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Chicken Zinger Burger",
+    "canonical_id": "chicken_zinger_burger",
+    "image_url": "/menu-images/chicken_zinger_burger.jpg"
+  },
+  {
+    "id": 22,
+    "name": "Double Chicken Zinger",
+    "canonical_id": "double_chicken_zinger",
+    "image_url": "/menu-images/double_chicken_zinger.jpg"
+  },
+  {
+    "id": 23,
+    "name": "Tandoori Zinger Burger",
+    "canonical_id": "tandoori_zinger_burger",
+    "image_url": "/menu-images/tandoori_zinger_burger.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Classic Chicken Burger",
+    "canonical_id": "classic_chicken_burger",
+    "image_url": "/menu-images/classic_chicken_burger.jpg"
+  },
+  {
+    "id": 25,
+    "name": "Zinger Pro Burger",
+    "canonical_id": "zinger_pro_burger",
+    "image_url": "/menu-images/zinger_pro_burger.jpg"
+  },
+  {
+    "id": 26,
+    "name": "Classic Zinger Burger",
+    "canonical_id": "classic_zinger_burger",
+    "image_url": "/menu-images/classic_zinger_burger.jpg"
+  },
+  {
+    "id": 30,
+    "name": "Ultimate Savings Bucket",
+    "canonical_id": "ultimate_savings_bucket",
+    "image_url": "/menu-images/ultimate_savings_bucket.jpg"
+  },
+  {
+    "id": 31,
+    "name": "All-in-One Bucket",
+    "canonical_id": "all_in_one_bucket",
+    "image_url": "/menu-images/all_in_one_bucket.jpg"
+  },
+  {
+    "id": 32,
+    "name": "10 Pc Strips Bucket",
+    "canonical_id": "10_pc_strips_bucket",
+    "image_url": "/menu-images/10_pc_strips_bucket.jpg"
+  },
+  {
+    "id": 33,
+    "name": "Zinger Burger Box",
+    "canonical_id": "zinger_burger_box",
+    "image_url": "/menu-images/zinger_burger_box.jpg"
+  },
+  {
+    "id": 34,
+    "name": "Veg Zinger Box",
+    "canonical_id": "veg_zinger_box",
+    "image_url": "/menu-images/veg_zinger_box.jpg"
+  },
+  {
+    "id": 35,
+    "name": "Chicken Meal Box",
+    "canonical_id": "chicken_meal_box",
+    "image_url": "/menu-images/chicken_meal_box.jpg"
+  },
+  {
+    "id": 36,
+    "name": "Popcorn Chicken Box",
+    "canonical_id": "popcorn_chicken_box",
+    "image_url": "/menu-images/popcorn_chicken_box.jpg"
+  },
+  {
+    "id": 40,
+    "name": "Veg Strips",
+    "canonical_id": "veg_strips",
+    "image_url": "/menu-images/veg_strips.jpg"
+  },
+  {
+    "id": 41,
+    "name": "French Fries",
+    "canonical_id": "french_fries",
+    "image_url": "/menu-images/french_fries.jpg"
+  },
+  {
+    "id": 42,
+    "name": "Large Fries",
+    "canonical_id": "large_fries",
+    "image_url": "/menu-images/large_fries.jpg"
+  },
+  {
+    "id": 43,
+    "name": "Peri Peri Fries",
+    "canonical_id": "peri_peri_fries",
+    "image_url": "/menu-images/peri_peri_fries.jpg"
+  },
+  {
+    "id": 44,
+    "name": "Cheese Fries",
+    "canonical_id": "cheese_fries",
+    "image_url": "/menu-images/cheese_fries.jpg"
+  },
+  {
+    "id": 50,
+    "name": "Veg Rice Bowl",
+    "canonical_id": "veg_rice_bowl",
+    "image_url": "/menu-images/veg_rice_bowl.jpg"
+  },
+  {
+    "id": 51,
+    "name": "Chicken Rice Bowl",
+    "canonical_id": "chicken_rice_bowl",
+    "image_url": "/menu-images/chicken_rice_bowl.jpg"
+  },
+  {
+    "id": 52,
+    "name": "Popcorn Chicken Rice Bowl",
+    "canonical_id": "popcorn_chicken_rice_bowl",
+    "image_url": "/menu-images/popcorn_chicken_rice_bowl.jpg"
+  },
+  {
+    "id": 60,
+    "name": "Chocolate Lava Cake",
+    "canonical_id": "chocolate_lava_cake",
+    "image_url": "/menu-images/chocolate_lava_cake.jpg"
+  },
+  {
+    "id": 61,
+    "name": "Chocolate Sundae",
+    "canonical_id": "chocolate_sundae",
+    "image_url": "/menu-images/chocolate_sundae.jpg"
+  },
+  {
+    "id": 62,
+    "name": "Soft Serve Ice Cream",
+    "canonical_id": "soft_serve_ice_cream",
+    "image_url": "/menu-images/soft_serve_ice_cream.jpg"
+  },
+  {
+    "id": 70,
+    "name": "Pepsi",
+    "canonical_id": "pepsi",
+    "image_url": "/menu-images/pepsi.jpg"
+  },
+  {
+    "id": 71,
+    "name": "Mirinda",
+    "canonical_id": "mirinda",
+    "image_url": "/menu-images/mirinda.jpg"
+  },
+  {
+    "id": 72,
+    "name": "7Up",
+    "canonical_id": "7up",
+    "image_url": "/menu-images/7up.jpg"
+  },
+  {
+    "id": 73,
+    "name": "Mountain Dew",
+    "canonical_id": "mountain_dew",
+    "image_url": "/menu-images/mountain_dew.jpg"
+  }
+]

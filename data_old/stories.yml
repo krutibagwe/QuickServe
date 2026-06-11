@@ -1,0 +1,351 @@
+version: "3.1"
+
+stories:
+
+# =========================
+# GREETING FLOWS
+# =========================
+
+- story: Simple greeting
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- story: Greeting then order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Greeting then ask menu
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_menu
+    - action: utter_show_menu
+
+# =========================
+# ADD ITEM FLOWS
+# =========================
+
+- story: Add single item
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Add multiple items sequentially
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Add item then modify
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+
+- story: Add item then remove
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+
+- story: Add item then checkout
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: goodbye
+    - action: utter_goodbye
+
+# =========================
+# REMOVE ITEM FLOWS
+# =========================
+
+- story: Remove single item
+  steps:
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+
+- story: Remove then add item
+  steps:
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Remove multiple items
+  steps:
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+
+# =========================
+# MODIFY ITEM FLOWS
+# =========================
+
+- story: Modify single item
+  steps:
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+
+- story: Modify then add
+  steps:
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Multiple modifications
+  steps:
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+
+# =========================
+# REPLACE ITEM FLOWS
+# =========================
+
+- story: Replace single item
+  steps:
+    - intent: replace_item
+    - action: utter_acknowledge_replace
+
+- story: Replace then checkout
+  steps:
+    - intent: replace_item
+    - action: utter_acknowledge_replace
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Replace then add
+  steps:
+    - intent: replace_item
+    - action: utter_acknowledge_replace
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+# =========================
+# MENU AND RECOMMENDATION FLOWS
+# =========================
+
+- story: Ask menu only
+  steps:
+    - intent: ask_menu
+    - action: utter_show_menu
+
+- story: Ask menu then order
+  steps:
+    - intent: ask_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Ask recommendation only
+  steps:
+    - intent: ask_recommendation
+    - action: utter_recommendation
+
+- story: Ask recommendation then order
+  steps:
+    - intent: ask_recommendation
+    - action: utter_recommendation
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Menu then recommendation then order
+  steps:
+    - intent: ask_menu
+    - action: utter_show_menu
+    - intent: ask_recommendation
+    - action: utter_recommendation
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+# =========================
+# UPSELL FLOWS
+# =========================
+
+- story: Upsell accepted
+  steps:
+    - intent: upsell_accept
+    - action: utter_upsell_confirmed
+
+- story: Upsell rejected
+  steps:
+    - intent: upsell_reject
+    - action: utter_upsell_rejected
+
+- story: Order then upsell accept
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: upsell_accept
+    - action: utter_upsell_confirmed
+
+- story: Order then upsell reject then checkout
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: upsell_reject
+    - action: utter_upsell_rejected
+    - intent: goodbye
+    - action: utter_goodbye
+
+# =========================
+# CLEAR ORDER FLOWS
+# =========================
+
+- story: Clear order only
+  steps:
+    - intent: clear_order
+    - action: utter_clear_confirmation
+
+- story: Add then clear then add again
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: clear_order
+    - action: utter_clear_confirmation
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+- story: Clear then leave
+  steps:
+    - intent: clear_order
+    - action: utter_clear_confirmation
+    - intent: goodbye
+    - action: utter_goodbye
+
+# =========================
+# AFFIRM AND DENY FLOWS
+# =========================
+
+- story: Simple affirm
+  steps:
+    - intent: affirm
+    - action: utter_acknowledge_add
+
+- story: Simple deny
+  steps:
+    - intent: deny
+    - action: utter_fallback
+
+# =========================
+# COMPLETE ORDER FLOWS
+# =========================
+
+- story: Full order flow simple
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow with menu
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow with recommendation
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_recommendation
+    - action: utter_recommendation
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow with modification
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow with replacement
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: replace_item
+    - action: utter_acknowledge_replace
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow with upsell accept
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: upsell_accept
+    - action: utter_upsell_confirmed
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow with upsell reject
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: upsell_reject
+    - action: utter_upsell_rejected
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Complex order flow
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_menu
+    - action: utter_show_menu
+    - intent: ask_recommendation
+    - action: utter_recommendation
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+    - intent: upsell_accept
+    - action: utter_upsell_confirmed
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Order with changes flow
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+    - intent: add_item
+    - action: utter_acknowledge_add
+    - intent: replace_item
+    - action: utter_acknowledge_replace
+    - intent: goodbye
+    - action: utter_goodbye

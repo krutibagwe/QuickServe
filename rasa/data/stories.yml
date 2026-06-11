@@ -1,0 +1,909 @@
+version: "3.1"
+
+stories:
+
+# ============================================================
+# SECTION 1: SEQUENTIAL ADD FLOWS
+# A user building up an order item by item
+# ============================================================
+
+- story: Add two items back to back
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add three items sequentially
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add four items sequentially
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 2: ADD → UPDATE (quantity / size / modifier correction / replace)
+# User adds something then tweaks it or swaps it for another item
+# ============================================================
+
+- story: Add then update quantity
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add then update then add more
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add two items then update second
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add then swap item
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add two items then swap one
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add then swap then add more
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 4: ADD → REMOVE (partial cancel)
+# ============================================================
+
+- story: Add then remove item
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+
+- story: Add remove then add again
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add two items then remove one
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+
+# ============================================================
+# SECTION 5: COMPLEX MIXED ORDER FLOWS
+# Real-world multi-turn conversations with corrections
+# ============================================================
+
+- story: Add add remove then modify
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add update then swap
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add swap then update new item
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add update remove then add fresh
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Full five step mixed order
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: update_item
+    - action: action_update_item
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 6: MENU BROWSE → ORDER FLOW
+# User explores menu before ordering
+# ============================================================
+
+- story: Ask menu then order
+  steps:
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Ask menu then add two items
+  steps:
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Greet then ask menu then order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Ask menu then order then modify
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Greet then order directly
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Greet then menu then add then swap
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+# ============================================================
+# SECTION 7: CLEAR → RESTART
+# User scraps everything and starts over
+# ============================================================
+
+- story: Clear order then start fresh
+  steps:
+    - intent: clear_order
+    - action: action_clear_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add items then clear and restart
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: clear_order
+    - action: action_clear_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add then clear then ask menu then re-order
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: clear_order
+    - action: action_clear_cart
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add update then clear and start over
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: clear_order
+    - action: action_clear_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 8: AFFIRM / DENY IN CONTEXT
+# User confirms or rejects after cart operations
+# ============================================================
+
+- story: Add item then affirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+
+- story: Add item then deny extras
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: deny
+    - action: utter_deny_response
+
+- story: Add update then affirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+
+- story: Add swap then affirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+
+- story: Add then deny then update
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: deny
+    - action: utter_deny_response
+    - intent: update_item
+    - action: action_update_item
+
+- story: Remove then affirm done
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: affirm
+    - action: utter_confirm
+
+# ============================================================
+# SECTION 9: ORDER → GOODBYE
+# User finishes and leaves
+# ============================================================
+
+- story: Add then goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Add update then goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Add affirm then goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full order flow to goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Add update affirm then goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Add swap affirm goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Greet add add affirm goodbye
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ============================================================
+# SECTION 10: CORRECTION FLOWS
+# User makes mistakes and repairs the order
+# ============================================================
+
+- story: Add wrong item then remove and re-add
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+
+- story: Add then update then update double correction
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: update_item
+    - action: action_update_item
+
+- story: Add remove swap then affirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+
+- story: Add deny then remove and re-add
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: deny
+    - action: utter_deny_response
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 11: FULL REALISTIC END-TO-END JOURNEYS
+# Complete conversations from greeting to goodbye
+# ============================================================
+
+- story: Full journey greet menu add modify affirm goodbye
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full journey greet add add remove add affirm goodbye
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full journey greet add swap affirm goodbye
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Full journey menu add clear menu add affirm goodbye
+  steps:
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: clear_order
+    - action: action_clear_cart
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: affirm
+    - action: utter_confirm
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ============================================================
+# SECTION 12: COMPARISON & INQUIRY FLOWS (NEW v3)
+# User compares items, asks availability, repeats orders
+# ============================================================
+
+- story: Compare items then order winner
+  steps:
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Compare then ask price then order
+  steps:
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: ask_price
+    - action: action_show_price
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Greet compare then order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Ask recommendation then compare then order
+  steps:
+    - intent: ask_recommendation
+    - action: action_show_recommendation
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Compare multiple times then order
+  steps:
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 13: REMOVED - Repeat order flows
+# ============================================================
+
+# ============================================================
+# SECTION 14: REMOVED - Availability check flows
+# ============================================================
+
+# ============================================================
+# SECTION 15: REMOVED - Inquiry flows (Wait time, Hours, Location)
+# ============================================================
+
+# ============================================================
+# SECTION 16: OUT OF SCOPE RECOVERY
+# User asks for items not on menu, bot redirects
+# ============================================================
+
+- story: Out of scope then show menu
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: ask_full_menu
+    - action: utter_show_menu
+
+- story: Out of scope then order from menu
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Greet out of scope then order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Out of scope then ask recommendation then order
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: ask_recommendation
+    - action: action_show_recommendation
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Multiple out of scope then menu then order
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 17: VIEW CART AND CHECKOUT FLOWS
+# User reviews cart and confirms order
+# ============================================================
+
+- story: Add then view cart then confirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: view_cart
+    - action: action_show_cart
+    - intent: confirm_order
+    - action: action_confirm_order
+
+- story: Add multiple then view cart then confirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: view_cart
+    - action: action_show_cart
+    - intent: confirm_order
+    - action: action_confirm_order
+
+- story: Add view update then confirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: view_cart
+    - action: action_show_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: confirm_order
+    - action: action_confirm_order
+
+- story: Add view remove add then confirm
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: view_cart
+    - action: action_show_cart
+    - intent: remove_item
+    - action: action_remove_from_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: confirm_order
+    - action: action_confirm_order
+
+- story: Full journey with cart review
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_full_menu
+    - action: utter_show_menu
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: view_cart
+    - action: action_show_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: view_cart
+    - action: action_show_cart
+    - intent: confirm_order
+    - action: action_confirm_order
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ============================================================
+# SECTION 18: CATEGORY BROWSING FLOWS
+# User browses by category before ordering
+# ============================================================
+
+- story: Ask category then order
+  steps:
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Ask multiple categories then order
+  steps:
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Greet category details then order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+    - intent: ask_item_details
+    - action: action_show_item_details
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Category price then order
+  steps:
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+    - intent: ask_price
+    - action: action_show_price
+    - intent: add_item
+    - action: action_add_to_cart
+
+# ============================================================
+# SECTION 19: REMOVED - Complex Mixed Inquiry + Order Flows
+# ============================================================
+
+# ============================================================
+# SECTION 20: FALLBACK RECOVERY FLOWS
+# User gets fallback then rephrases successfully
+# ============================================================
+
+- story: Fallback then rephrase to add
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Fallback then show menu
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback
+    - intent: ask_full_menu
+    - action: utter_show_menu
+
+# ============================================================
+# SECTION 21: MULTI-INTENT COMPOUND STORIES
+# Handling multiple user goals in one utterance and follow-up turns
+# ============================================================
+
+- story: Add item then view cart (compound)
+  steps:
+    - intent: add_item+view_cart
+    - action: action_add_to_cart
+    - action: action_show_cart
+
+- story: Remove item then view cart (compound)
+  steps:
+    - intent: remove_item+view_cart
+    - action: action_remove_from_cart
+    - action: action_show_cart
+
+- story: Add item and remove item (compound)
+  steps:
+    - intent: add_item+remove_item
+    - action: action_remove_from_cart
+    - action: action_add_to_cart
+
+- story: Add item then confirm order (compound)
+  steps:
+    - intent: add_item+confirm_order
+    - action: action_add_to_cart
+    - action: action_confirm_order
+
+- story: Remove item then confirm order (compound)
+  steps:
+    - intent: remove_item+confirm_order
+    - action: action_remove_from_cart
+    - action: action_confirm_order
+
+- story: View cart then confirm order (compound)
+  steps:
+    - intent: view_cart+confirm_order
+    - action: action_show_cart
+    - action: action_confirm_order
+
+- story: Greet then compound add and view then add more
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: add_item+view_cart
+    - action: action_add_to_cart
+    - action: action_show_cart
+    - intent: add_item
+    - action: action_add_to_cart
+
+- story: Add then compound replace-like turn then view
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+    - intent: add_item+remove_item
+    - action: action_remove_from_cart
+    - action: action_add_to_cart
+    - intent: view_cart
+    - action: action_show_cart
+
+- story: Compound replace-like turn then update quantity
+  steps:
+    - intent: add_item+remove_item
+    - action: action_remove_from_cart
+    - action: action_add_to_cart
+    - intent: update_item
+    - action: action_update_item
+
+- story: Compound add and remove then view and confirm
+  steps:
+    - intent: add_item+remove_item
+    - action: action_remove_from_cart
+    - action: action_add_to_cart
+    - intent: view_cart+confirm_order
+    - action: action_show_cart
+    - action: action_confirm_order
+
+- story: Compound add and view then update then confirm
+  steps:
+    - intent: add_item+view_cart
+    - action: action_add_to_cart
+    - action: action_show_cart
+    - intent: update_item
+    - action: action_update_item
+    - intent: view_cart+confirm_order
+    - action: action_show_cart
+    - action: action_confirm_order
+
+- story: Compound remove and view then add and confirm
+  steps:
+    - intent: remove_item+view_cart
+    - action: action_remove_from_cart
+    - action: action_show_cart
+    - intent: add_item+confirm_order
+    - action: action_add_to_cart
+    - action: action_confirm_order
+
+- story: Fallback then compound add and remove recovery
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback
+    - intent: add_item+remove_item
+    - action: action_remove_from_cart
+    - action: action_add_to_cart
+
+- story: Category browse then compound replace-like order
+  steps:
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+    - intent: add_item+remove_item
+    - action: action_remove_from_cart
+    - action: action_add_to_cart
+
+- story: Compare then compound add and view
+  steps:
+    - intent: compare_items
+    - action: action_compare_items
+    - intent: add_item+view_cart
+    - action: action_add_to_cart
+    - action: action_show_cart
+
+- story: Compound add and confirm then goodbye
+  steps:
+    - intent: add_item+confirm_order
+    - action: action_add_to_cart
+    - action: action_confirm_order
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: Compound chain add view then remove view then confirm
+  steps:
+    - intent: add_item+view_cart
+    - action: action_add_to_cart
+    - action: action_show_cart
+    - intent: remove_item+view_cart
+    - action: action_remove_from_cart
+    - action: action_show_cart
+    - intent: view_cart+confirm_order
+    - action: action_show_cart
+    - action: action_confirm_order
+

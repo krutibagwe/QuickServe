@@ -1,0 +1,603 @@
+version: "3.1"
+nlu:
+
+# =============================================================================
+# UNSEEN TEST DATA - 20 examples per intent
+# Generated for cross-validation testing
+# Entity convention: item (with roles from/to), quantity, size, modifier, category
+# =============================================================================
+
+# =========================
+# GREET (20 examples)
+# =========================
+- intent: greet
+  examples: |
+    - yo what's good
+    - well well look who's open
+    - ah finally made it here
+    - walked all the way just for this
+    - the bus dropped me right here hello
+    - phew that queue was insane hey
+    - just parked my scooter, hi
+    - my stomach led me here
+    - third time this week haha hi
+    - came rushing from the gym
+    - hola amigo
+    - namaste ji
+    - arre bhai kaise ho
+    - long time no see this counter
+    - saved the best meal for last today
+    - my kids forced me to come hey
+    - the Instagram photos brought me in
+    - heard great reviews about this place
+    - finally trying this after months
+    - walked past this place daily, today I'm ordering
+
+# =========================
+# GOODBYE (20 examples)
+# =========================
+- intent: goodbye
+  examples: |
+    - gotta bounce
+    - I'm outta here now
+    - peace out homie
+    - until the next craving
+    - that's a wrap for today
+    - signing off now
+    - done here thanks
+    - talk later then
+    - alright that's me sorted
+    - cool I'm heading out
+    - need to catch my bus bye
+    - okay leaving now thanks
+    - my cab arrived, gotta run
+    - I'll pick it up, bye
+    - we're done, see ya tomorrow
+    - thanks a bunch, heading out
+    - okay coming back at lunch, bye
+    - my break ended, gotta rush
+    - that's all from my side
+    - alright auto is waiting
+
+# =========================
+# AFFIRM (20 examples)
+# =========================
+- intent: affirm
+  examples: |
+    - you bet yeah
+    - uh huh that's it
+    - correct answer bingo
+    - that's bang on
+    - spot on mate
+    - nailed it perfectly
+    - yup yup that's fine
+    - hundred percent correct
+    - that's exactly right
+    - confirmed no issues
+    - yes looking good to me
+    - totally lock it
+    - couldn't agree more
+    - oh yes that's the correct one
+    - nothing wrong here it's perfect
+    - we're on same wavelength
+    - all good carry on
+    - precisely what I meant
+    - you understood correctly
+    - lock that in
+
+# =========================
+# DENY (20 examples)
+# =========================
+- intent: deny
+  examples: |
+    - that's incorrect sadly
+    - you're mistaken on this
+    - off target buddy
+    - not what I meant at all
+    - try again please
+    - that ain't it chief
+    - way off the mark
+    - far from what I said
+    - no no that's all wrong
+    - I definitely didn't say that
+    - hold on that's completely incorrect
+    - you misheard me there
+    - that's opposite of my request
+    - wrong item completely
+    - please recheck that's wrong
+    - there's a misunderstanding here
+    - we're not on same page
+    - you're confusing me with someone
+    - that doesn't match my request
+    - you need to start over
+
+# =========================
+# OUT_OF_SCOPE (20 examples)
+# =========================
+- intent: out_of_scope
+  examples: |
+    - can you book me a flight
+    - what's the weather like tomorrow
+    - who won the cricket match yesterday
+    - help me with my homework
+    - can you call my mom
+    - tell me a bedtime story
+    - how do I fix my car engine
+    - what's the stock market doing
+    - translate this to French
+    - who is the prime minister
+    - can you play some music
+    - what's your favorite movie
+    - do you have a girlfriend
+    - how old are you
+    - can you lend me money
+    - what's the meaning of life
+    - help me write an email
+    - solve this math problem
+    - what time does the mall close
+    - can you order me an Uber
+
+# =========================
+# ASK_FULL_MENU (20 examples)
+# =========================
+- intent: ask_full_menu
+  examples: |
+    - what's cooking today
+    - run me through your options
+    - lay out the choices
+    - hit me with the menu
+    - break down the offerings
+    - what's available right now
+    - what drinks do you have
+    - tell me all the burger options
+    - what's today's special
+    - do you have combo meals
+    - I just moved here, what do you serve
+    - this is my first time, walk me through everything
+    - I can't see the display board, tell me what you have
+    - list out everything under the chicken category
+    - what desserts can I choose from
+    - show me whatever you've got in the fries section
+    - what are the side dish options
+    - I'm curious what beverages you carry
+    - what can a student on a budget get here
+    - what's the most filling thing you serve
+
+# =========================
+# ASK_CATEGORY_MENU (20 examples)
+# =========================
+- intent: ask_category_menu
+  examples: |
+    - show me the [burgers](category)
+    - what [chicken](category) items do you have
+    - list [beverages](category) please
+    - any [desserts](category) available
+    - I want to see [combos](category)
+    - what's in your [snacks](category) section
+    - show [sides](category) menu
+    - got any [buckets](category)
+    - list [drinks](category) options
+    - what [fries](category) do you have
+    - do you have any [vegetarian](category) options
+    - show me [spicy](category) items
+    - I want something from [chicken](category)
+    - anything in the [value](category) section
+    - what's under [meals](category)
+    - browse [wraps](category) for me
+    - check [rice](category) items
+    - any [soups](category) today
+    - what [sweet](category) items do you have
+    - show me the [specials](category)
+
+# =========================
+# ASK_ITEM_DETAILS (20 examples)
+# =========================
+- intent: ask_item_details
+  examples: |
+    - what's in the [Zinger Burger Box](item)
+    - tell me about [Ultimate Savings Bucket](item)
+    - describe [Double Chicken Zinger](item)
+    - what comes with [Tower Combo](item)
+    - ingredients in [Veg Zinger](item)
+    - what makes [Hot Wings](item) spicy
+    - is [Chicken Popcorn](item) boneless
+    - how big is [Family Bucket](item)
+    - what sauces come with [Strips](item)
+    - does [Zinger Combo](item) include fries
+    - tell me more about [Mighty Zinger](item)
+    - what's inside [Classic Chicken Burger](item)
+    - how many pieces in [4 Pc Chicken](item)
+    - what sides come with [Zinger Box](item)
+    - is [Chocolate Lava Cake](item) warm
+    - how spicy is [Peri Peri Chicken](item)
+    - what drink comes with [Combo Meal](item)
+    - are there bones in [Popcorn](item)
+    - what size is [Large Fries](item)
+    - does [Sundae](item) have toppings
+
+# =========================
+# ASK_PRICE (20 examples)
+# =========================
+- intent: ask_price
+  examples: |
+    - how much is [Zinger Burger](item)
+    - price of [Ultimate Savings Bucket](item)
+    - what does [Hot Wings](item) cost
+    - [Double Zinger](item) kitna ka hai
+    - rate for [Chicken Strips](item)
+    - cost of [Family Bucket](item)
+    - how expensive is [Tower Combo](item)
+    - what's the price tag on [Mighty Zinger](item)
+    - [Large Fries](item) kidhar price hai
+    - tell me the cost of [Pepsi](item)
+    - is [Chocolate Lava Cake](item) expensive
+    - what's [Zinger Box](item) going for
+    - price check on [Popcorn Chicken](item)
+    - how much for [4 Pc Hot Crispy](item)
+    - [Combo Meal](item) ka rate kya hai
+    - what will [Sundae](item) set me back
+    - total for [2](quantity) [Burgers](item)
+    - [Cheese Fries](item) price please
+    - how much is a [large](size) [Pepsi](item)
+    - cost of [Veg Zinger](item) meal
+
+# =========================
+# ASK_RECOMMENDATION (20 examples)
+# =========================
+- intent: ask_recommendation
+  examples: |
+    - what do you suggest
+    - what's the best thing here
+    - recommend something good
+    - what's your top pick
+    - what should a first timer get
+    - what's the crowd favorite
+    - what do most people order
+    - suggest something filling
+    - what's worth trying
+    - recommend for someone who likes spicy
+    - what's the best value combo
+    - suggest something for kids
+    - what pairs well with fries
+    - recommend a good burger
+    - what's your personal favorite
+    - suggest something quick
+    - what's good for sharing
+    - recommend for [2](quantity) people
+    - what's not too heavy
+    - suggest something different today
+
+# =========================
+# ADD_ITEM (20 examples)
+# =========================
+- intent: add_item
+  examples: |
+    - gimme [one](quantity) [Zinger Burger](item)
+    - hook me up with [Hot & Crispy Chicken](item)
+    - let me get [two](quantity) [Tower Burger](item)
+    - throw in [Popcorn Chicken](item) please
+    - slide me [three](quantity) [Regular Fries](item)
+    - set me up with [Zinger Combo](item)
+    - get [Family Bucket](item) going
+    - add [one](quantity) [Zinger](item) and [one](quantity) [Pepsi](item)
+    - I want [one](quantity) [Classic Burger](item), actually make that [two](quantity)
+    - add [one](quantity) [Tower](item) with [Regular Fries](item)
+    - I need [Zinger Combo](item) and [two](quantity) [Coke](item)
+    - it's chilly, add [two](quantity) [Hot Wings](item)
+    - add [five](quantity) [Burgers](item) for the office
+    - start with [three](quantity) [Mighty Zinger](item)
+    - my cousin wants [one](quantity) [Classic](item) and I'll take [Zinger](item)
+    - house party, put [two](quantity) [Buckets](item)
+    - almost forgot, add [Coleslaw](item) as well
+    - oh wait also need [Large Fries](item) on the side
+    - skipped lunch, I need [two](quantity) [Zinger](item) right now
+    - quickly add [Combo](item) my train is soon
+
+# =========================
+# REMOVE_ITEM (20 examples)
+# =========================
+- intent: remove_item
+  examples: |
+    - scratch [Zinger Burger](item) off
+    - ditch the [Regular Fries](item)
+    - lose the [Pepsi](item)
+    - axe [Tower Burger](item)
+    - nix the [Coleslaw](item)
+    - remove [one](quantity) [Pepsi](item)
+    - take out [two](quantity) [Fries](item)
+    - actually remove [Zinger Combo](item)
+    - cancel the [Popcorn](item) from my order
+    - delete [Chocolate Cake](item)
+    - remove [Sundae](item), I don't want it
+    - drop [Family Bucket](item)
+    - take off [Mighty Zinger](item)
+    - my friend cancelled, remove [Zinger](item)
+    - I'm on a diet, take out the [Cake](item)
+    - that [Fries](item) was a mistake, remove it
+    - I'm short on cash, remove [Tower](item)
+    - no cold drinks, get rid of [Coke](item)
+    - on second thought I don't need [Coleslaw](item)
+    - I overordered, remove the [Bucket](item)
+
+# =========================
+# UPDATE_ITEM (20 examples - both modify and replace)
+# =========================
+- intent: update_item
+  examples: |
+    - bump [Regular Fries](item) to [large](size)
+    - crank [Zinger](item) up to [two](quantity)
+    - dial [Hot Wings](item) to [extra spicy](modifier)
+    - tweak [Burger](item) with [no onions](modifier)
+    - actually make the [Zinger](item) [large](size)
+    - change [Pepsi](item) to [large](size)
+    - increase [Popcorn](item) to [three](quantity)
+    - reduce [Coke](item) to [one](quantity)
+    - make [Chicken](item) [less spicy](modifier)
+    - change quantity of [Zinger](item) to [four](quantity)
+    - add [extra cheese](modifier) to [Burger](item)
+    - swap [Pepsi]{"entity": "item", "role": "from"} for [Mountain Dew]{"entity": "item", "role": "to"}
+    - trade [Fries]{"entity": "item", "role": "from"} for [Coleslaw]{"entity": "item", "role": "to"}
+    - switch [Zinger]{"entity": "item", "role": "from"} to [Tower]{"entity": "item", "role": "to"}
+    - replace [Coke]{"entity": "item", "role": "from"} with [Pepsi]{"entity": "item", "role": "to"}
+    - change [Mighty Zinger]{"entity": "item", "role": "from"} to [Classic]{"entity": "item", "role": "to"}
+    - instead of [Hot Wings]{"entity": "item", "role": "from"} give me [Strips]{"entity": "item", "role": "to"}
+    - swap [Sundae]{"entity": "item", "role": "from"} with [Lava Cake]{"entity": "item", "role": "to"}
+    - actually give me [Tower]{"entity": "item", "role": "to"} instead of [Classic]{"entity": "item", "role": "from"}
+    - my friend wants [Popcorn]{"entity": "item", "role": "to"} not [Fries]{"entity": "item", "role": "from"}
+
+# =========================
+# CLEAR_ORDER (20 examples)
+# =========================
+- intent: clear_order
+  examples: |
+    - nuke the entire order
+    - wipe everything clean
+    - trash everything please
+    - start again from zero
+    - reset the whole thing
+    - scrap my entire order
+    - empty the whole cart out
+    - start from scratch please
+    - okay scrap all of that
+    - wallet is at home cancel all
+    - plans changed wipe it all
+    - forget what I said, restart
+    - need to rethink clear all
+    - everyone backed out void it
+    - budget issue scrap everything
+    - got confused empty cart
+    - mum cooked throw order out
+    - messed up reset please
+    - too many changes start fresh
+    - this got complicated clear all
+
+# =========================
+# VIEW_CART (20 examples)
+# =========================
+- intent: view_cart
+  examples: |
+    - what's in my cart
+    - show me my order
+    - what have I ordered so far
+    - recap my order
+    - read back what I've got
+    - what did I ask for
+    - display my current order
+    - let me see the order summary
+    - what's the total so far
+    - run through my items
+    - how much is my order
+    - what am I getting
+    - show me everything I've added
+    - list my order items
+    - give me a summary
+    - what's the damage so far
+    - how many items do I have
+    - review my cart please
+    - what's been added
+    - show order status
+
+# =========================
+# CONFIRM_ORDER (20 examples)
+# =========================
+- intent: confirm_order
+  examples: |
+    - that's all
+    - place my order
+    - done ordering
+    - finalize it
+    - go ahead and place it
+    - confirm my order
+    - I'm done, place it
+    - proceed with the order
+    - yes lock it in
+    - that's everything
+    - submit my order
+    - all done, checkout
+    - wrap it up
+    - I'm finished ordering
+    - book it
+    - that's my final order
+    - confirm and send
+    - yup, finalize everything
+    - order complete
+    - checkout now
+
+# =========================
+# ADD_SPECIAL_REQUEST (20 examples)
+# =========================
+- intent: add_special_request
+  examples: |
+    - [no onions](modifier) please
+    - make it [extra spicy](modifier)
+    - [less salt](modifier) on everything
+    - I want [no mayo](modifier)
+    - can you do [no pickles](modifier)
+    - [extra sauce](modifier) please
+    - make things [not too oily](modifier)
+    - I need [gluten free](modifier) if possible
+    - can I get [no ice](modifier) in drinks
+    - [extra crispy](modifier) cooking please
+    - keep it [mild](modifier) for me
+    - [no cheese](modifier) on anything
+    - add [extra napkins](modifier)
+    - [no lettuce](modifier) in burgers
+    - make it [well done](modifier)
+    - I prefer [no tomato](modifier)
+    - [extra ketchup](modifier) on the side
+    - [low spice](modifier) please
+    - can you [double the meat](modifier)
+    - [no garnish](modifier) needed
+
+# =========================
+# COMPARE_ITEMS (20 examples)
+# =========================
+- intent: compare_items
+  examples: |
+    - what's better [Zinger](item) or [Tower](item)
+    - difference between [Double](item) and [Classic](item)
+    - which is bigger [4 Pc](item) or [6 Pc](item)
+    - compare [Regular Fries](item) vs [Large Fries](item)
+    - is [Mighty Zinger](item) spicier than [Zinger](item)
+    - which combo has more food
+    - what's the difference between the two burgers
+    - [Pepsi](item) or [Coke](item) which do you recommend
+    - is [Family Bucket](item) worth more than [Combo](item)
+    - which is more filling [Box](item) or [Bucket](item)
+    - compare prices of [Zinger](item) and [Tower](item)
+    - what's bigger value [Combo](item) or [Box](item)
+    - which has more chicken [6 Pc](item) vs [8 Pc](item)
+    - [Hot Wings](item) versus [Strips](item) which is better
+    - which dessert is better [Cake](item) or [Sundae](item)
+    - what's the calorie difference
+    - which one is more popular
+    - compare [Veg](item) and [Chicken](item) options
+    - which is crispier [Hot Crispy](item) or [Original](item)
+    - what's larger serving [Regular](item) or [Large](item)
+
+# =========================
+# MULTI-INTENT (new unseen stress tests)
+# =========================
+
+- intent: add_item+remove_item
+  examples: |
+    - add [one](quantity) [Large Fries]{"entity":"item","role":"to"} and remove [one](quantity) [Chocolate Sundae]{"entity":"item","role":"from"}
+    - add [two](quantity) [Hot Wings]{"entity":"item","role":"to"} and remove [Pepsi]{"entity":"item","role":"from"}
+    - please put [Double Chicken Zinger]{"entity":"item","role":"to"} and take out [Regular Chicken Popcorn]{"entity":"item","role":"from"}
+    - add [Mountain Dew]{"entity":"item","role":"to"} but remove [Coke]{"entity":"item","role":"from"}
+    - include [Chicken Strips]{"entity":"item","role":"to"} and drop [Peri Peri Fries]{"entity":"item","role":"from"}
+    - add [one](quantity) [Zinger Burger Box]{"entity":"item","role":"to"} and cancel [one](quantity) [Large Fries]{"entity":"item","role":"from"}
+    - give me [Chocolate Sundae]{"entity":"item","role":"to"} and remove [Mojito]{"entity":"item","role":"from"}
+    - add [one](quantity) [Classic Zinger Burger]{"entity":"item","role":"to"} then remove [one](quantity) [Chicken Rice Bowl]{"entity":"item","role":"from"}
+    - add [10 pc chicken]{"entity":"item","role":"to"} and remove [Chicken Strips]{"entity":"item","role":"from"}
+    - put [Regular Chicken Popcorn]{"entity":"item","role":"to"} and take off [Chocolate Lava Cake]{"entity":"item","role":"from"}
+
+- intent: add_item+view_cart
+  examples: |
+    - add [one](quantity) [Large Fries](item) and show my cart
+    - add [two](quantity) [Chicken Strips](item) and tell me my order
+    - put [Mountain Dew](item) then what do I have now
+    - add [Chocolate Sundae](item) and read back my items
+    - include [Regular Chicken Popcorn](item) and show total
+    - add [one](quantity) [Double Chicken Zinger](item) and recap my cart
+    - add [Peri Peri Fries](item) and list my order
+    - add [one](quantity) [Chicken Rice Bowl](item) and what is my total now
+
+- intent: remove_item+view_cart
+  examples: |
+    - remove [Chocolate Sundae](item) and show my cart
+    - take out [Large Fries](item) and what's left in my order
+    - remove [Mountain Dew](item) then read my cart
+    - drop [Regular Chicken Popcorn](item) and tell me total
+    - remove [one](quantity) [Chicken Strips](item) and recap order
+    - delete [Peri Peri Fries](item) and show order summary
+    - remove [Double Chicken Zinger](item) and what do I have now
+    - cancel [Chicken Rice Bowl](item) and list my items
+
+- intent: add_item+confirm_order
+  examples: |
+    - add [one](quantity) [Large Fries](item) and place the order
+    - add [Chocolate Sundae](item) then confirm my order
+    - put [Mountain Dew](item) and finalize it
+    - add [two](quantity) [Hot Wings](item) and checkout now
+    - include [Regular Chicken Popcorn](item) and that's all
+    - add [Chicken Strips](item) and lock my order
+    - add [Double Chicken Zinger](item) and submit order
+    - add [one](quantity) [Chicken Rice Bowl](item) and proceed to confirm
+
+- intent: remove_item+confirm_order
+  examples: |
+    - remove [Chocolate Sundae](item) and place the order
+    - take out [Large Fries](item) and confirm now
+    - remove [Mountain Dew](item) and finalize
+    - delete [Regular Chicken Popcorn](item) and checkout
+    - remove [one](quantity) [Chicken Strips](item) and that's final
+    - cancel [Double Chicken Zinger](item) and submit my order
+    - remove [Peri Peri Fries](item) and lock it in
+    - drop [Chicken Rice Bowl](item) and proceed to order
+
+- intent: view_cart+confirm_order
+  examples: |
+    - show my cart and place my order
+    - tell me what I have and confirm it
+    - read back my order and checkout
+    - what's in my cart then finalize
+    - recap items and lock the order
+    - show my total and submit
+    - display order summary and confirm now
+    - list my order and proceed to place it
+
+# =========================
+# CHALLENGE SETS (hard negatives + noisy mixed cues)
+# =========================
+
+- intent: add_item+remove_item
+  examples: |
+    - remove [one](quantity) [Pepsi]{"entity":"item","role":"from"}, add [one](quantity) [Mountain Dew]{"entity":"item","role":"to"}
+    - add [Cheese Fries]{"entity":"item","role":"to"} but remove [French Fries]{"entity":"item","role":"from"}
+    - [Pepsi]{"entity":"item","role":"from"} hatao and [7Up]{"entity":"item","role":"to"} add karo
+    - [Large Fries]{"entity":"item","role":"from"} nikal do, [Chicken Strips]{"entity":"item","role":"to"} daal do
+    - remove [Chocolate Sundae]{"entity":"item","role":"from"}; add [Chocolate Lava Cake]{"entity":"item","role":"to"}
+    - add [one](quantity) [Classic Zinger Burger]{"entity":"item","role":"to"} and remove [two](quantity) [Hot Wings]{"entity":"item","role":"from"}
+    - instead of [Mirinda]{"entity":"item","role":"from"} give [Pepsi]{"entity":"item","role":"to"}
+    - swap [Veg Rice Bowl]{"entity":"item","role":"from"} with [Chicken Rice Bowl]{"entity":"item","role":"to"}
+    - remove [small](size) [French Fries]{"entity":"item","role":"from"} and add [large](size) [Large Fries]{"entity":"item","role":"to"}
+    - add [Mountain Dew]{"entity":"item","role":"to"} then remove [Pepsi]{"entity":"item","role":"from"}
+
+- intent: update_item
+  examples: |
+    - replace [Pepsi]{"entity":"item","role":"from"} with [Mountain Dew]{"entity":"item","role":"to"}
+    - switch [French Fries]{"entity":"item","role":"from"} to [Large Fries]{"entity":"item","role":"to"}
+    - change [Classic Zinger Burger]{"entity":"item","role":"from"} to [Double Chicken Zinger]{"entity":"item","role":"to"}
+    - swap [Chocolate Sundae]{"entity":"item","role":"from"} for [Chocolate Lava Cake]{"entity":"item","role":"to"}
+    - instead of [Veg Rice Bowl]{"entity":"item","role":"from"} give [Chicken Rice Bowl]{"entity":"item","role":"to"}
+
+- intent: add_item
+  examples: |
+    - add [Pepsi](item) only
+    - just add [Large Fries](item)
+    - include [Chicken Strips](item), do not remove anything
+    - I only want to add [Cheese Fries](item)
+    - add [Mountain Dew](item) and nothing else
+
+- intent: remove_item
+  examples: |
+    - remove [Pepsi](item) only
+    - just remove [Large Fries](item)
+    - cancel [Chicken Strips](item), do not add anything
+    - I only want to remove [Cheese Fries](item)
+    - remove [Mountain Dew](item) and nothing else
+
+- intent: view_cart
+  examples: |
+    - show my cart only
+    - just list my current order
+    - display my cart and stop there
+    - what is in my cart only
+
+- intent: confirm_order
+  examples: |
+    - confirm the order now
+    - place order now
+    - finalize this order
+    - checkout now only

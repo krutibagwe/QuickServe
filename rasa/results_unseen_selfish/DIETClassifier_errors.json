@@ -1,0 +1,322 @@
+[
+  {
+    "text": "the whole building is ordering, put ten Zinger Burger",
+    "entities": [
+      {
+        "start": 36,
+        "end": 39,
+        "value": "ten",
+        "entity": "quantity"
+      },
+      {
+        "start": 40,
+        "end": 53,
+        "value": "Zinger Burger",
+        "entity": "item_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 40,
+        "end": 53,
+        "confidence_entity": 0.9999872446060181,
+        "value": "Zinger Burger",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "the sugar is too much for me, take off Mountain Dew",
+    "entities": [
+      {
+        "start": 39,
+        "end": 51,
+        "value": "Mountain Dew",
+        "entity": "item_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 39,
+        "end": 51,
+        "confidence_entity": 0.999976634979248,
+        "role": "to_item",
+        "confidence_role": 0.9415608048439026,
+        "value": "Mountain Dew",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I miscounted the people, remove one Hot & Crispy Chicken",
+    "entities": [
+      {
+        "start": 32,
+        "end": 35,
+        "value": "one",
+        "entity": "quantity"
+      },
+      {
+        "start": 36,
+        "end": 56,
+        "value": "Hot & Crispy Chicken",
+        "entity": "item_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 36,
+        "end": 56,
+        "confidence_entity": 0.9999200105667114,
+        "value": "Hot & Crispy Chicken",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "one of my guests is vegetarian adjacent so make Hot & Crispy Chicken mild",
+    "entities": [
+      {
+        "start": 48,
+        "end": 68,
+        "value": "Hot & Crispy Chicken",
+        "entity": "item_name"
+      },
+      {
+        "start": 69,
+        "end": 73,
+        "value": "mild",
+        "entity": "modifier"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 48,
+        "end": 68,
+        "confidence_entity": 0.9995738863945007,
+        "value": "Hot & Crispy Chicken",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "the portion looked small last time, make Regular Fries extra large",
+    "entities": [
+      {
+        "start": 41,
+        "end": 54,
+        "value": "Regular Fries",
+        "entity": "item_name"
+      },
+      {
+        "start": 55,
+        "end": 66,
+        "value": "extra large",
+        "entity": "size"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 41,
+        "end": 54,
+        "confidence_entity": 0.9998791217803955,
+        "value": "Regular Fries",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "modifier",
+        "start": 55,
+        "end": 60,
+        "confidence_entity": 0.6148874759674072,
+        "value": "extra",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "size",
+        "start": 61,
+        "end": 66,
+        "confidence_entity": 0.9448997378349304,
+        "value": "large",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I have acidity issues so make the Zinger Burger no chili sauce",
+    "entities": [
+      {
+        "start": 34,
+        "end": 47,
+        "value": "Zinger Burger",
+        "entity": "item_name"
+      },
+      {
+        "start": 48,
+        "end": 62,
+        "value": "no chili sauce",
+        "entity": "modifier"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 34,
+        "end": 47,
+        "confidence_entity": 0.9999796152114868,
+        "value": "Zinger Burger",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "modifier",
+        "start": 48,
+        "end": 56,
+        "confidence_entity": 0.6054820418357849,
+        "value": "no chili",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "my kid doesn't like spice at all, make Classic Chicken Burger plain",
+    "entities": [
+      {
+        "start": 39,
+        "end": 61,
+        "value": "Classic Chicken Burger",
+        "entity": "item_name"
+      },
+      {
+        "start": 62,
+        "end": 67,
+        "value": "plain",
+        "entity": "modifier"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 39,
+        "end": 67,
+        "confidence_entity": 0.877339243888855,
+        "value": "Classic Chicken Burger plain",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "my roommate texted saying he wants Mighty Zinger not the Zinger Burger I picked",
+    "entities": [
+      {
+        "start": 35,
+        "end": 48,
+        "value": "Mighty Zinger",
+        "entity": "item_name",
+        "role": "to_item"
+      },
+      {
+        "start": 57,
+        "end": 70,
+        "value": "Zinger Burger",
+        "entity": "item_name",
+        "role": "from_item"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 35,
+        "end": 48,
+        "confidence_entity": 0.9999797344207764,
+        "value": "Mighty Zinger",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "item_name",
+        "start": 57,
+        "end": 70,
+        "confidence_entity": 0.9999635219573975,
+        "value": "Zinger Burger",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I saw someone else's order and now I want Tower Burger instead of Classic Chicken Burger",
+    "entities": [
+      {
+        "start": 42,
+        "end": 54,
+        "value": "Tower Burger",
+        "entity": "item_name",
+        "role": "to_item"
+      },
+      {
+        "start": 66,
+        "end": 88,
+        "value": "Classic Chicken Burger",
+        "entity": "item_name",
+        "role": "from_item"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "item_name",
+        "start": 42,
+        "end": 54,
+        "confidence_entity": 0.9999904632568359,
+        "role": "from_item",
+        "confidence_role": 0.6053058505058289,
+        "value": "Tower Burger",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "item_name",
+        "start": 66,
+        "end": 88,
+        "confidence_entity": 0.9998806715011597,
+        "role": "from_item",
+        "confidence_role": 0.9622763991355896,
+        "value": "Classic Chicken Burger",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+recipe: default.v1
+
+assistant_id: quickserve_nlu_v1
+language: en
+
+# =============================================================================
+# OPTIMIZED NLU Pipeline — v5
+# Changes from v4:
+#   - Removed RegexEntityExtractor to avoid role-label pollution on item.from/item.to
+#   - Strengthened DIET capacity for role discrimination on weak classes
+#   - Reduced regularization to improve recall for role-heavy multi-intent turns
+#   - Kept fallback thresholds conservative for production safety
+# =============================================================================
+
+pipeline:
+  # ─── TOKENIZATION ──────────────────────────────────────────────────────────
+  - name: WhitespaceTokenizer
+    intent_tokenization_flag: false
+    intent_split_symbol: "+"
+
+  # ─── SPARSE FEATURIZATION ──────────────────────────────────────────────────
+  - name: RegexFeaturizer
+    case_sensitive: false
+
+  - name: LexicalSyntacticFeaturizer
+
+  - name: CountVectorsFeaturizer
+    analyzer: word
+    min_ngram: 1
+    max_ngram: 3
+
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 2
+    max_ngram: 6
+
+  # ─── DIET CLASSIFIER (NO BERT) ─────────────────────────────────────────────
+  # Let CountVectors do the heavy lifting — BERT removed for faster training
+  # and to prevent overfitting on domain-specific vocabulary
+  - name: DIETClassifier
+    epochs: 140
+    constrain_similarities: true
+    model_confidence: softmax             # Required by this Rasa version
+    entity_recognition: true
+    BILOU_flag: true
+    use_masked_language_model: false
+    transformer_size: 192
+    number_of_transformer_layers: 2
+    number_of_attention_heads: 4
+    connection_density: 0.2
+    drop_rate: 0.2
+    drop_rate_attention: 0.1
+    weight_sparsity: 0.3
+    batch_size: [64, 256]
+    learning_rate: 0.001
+    embedding_dimension: 192
+    dense_dimension:
+      text: 192
+      label: 192
+    use_sparse_input_dropout: true
+    sparse_input_dropout: 0.2
+    dense_input_dropout: 0.2
+
+  - name: EntitySynonymMapper
+
+  # ─── FALLBACK CLASSIFIER ───────────────────────────────────────────────────
+  # Stricter thresholds to catch overconfident wrong predictions
+  - name: FallbackClassifier
+    threshold: 0.7                       # Increased from 0.6
+    ambiguity_threshold: 0.15            # Increased from 0.10
+
+policies: []

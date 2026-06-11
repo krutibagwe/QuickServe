@@ -1,0 +1,14 @@
+[
+  {
+    "id": 21,
+    "image_url": "https://cdn.example.com/kfc/chicken-zinger-burger.jpg"
+  },
+  {
+    "canonical_id": "hot_wings",
+    "image_url": "https://cdn.example.com/kfc/hot-wings.jpg"
+  },
+  {
+    "name": "Pepsi",
+    "image_url": "https://cdn.example.com/kfc/pepsi.jpg"
+  }
+]

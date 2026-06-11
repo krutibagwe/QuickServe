@@ -1,0 +1,216 @@
+version: "3.1"
+
+# =============================================================================
+# QuickServe Domain — v4
+# Changes from v3:
+#   - Merged: modify_item + replace_item → update_item (unified cart updates)
+#   - Renamed: action_replace_item → action_update_item (handles both modify & replace)
+#   - Removed: repeat_order, ask_availability, ask_wait_time, ask_hours, ask_location
+# =============================================================================
+
+intents:
+  # Social
+  - greet
+  - goodbye
+  - affirm
+  - deny
+
+  # Menu browsing
+  - ask_full_menu
+  - ask_category_menu        # "what burgers do you have?"
+  - ask_item_details         # "what's in the Zinger Burger Box?"
+  - ask_price                # "how much is the Ultimate Savings Bucket?"
+  - ask_recommendation       # "what do you recommend?"
+
+  # Cart operations
+  - add_item
+  - remove_item
+  - update_item              # MERGED: modify_item + replace_item → update_item
+  - clear_order
+
+  # Cart state & checkout
+  - view_cart                # "what's in my order?"
+  - confirm_order            # "place the order" / "that's all"
+
+  # Customisation
+  - add_special_request      # "no mayo please" (standalone, no item)
+
+  # Comparison & Inquiry
+  - compare_items            # "which is better zinger or double zinger?"
+
+  # Multi-intent combinations
+  - add_item+view_cart       # "add zinger and show my cart"
+  - remove_item+view_cart    # "remove fries and show cart"
+  - add_item+remove_item     # "remove fries and add pepsi"
+  - add_item+confirm_order   # "add fries and place the order"
+  - remove_item+confirm_order # "remove fries and confirm"
+  - view_cart+confirm_order  # "show cart and confirm"
+
+  # Out of scope
+  - out_of_scope             # non-menu items, off-topic questions
+
+entities:
+  - item:
+      roles:
+        - from              # source item in a replace operation
+        - to                # target item in a replace operation
+
+  - quantity
+  - size
+  - modifier
+  - category                 # for ask_category_menu ("burgers", "beverages", …)
+
+slots:
+  # ── item tracking ──────────────────────────────────────────────────────────
+  item:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: item
+
+  from_item:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: item
+        role: from
+
+  to_item:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: item
+        role: to
+
+  # ── order attributes ────────────────────────────────────────────────────────
+  quantity:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: quantity
+
+  size:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: size
+
+  modifier:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: modifier
+
+  special_request:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: modifier      # re-use modifier entity for free-form requests
+
+  # ── browsing context ────────────────────────────────────────────────────────
+  category:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: category
+
+  # ── cart state (for Rasa custom actions) ────────────────────────────────────
+  cart_state:
+    type: any
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+actions:
+  - action_add_to_cart
+  - action_remove_from_cart
+  - action_update_item        # MERGED: handles modify + replace operations
+  - action_clear_cart
+  - action_show_cart          # reads cart state and returns summary to user
+  - action_confirm_order      # finalises order, triggers downstream POS/API
+  - action_show_category_menu # filters menu by category slot
+  - action_show_item_details  # returns item detail from menu DB
+  - action_show_price         # returns price of item_name slot
+  - action_show_recommendation
+  - action_compare_items      # compares two items (price, spiciness, size)
+
+responses:
+  utter_greet:
+    - text: "Welcome to QuickServe! 🍗 What would you like to order today?"
+    - text: "Hey there! Welcome to QuickServe. Ready to order?"
+    - text: "Hi! QuickServe here. What can I get for you?"
+    - text: "Hello! 👋 Craving something delicious? Let's get you sorted!"
+    - text: "Welcome! Our Hot & Crispy chicken is waiting for you. What'll it be?"
+
+  utter_goodbye:
+    - text: "Thank you for ordering with QuickServe! Have a great day! 👋"
+    - text: "Bye! Enjoy your meal! 🍔"
+    - text: "See you next time! Thanks for choosing QuickServe."
+    - text: "Take care! Come back soon for more crispy goodness! 🍗"
+    - text: "Goodbye! Hope you enjoy your food! 😊"
+
+  utter_show_menu:
+    - text: |
+        Here's our menu! 🍽️
+
+        🍔 **Burgers:** Veg Zinger Burger, Double Chicken Zinger, Tandoori Zinger Burger, Classic Chicken Burger, Zinger Pro Burger
+        🍗 **Chicken:** 2-12 Pc Hot & Crispy Chicken, Peri Peri Chicken, Chicken Strips, Hot Wings, Chicken Popcorn
+        🍱 **Rice Bowls:** Veg Rice Bowl, Chicken Rice Bowl, Popcorn Chicken Rice Bowl
+        🍟 **Sides:** French Fries, Large Fries, Cheese Fries, Peri Peri Fries, Veg Strips
+        🥤 **Beverages:** Pepsi, Mirinda, 7Up, Mountain Dew
+        🍰 **Desserts:** Chocolate Lava Cake, Chocolate Sundae, Soft Serve Ice Cream
+        🎉 **Combos:** Zinger Burger Box, Veg Zinger Box, Ultimate Savings Bucket, All-in-One Bucket
+
+        Customer favorites: Zinger Burger Box and Double Chicken Zinger! 🔥 What catches your eye?
+
+  utter_confirm:
+    - text: "Great, confirmed! Let me know if you need anything else."
+    - text: "Alright, noted! Anything else?"
+    - text: "Perfect, locked in! Want to add anything more?"
+    - text: "Got it! 👍 What's next?"
+    - text: "Done! Shall I add something else to your order?"
+
+  utter_deny_response:
+    - text: "No problem! Let me know if you change your mind or need anything else."
+    - text: "Sure thing, we'll keep your order as is. Anything else?"
+    - text: "Got it, no changes made. Just say the word if you need something!"
+    - text: "Alright, no worries! I'm here whenever you need me."
+    - text: "Okay! Your order stays the same. Need anything else?"
+
+  utter_ask_which_item:
+    - text: "Which item are you referring to? Could you name it?"
+    - text: "Could you tell me which item you'd like to change?"
+    - text: "I'm not sure which item you mean. Can you be more specific?"
+    - text: "Which one exactly? Just name the item and I'll help you out!"
+
+  utter_order_confirmed:
+    - text: "Your order has been placed! 🎉 Thank you for choosing QuickServe!"
+    - text: "Order confirmed! 🍔 We'll get that ready for you right away."
+    - text: "All set! Your order is being prepared. Thanks for ordering! 🍗"
+    - text: "Done! Your delicious meal is on its way. Enjoy! 🎉"
+
+  utter_fallback:
+    - text: "Sorry, I didn't quite catch that. Could you rephrase? You can also say 'show menu' to browse, or 'show cart' to see your order."
+    - text: "Hmm, I'm not sure I understood. Try saying 'add [item]' or 'show menu' for options!"
+    - text: "I didn't get that. Want to see the menu? Just say 'menu' or tell me what you'd like to order!"
+
+  # ─── NEW RESPONSES FOR v3 INTENTS ────────────────────────────────────────────
+
+  utter_out_of_scope:
+    - text: "Sorry, I can only help with our QuickServe menu - chicken, burgers, sides, and more! 🍗 Want to see what we have?"
+    - text: "Hmm, that's not something we serve here. We specialize in crispy chicken and burgers! Want to check our menu?"
+    - text: "That's outside our menu, but we have amazing chicken, burgers, and combos! Say 'menu' to see options."
+    - text: "I'm your QuickServe assistant - I handle orders for our restaurant. Would you like to see what's on the menu?"
+    - text: "We don't have that, but our Hot & Crispy chicken might be even better! 🍗 Check out our menu?"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

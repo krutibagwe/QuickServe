@@ -1,0 +1,190 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+pyvenv.cfg
+
+# Environment Variables & Secrets
+.env
+.env.*
+*.env
+.env.local
+.env.production
+.env.development
+config.local.py
+secrets.json
+
+# Logs
+*.log
+logs/
+data/logs/
+*.log.*
+
+# Data & Cache Directories
+data/temp/*
+data/models/*
+data/uploads/*
+data/cache/*
+.cache/
+!data/temp/.gitkeep
+!data/models/.gitkeep
+app/__pycache__/
+app/config.py
+app
+!data/uploads/.gitkeep
+
+# AI/ML Model Files
+*.bin
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+*.h5
+*.pb
+model/
+models/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Audio Files (temporary)
+*.wav
+*.mp3
+*.ogg
+*.m4a
+*.webm
+*.flac
+temp_audio_*
+test_audio_*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# FastAPI
+.pytest_cache
+test_results/
+
+# Hugging Face
+.cache/huggingface/
+transformers_cache/
+torch/
+huggingface_hub/
+
+# Docker
+Dockerfile.prod
+docker-compose.override.yml
+.dockerignore
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Security & API Keys
+api_keys.txt
+credentials.json
+token.txt
+*.pem
+*.key
+*.crt
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Package managers
+node_modules/
+package-lock.json
+yarn.lock
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Large files that shouldn't be tracked
+*.dmg
+*.iso
+*.img
+
+# Documentation builds
+docs/_build/
+site/
+
+# Keep essential empty directories
+!data/
+!data/logs/
+!data/temp/
+!data/models/
+!data/uploads/

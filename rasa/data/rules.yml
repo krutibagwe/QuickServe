@@ -1,0 +1,128 @@
+version: "3.1"
+
+# =============================================================================
+# QuickServe Rules — v4
+# Rules are DETERMINISTIC: one intent always maps to exactly one action.
+# The custom action owns all business logic (cart state, validation, etc.)
+# Do NOT add multi-turn logic here — use stories.yml for that.
+#
+# v4 Changes:
+#   - Merged: modify_item + replace_item → update_item
+#   - Renamed: action_modify_cart + action_replace_item → action_update_item
+# =============================================================================
+
+rules:
+
+# ─── SOCIAL ──────────────────────────────────────────────────────────────────
+
+- rule: Greet user
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Say goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ─── STANDALONE AFFIRM / DENY ────────────────────────────────────────────────
+# Only fires when no story context is active
+
+- rule: Standalone affirm
+  steps:
+    - intent: affirm
+    - action: utter_confirm
+
+- rule: Standalone deny
+  steps:
+    - intent: deny
+    - action: utter_deny_response
+
+# ─── MENU BROWSING (always stateless) ────────────────────────────────────────
+
+- rule: Show full menu
+  steps:
+    - intent: ask_full_menu
+    - action: utter_show_menu
+
+- rule: Show category menu
+  steps:
+    - intent: ask_category_menu
+    - action: action_show_category_menu
+
+- rule: Show item details
+  steps:
+    - intent: ask_item_details
+    - action: action_show_item_details
+
+- rule: Show item price
+  steps:
+    - intent: ask_price
+    - action: action_show_price
+
+- rule: Show recommendation
+  steps:
+    - intent: ask_recommendation
+    - action: action_show_recommendation
+
+# ─── CART OPERATIONS ─────────────────────────────────────────────────────────
+
+- rule: Add item to cart
+  steps:
+    - intent: add_item
+    - action: action_add_to_cart
+
+- rule: Remove item from cart
+  steps:
+    - intent: remove_item
+    - action: action_remove_from_cart
+
+- rule: Update item in cart
+  steps:
+    - intent: update_item
+    - action: action_update_item
+
+- rule: Clear entire order
+  steps:
+    - intent: clear_order
+    - action: action_clear_cart
+
+# ─── CART STATE & CHECKOUT ───────────────────────────────────────────────────
+
+- rule: View cart
+  steps:
+    - intent: view_cart
+    - action: action_show_cart
+
+- rule: Confirm and place order
+  steps:
+    - intent: confirm_order
+    - action: action_confirm_order
+
+# ─── SPECIAL REQUESTS ────────────────────────────────────────────────────────
+
+- rule: Add standalone special request
+  steps:
+    - intent: add_special_request
+    - action: action_update_item    # attach modifier to last touched item
+
+# ─── COMPARISON (v3) ─────────────────────────────────────────────────────────
+
+- rule: Compare two items
+  steps:
+    - intent: compare_items
+    - action: action_compare_items
+
+# ─── OUT OF SCOPE ────────────────────────────────────────────────────────────
+
+- rule: Handle out of scope
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+
+# ─── FALLBACK ────────────────────────────────────────────────────────────────
+
+- rule: Ask to rephrase when uncertain (fallback)
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback

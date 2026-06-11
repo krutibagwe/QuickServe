@@ -1,0 +1,162 @@
+[
+  {
+    "text": "the wife is calling, I better head out now",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clear_order",
+      "confidence": 0.9999163150787354
+    }
+  },
+  {
+    "text": "okay I need to get back to the office before my manager notices",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "modify_item",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "cheers, I'll tell my friends about this place",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "ask_menu",
+      "confidence": 0.9678065180778503
+    }
+  },
+  {
+    "text": "no complaints, looks good",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "nothing to change, it's perfect",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "modify_item",
+      "confidence": 0.8163696527481079
+    }
+  },
+  {
+    "text": "all good from my end, carry on",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "you must be confusing me with another customer",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "ask_menu",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "I would never order that, you got it mixed up",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.9992769360542297
+    }
+  },
+  {
+    "text": "you need to start over because none of that is right",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "clear_order",
+      "confidence": 0.9992020726203918
+    }
+  },
+  {
+    "text": "the whole building is ordering, put ten Zinger Burger",
+    "intent": "add_item",
+    "intent_prediction": {
+      "name": "ask_menu",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "the traffic is bad so my friends won't make it, pull out two Zinger Burger",
+    "intent": "remove_item",
+    "intent_prediction": {
+      "name": "modify_item",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "my expenses this month are insane, cut the Tower Burger",
+    "intent": "remove_item",
+    "intent_prediction": {
+      "name": "modify_item",
+      "confidence": 0.9989387392997742
+    }
+  },
+  {
+    "text": "the sugar is too much for me, take off Mountain Dew",
+    "intent": "remove_item",
+    "intent_prediction": {
+      "name": "replace_item",
+      "confidence": 0.9999947547912598
+    }
+  },
+  {
+    "text": "strike Zinger Combo from the list, I'll get it next time",
+    "intent": "remove_item",
+    "intent_prediction": {
+      "name": "ask_menu",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "one of my guests is vegetarian adjacent so make Hot & Crispy Chicken mild",
+    "intent": "modify_item",
+    "intent_prediction": {
+      "name": "ask_menu",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "my roommate texted saying he wants Mighty Zinger not the Zinger Burger I picked",
+    "intent": "replace_item",
+    "intent_prediction": {
+      "name": "modify_item",
+      "confidence": 0.9527405500411987
+    }
+  },
+  {
+    "text": "the boss said the party is off, liquidate the entire cart",
+    "intent": "clear_order",
+    "intent_prediction": {
+      "name": "ask_menu",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "my card just got declined, void everything in one shot",
+    "intent": "clear_order",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.9999979734420776
+    }
+  },
+  {
+    "text": "I'm going to a different branch, obliterate this order",
+    "intent": "clear_order",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 1.0
+    }
+  },
+  {
+    "text": "we decided to cook at home instead, annihilate everything",
+    "intent": "clear_order",
+    "intent_prediction": {
+      "name": "modify_item",
+      "confidence": 0.5849656462669373
+    }
+  }
+]

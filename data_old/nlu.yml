@@ -1,0 +1,1277 @@
+version: "3.1"
+
+nlu:
+
+# =========================
+# ADD ITEM (WITH GROUPS)
+# =========================
+
+- intent: add_item
+  examples: |
+    - add [one](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"}
+    - give me [two](quantity){"group":"1"} [Hot & Crispy Chicken](item_name){"group":"1"}
+    - can I get [3](quantity){"group":"1"} [Chicken Tenders (3 pcs)](item_name){"group":"1"}
+    - add [one](quantity){"group":"1"} [Tower Burger](item_name){"group":"1"} and [one](quantity){"group":"2"} [Pepsi](item_name){"group":"2"}
+    - I want [two](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"} and [one](quantity){"group":"2"} [Regular Fries](item_name){"group":"2"}
+    - add [Family Bucket](item_name){"group":"1"} and [two](quantity){"group":"2"} [Coca Cola](item_name){"group":"2"}
+    - add [Chocolate Lava Cake](item_name){"group":"1"}
+    - add [Ice Cream Sundae](item_name){"group":"1"}
+    - I'd like [one](quantity){"group":"1"} [Original Recipe Chicken](item_name){"group":"1"}
+    - get me [three](quantity){"group":"1"} [Popcorn Chicken](item_name){"group":"1"}
+    - put [two](quantity){"group":"1"} [Classic Chicken Burger](item_name){"group":"1"} in my order
+    - I'll have [one](quantity){"group":"1"} [Mighty Zinger](item_name){"group":"1"}
+    - can you add [Large Fries](item_name){"group":"1"}
+    - include [Coleslaw](item_name){"group":"1"} in my order
+    - throw in [one](quantity){"group":"1"} [Mashed Potatoes](item_name){"group":"1"}
+    - I need [two](quantity){"group":"1"} [Corn on the Cob](item_name){"group":"1"}
+    - add [Mountain Dew](item_name){"group":"1"} to my cart
+    - get me an [Iced Tea](item_name){"group":"1"}
+    - I want [Bottled Water](item_name){"group":"1"}
+    - put [Apple Pie](item_name){"group":"1"} on my order
+    - add [Zinger Combo](item_name){"group":"1"} please
+    - I'll take [one](quantity){"group":"1"} [Chicken Meal](item_name){"group":"1"}
+    - give me [Tender Combo](item_name){"group":"1"}
+    - can I order [Tower Combo](item_name){"group":"1"}
+    - I want to add [four](quantity){"group":"1"} [Chicken Tenders (6 pcs)](item_name){"group":"1"}
+    - please add [five](quantity){"group":"1"} [Original Recipe Chicken](item_name){"group":"1"}
+    - gimme [two](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"}
+    - hook me up with [Hot & Crispy Chicken](item_name){"group":"1"}
+    - let me get [one](quantity){"group":"1"} [Tower Burger](item_name){"group":"1"}
+    - order [three](quantity){"group":"1"} [Regular Fries](item_name){"group":"1"}
+    - I'm craving [Popcorn Chicken](item_name){"group":"1"}
+    - add [one](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"} and [two](quantity){"group":"2"} [Coca Cola](item_name){"group":"2"} and [one](quantity){"group":"3"} [Large Fries](item_name){"group":"3"}
+    - I want [Mighty Zinger](item_name){"group":"1"} with [Regular Fries](item_name){"group":"2"}
+    - get me [Family Bucket](item_name){"group":"1"} with [four](quantity){"group":"2"} [Pepsi](item_name){"group":"2"}
+    - add [two](quantity){"group":"1"} [Chocolate Lava Cake](item_name){"group":"1"} and [two](quantity){"group":"2"} [Ice Cream Sundae](item_name){"group":"2"}
+    - I need [one](quantity){"group":"1"} [Chicken Meal](item_name){"group":"1"} and [one](quantity){"group":"2"} [Tender Combo](item_name){"group":"2"}
+    - put [Tower Combo](item_name){"group":"1"} and [Zinger Combo](item_name){"group":"2"} in my order
+    - can I have [six](quantity){"group":"1"} [Chicken Tenders (3 pcs)](item_name){"group":"1"}
+    - I'd love [one](quantity){"group":"1"} [Classic Chicken Burger](item_name){"group":"1"}
+    - throw in [two](quantity){"group":"1"} [Mashed Potatoes](item_name){"group":"1"} and [one](quantity){"group":"2"} [Coleslaw](item_name){"group":"2"}
+    - add [three](quantity){"group":"1"} [Corn on the Cob](item_name){"group":"1"} please
+    - I want [one](quantity){"group":"1"} [Apple Pie](item_name){"group":"1"} for dessert
+    - get [two](quantity){"group":"1"} [Iced Tea](item_name){"group":"1"} and [one](quantity){"group":"2"} [Mountain Dew](item_name){"group":"2"}
+    - add [Bottled Water](item_name){"group":"1"} and [Pepsi](item_name){"group":"2"}
+    - I'll order [one](quantity){"group":"1"} [Hot & Crispy Chicken](item_name){"group":"1"} and [one](quantity){"group":"2"} [Original Recipe Chicken](item_name){"group":"2"}
+    - give me a [Zinger Burger](item_name){"group":"1"} with [Coleslaw](item_name){"group":"2"}
+    - I need [Tower Burger](item_name){"group":"1"} with [Large Fries](item_name){"group":"2"} and [Coca Cola](item_name){"group":"3"}
+    - can I get a [Chicken Meal](item_name){"group":"1"} with extra [Mashed Potatoes](item_name){"group":"2"}
+    - I want the [Family Bucket](item_name){"group":"1"}
+    - please add [ten](quantity){"group":"1"} [Popcorn Chicken](item_name){"group":"1"}
+    - order [eight](quantity){"group":"1"} [Chicken Tenders (6 pcs)](item_name){"group":"1"}
+    - I'll take [one](quantity){"group":"1"} [Zinger Combo](item_name){"group":"1"} and [one](quantity){"group":"2"} [Tower Combo](item_name){"group":"2"}
+    - add [Mighty Zinger](item_name){"group":"1"} and [Ice Cream Sundae](item_name){"group":"2"}
+    - put in [two](quantity){"group":"1"} [Classic Chicken Burger](item_name){"group":"1"} please
+    - I want to order [one](quantity){"group":"1"} [Tender Combo](item_name){"group":"1"}
+    - can you get me [three](quantity){"group":"1"} [Regular Fries](item_name){"group":"1"}
+    - I'd like to add [Chocolate Lava Cake](item_name){"group":"1"} to my order
+    - include [one](quantity){"group":"1"} [Apple Pie](item_name){"group":"1"} with my meal
+    - add [Zinger Burger](item_name){"group":"1"} to cart
+    - put [one](quantity){"group":"1"} [Tower Burger](item_name){"group":"1"} in cart
+    - I'm ordering [two](quantity){"group":"1"} [Hot & Crispy Chicken](item_name){"group":"1"}
+    - let me add [one](quantity){"group":"1"} [Original Recipe Chicken](item_name){"group":"1"}
+    - please include [Popcorn Chicken](item_name){"group":"1"}
+    - add to order [one](quantity){"group":"1"} [Chicken Tenders (3 pcs)](item_name){"group":"1"}
+    - I want [Coca Cola](item_name){"group":"1"} with my meal
+    - throw [Pepsi](item_name){"group":"1"} into my order
+    - get me [one](quantity){"group":"1"} [Mountain Dew](item_name){"group":"1"} and [one](quantity){"group":"2"} [Iced Tea](item_name){"group":"2"}
+    - add [two](quantity){"group":"1"} [Bottled Water](item_name){"group":"1"} to the order
+    - I need to add [Large Fries](item_name){"group":"1"}
+    - can I also get [Coleslaw](item_name){"group":"1"}
+    - add [one](quantity){"group":"1"} more [Mashed Potatoes](item_name){"group":"1"}
+    - throw in another [Corn on the Cob](item_name){"group":"1"}
+    - add [one](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"} to my existing order
+    - I also want [Regular Fries](item_name){"group":"1"}
+    - can I add [Chocolate Lava Cake](item_name){"group":"1"} as well
+    - include [Ice Cream Sundae](item_name){"group":"1"} too
+    - add another [Pepsi](item_name){"group":"1"}
+    - get me one more [Zinger Combo](item_name){"group":"1"}
+    - I want to include [Tower Combo](item_name){"group":"1"}
+    - put [Chicken Meal](item_name){"group":"1"} on my tab
+    - add [Family Bucket](item_name){"group":"1"} for everyone
+    - order [one](quantity){"group":"1"} [Tender Combo](item_name){"group":"1"} for me
+    - I'd like [seven](quantity){"group":"1"} [Original Recipe Chicken](item_name){"group":"1"} pieces
+    - get [two](quantity){"group":"1"} [Mighty Zinger](item_name){"group":"1"} burgers
+    - add [one](quantity){"group":"1"} [Classic Chicken Burger](item_name){"group":"1"} for my friend
+    - I'm getting [Hot & Crispy Chicken](item_name){"group":"1"}
+    - let me order [Popcorn Chicken](item_name){"group":"1"} please
+    - can you put [one](quantity){"group":"1"} [Tower Burger](item_name){"group":"1"} on my order
+    - I'll be having [Zinger Burger](item_name){"group":"1"} today
+    - add [one](quantity){"group":"1"} [Apple Pie](item_name){"group":"1"} at the end
+    - I want dessert add [Chocolate Lava Cake](item_name){"group":"1"}
+    - get me something to drink add [Coca Cola](item_name){"group":"1"}
+    - I need sides add [Coleslaw](item_name){"group":"1"} and [Mashed Potatoes](item_name){"group":"2"}
+    - add [two](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"} [three](quantity){"group":"2"} [Regular Fries](item_name){"group":"2"} and [four](quantity){"group":"3"} [Pepsi](item_name){"group":"3"}
+
+# =========================
+# REMOVE ITEM (GROUPED)
+# =========================
+
+- intent: remove_item
+  examples: |
+    - remove [Zinger Burger](item_name){"group":"1"}
+    - delete [Pepsi](item_name){"group":"1"}
+    - remove [two](quantity){"group":"1"} [Regular Fries](item_name){"group":"1"}
+    - drop [Family Bucket](item_name){"group":"1"}
+    - remove [Coca Cola](item_name){"group":"1"} and [Coleslaw](item_name){"group":"2"}
+    - take out [Hot & Crispy Chicken](item_name){"group":"1"}
+    - cancel [Tower Burger](item_name){"group":"1"}
+    - I don't want [Popcorn Chicken](item_name){"group":"1"} anymore
+    - get rid of [Original Recipe Chicken](item_name){"group":"1"}
+    - take off [Chicken Tenders (3 pcs)](item_name){"group":"1"}
+    - remove [one](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"} from my order
+    - delete [Mighty Zinger](item_name){"group":"1"} from cart
+    - please remove [Classic Chicken Burger](item_name){"group":"1"}
+    - can you take out [Large Fries](item_name){"group":"1"}
+    - I'd like to remove [Mashed Potatoes](item_name){"group":"1"}
+    - drop [Corn on the Cob](item_name){"group":"1"} from order
+    - eliminate [Mountain Dew](item_name){"group":"1"}
+    - scratch [Iced Tea](item_name){"group":"1"} off my order
+    - take [Bottled Water](item_name){"group":"1"} off
+    - remove [Chocolate Lava Cake](item_name){"group":"1"} please
+    - I changed my mind remove [Ice Cream Sundae](item_name){"group":"1"}
+    - cancel [Apple Pie](item_name){"group":"1"}
+    - delete [Zinger Combo](item_name){"group":"1"} from my order
+    - remove [Chicken Meal](item_name){"group":"1"}
+    - take out [Tender Combo](item_name){"group":"1"}
+    - cancel [Tower Combo](item_name){"group":"1"}
+    - I don't need [Chicken Tenders (6 pcs)](item_name){"group":"1"}
+    - remove [one](quantity){"group":"1"} [Pepsi](item_name){"group":"1"} and [one](quantity){"group":"2"} [Regular Fries](item_name){"group":"2"}
+    - delete [Zinger Burger](item_name){"group":"1"} and [Coca Cola](item_name){"group":"2"}
+    - take out [two](quantity){"group":"1"} [Hot & Crispy Chicken](item_name){"group":"1"}
+    - remove [three](quantity){"group":"1"} [Popcorn Chicken](item_name){"group":"1"}
+    - drop [one](quantity){"group":"1"} [Tower Burger](item_name){"group":"1"} from order
+    - cancel [Coleslaw](item_name){"group":"1"} and [Mashed Potatoes](item_name){"group":"2"}
+    - I want to remove [Corn on the Cob](item_name){"group":"1"}
+    - please delete [Large Fries](item_name){"group":"1"}
+    - can you remove [Mountain Dew](item_name){"group":"1"} from my cart
+    - take [Iced Tea](item_name){"group":"1"} out of my order
+    - remove the [Bottled Water](item_name){"group":"1"}
+    - delete the [Chocolate Lava Cake](item_name){"group":"1"}
+    - I no longer want [Ice Cream Sundae](item_name){"group":"1"}
+    - please take off [Apple Pie](item_name){"group":"1"}
+    - remove [Family Bucket](item_name){"group":"1"} from my order
+    - I want to cancel [Zinger Combo](item_name){"group":"1"}
+    - delete [Chicken Meal](item_name){"group":"1"} please
+    - take out [Tender Combo](item_name){"group":"1"} from cart
+    - remove [Tower Combo](item_name){"group":"1"} from order
+    - scratch [Original Recipe Chicken](item_name){"group":"1"}
+    - drop the [Mighty Zinger](item_name){"group":"1"}
+    - I want [Classic Chicken Burger](item_name){"group":"1"} removed
+    - remove all [Pepsi](item_name){"group":"1"}
+    - delete all [Regular Fries](item_name){"group":"1"}
+    - take out every [Popcorn Chicken](item_name){"group":"1"}
+    - remove [one](quantity){"group":"1"} of the [Zinger Burger](item_name){"group":"1"}
+    - cancel one [Hot & Crispy Chicken](item_name){"group":"1"}
+    - get [Tower Burger](item_name){"group":"1"} off my order
+    - skip the [Coleslaw](item_name){"group":"1"}
+    - forget the [Mashed Potatoes](item_name){"group":"1"}
+    - don't include [Corn on the Cob](item_name){"group":"1"}
+    - no more [Large Fries](item_name){"group":"1"}
+    - I don't want the [Mountain Dew](item_name){"group":"1"}
+    - actually remove [Iced Tea](item_name){"group":"1"}
+    - never mind on [Bottled Water](item_name){"group":"1"}
+    - forget about [Chocolate Lava Cake](item_name){"group":"1"}
+    - don't add [Ice Cream Sundae](item_name){"group":"1"}
+    - skip [Apple Pie](item_name){"group":"1"}
+    - I changed my mind on [Zinger Combo](item_name){"group":"1"}
+    - actually cancel [Chicken Meal](item_name){"group":"1"}
+    - don't want [Tender Combo](item_name){"group":"1"} anymore
+    - remove [Tower Combo](item_name){"group":"1"} I changed my mind
+    - take [Family Bucket](item_name){"group":"1"} off please
+    - can I remove [Chicken Tenders (3 pcs)](item_name){"group":"1"}
+    - I'd like to cancel [Chicken Tenders (6 pcs)](item_name){"group":"1"}
+    - please get rid of [Original Recipe Chicken](item_name){"group":"1"}
+    - remove [Mighty Zinger](item_name){"group":"1"} and [Classic Chicken Burger](item_name){"group":"2"}
+    - delete [two](quantity){"group":"1"} [Zinger Burger](item_name){"group":"1"} and [one](quantity){"group":"2"} [Pepsi](item_name){"group":"2"}
+    - take out [Regular Fries](item_name){"group":"1"} and [Coca Cola](item_name){"group":"2"} and [Coleslaw](item_name){"group":"3"}
+
+# =========================
+# MODIFY ITEM (GROUPED)
+# =========================
+
+- intent: modify_item
+  examples: |
+    - make [Regular Fries](item_name){"group":"1"} [large](size){"group":"1"}
+    - change [Zinger Burger](item_name){"group":"1"} to [two](quantity){"group":"1"}
+    - increase [Pepsi](item_name){"group":"1"} to [three](quantity){"group":"1"}
+    - add [cheese](modifier){"group":"1"} to [Tower Burger](item_name){"group":"1"}
+    - make [Zinger Burger](item_name){"group":"1"} [large](size){"group":"1"} and [Pepsi](item_name){"group":"2"} [small](size){"group":"2"}
+    - change [Coca Cola](item_name){"group":"1"} quantity to [four](quantity){"group":"1"}
+    - make [Hot & Crispy Chicken](item_name){"group":"1"} [extra crispy](modifier){"group":"1"}
+    - I want [Original Recipe Chicken](item_name){"group":"1"} [spicy](modifier){"group":"1"}
+    - add [extra sauce](modifier){"group":"1"} to [Popcorn Chicken](item_name){"group":"1"}
+    - make [Chicken Tenders (3 pcs)](item_name){"group":"1"} [six](quantity){"group":"1"} pieces
+    - change [Mighty Zinger](item_name){"group":"1"} to [medium](size){"group":"1"}
+    - update [Classic Chicken Burger](item_name){"group":"1"} quantity to [two](quantity){"group":"1"}
+    - I want [Large Fries](item_name){"group":"1"} instead of regular
+    - make [Mashed Potatoes](item_name){"group":"1"} [double portion](modifier){"group":"1"}
+    - add [extra butter](modifier){"group":"1"} to [Corn on the Cob](item_name){"group":"1"}
+    - change [Mountain Dew](item_name){"group":"1"} size to [large](size){"group":"1"}
+    - make [Iced Tea](item_name){"group":"1"} [unsweetened](modifier){"group":"1"}
+    - I want [Bottled Water](item_name){"group":"1"} [cold](modifier){"group":"1"}
+    - add [extra chocolate](modifier){"group":"1"} to [Chocolate Lava Cake](item_name){"group":"1"}
+    - make [Ice Cream Sundae](item_name){"group":"1"} [large](size){"group":"1"}
+    - add [whipped cream](modifier){"group":"1"} to [Apple Pie](item_name){"group":"1"}
+    - change [Zinger Combo](item_name){"group":"1"} drink to [Pepsi](item_name){"group":"1"}
+    - upgrade [Chicken Meal](item_name){"group":"1"} fries to [large](size){"group":"1"}
+    - modify [Tender Combo](item_name){"group":"1"} with [extra sauce](modifier){"group":"1"}
+    - change [Tower Combo](item_name){"group":"1"} size to [large](size){"group":"1"}
+    - make [Family Bucket](item_name){"group":"1"} [extra large](size){"group":"1"}
+    - increase [Chicken Tenders (6 pcs)](item_name){"group":"1"} to [twelve](quantity){"group":"1"} pieces
+    - update [Zinger Burger](item_name){"group":"1"} with [no onions](modifier){"group":"1"}
+    - change [Tower Burger](item_name){"group":"1"} to [no lettuce](modifier){"group":"1"}
+    - make [Hot & Crispy Chicken](item_name){"group":"1"} [less spicy](modifier){"group":"1"}
+    - add [jalapeños](modifier){"group":"1"} to [Classic Chicken Burger](item_name){"group":"1"}
+    - double the [Regular Fries](item_name){"group":"1"}
+    - triple [Popcorn Chicken](item_name){"group":"1"} quantity
+    - reduce [Pepsi](item_name){"group":"1"} to [one](quantity){"group":"1"}
+    - decrease [Coca Cola](item_name){"group":"1"} to [two](quantity){"group":"1"}
+    - change [Mashed Potatoes](item_name){"group":"1"} to [small](size){"group":"1"}
+    - update [Coleslaw](item_name){"group":"1"} size
+    - modify [Corn on the Cob](item_name){"group":"1"} quantity to [three](quantity){"group":"1"}
+    - make [Mountain Dew](item_name){"group":"1"} [diet](modifier){"group":"1"}
+    - change [Iced Tea](item_name){"group":"1"} to [sweet](modifier){"group":"1"}
+    - update the size of [Large Fries](item_name){"group":"1"}
+    - change [Chocolate Lava Cake](item_name){"group":"1"} to [two](quantity){"group":"1"}
+    - make [Ice Cream Sundae](item_name){"group":"1"} [with extra toppings](modifier){"group":"1"}
+    - add [ice cream](modifier){"group":"1"} to [Apple Pie](item_name){"group":"1"}
+    - change [Zinger Combo](item_name){"group":"1"} to [large](size){"group":"1"}
+    - make [Chicken Meal](item_name){"group":"1"} [spicy](modifier){"group":"1"}
+    - upgrade [Tender Combo](item_name){"group":"1"} to [large](size){"group":"1"}
+    - change [Tower Combo](item_name){"group":"1"} drink to [Mountain Dew](item_name){"group":"1"}
+    - I want more [Zinger Burger](item_name){"group":"1"} make it [three](quantity){"group":"1"}
+    - can you make [Regular Fries](item_name){"group":"1"} [large](size){"group":"1"}
+    - please change [Pepsi](item_name){"group":"1"} to [large](size){"group":"1"}
+    - I'd like [Hot & Crispy Chicken](item_name){"group":"1"} [extra hot](modifier){"group":"1"}
+    - modify [Original Recipe Chicken](item_name){"group":"1"} to [four](quantity){"group":"1"} pieces
+    - update [Mighty Zinger](item_name){"group":"1"} with [extra mayo](modifier){"group":"1"}
+    - add [bacon](modifier){"group":"1"} to [Classic Chicken Burger](item_name){"group":"1"}
+    - make [Tower Burger](item_name){"group":"1"} [double patty](modifier){"group":"1"}
+    - change [Coleslaw](item_name){"group":"1"} portion to [large](size){"group":"1"}
+    - I want [Mashed Potatoes](item_name){"group":"1"} with [extra gravy](modifier){"group":"1"}
+    - please make [Corn on the Cob](item_name){"group":"1"} [two](quantity){"group":"1"}
+    - update [Chocolate Lava Cake](item_name){"group":"1"} with [extra sauce](modifier){"group":"1"}
+    - change my [Zinger Combo](item_name){"group":"1"} fries to [large](size){"group":"1"}
+    - make the [Family Bucket](item_name){"group":"1"} [spicy](modifier){"group":"1"}
+    - can I get [Chicken Tenders (3 pcs)](item_name){"group":"1"} with [honey mustard](modifier){"group":"1"}
+    - add [barbecue sauce](modifier){"group":"1"} to my [Chicken Tenders (6 pcs)](item_name){"group":"1"}
+    - change [Tender Combo](item_name){"group":"1"} sauce to [ranch](modifier){"group":"1"}
+    - I want [Tower Combo](item_name){"group":"1"} [without pickles](modifier){"group":"1"}
+
+# =========================
+# REPLACE ITEM (ROLES)
+# =========================
+
+- intent: replace_item
+  examples: |
+    - replace [Pepsi](item_name:from_item) with [Mountain Dew](item_name:to_item)
+    - change [Zinger Burger](item_name:from_item) to [Tower Burger](item_name:to_item)
+    - swap [Regular Fries](item_name:from_item) with [Coleslaw](item_name:to_item)
+    - I want [Coca Cola](item_name:to_item) instead of [Pepsi](item_name:from_item)
+    - switch [Hot & Crispy Chicken](item_name:from_item) to [Original Recipe Chicken](item_name:to_item)
+    - replace [Popcorn Chicken](item_name:from_item) with [Chicken Tenders (3 pcs)](item_name:to_item)
+    - change [Mighty Zinger](item_name:from_item) to [Classic Chicken Burger](item_name:to_item)
+    - swap [Large Fries](item_name:from_item) for [Mashed Potatoes](item_name:to_item)
+    - I'd like [Corn on the Cob](item_name:to_item) instead of [Coleslaw](item_name:from_item)
+    - replace [Mountain Dew](item_name:from_item) with [Iced Tea](item_name:to_item)
+    - change [Bottled Water](item_name:from_item) to [Coca Cola](item_name:to_item)
+    - swap [Chocolate Lava Cake](item_name:from_item) with [Ice Cream Sundae](item_name:to_item)
+    - I want [Apple Pie](item_name:to_item) instead of [Chocolate Lava Cake](item_name:from_item)
+    - replace [Zinger Combo](item_name:from_item) with [Chicken Meal](item_name:to_item)
+    - change [Tender Combo](item_name:from_item) to [Tower Combo](item_name:to_item)
+    - swap [Family Bucket](item_name:from_item) for [Zinger Combo](item_name:to_item)
+    - I'd rather have [Mighty Zinger](item_name:to_item) instead of [Zinger Burger](item_name:from_item)
+    - replace [Chicken Tenders (6 pcs)](item_name:from_item) with [Popcorn Chicken](item_name:to_item)
+    - change my [Original Recipe Chicken](item_name:from_item) to [Hot & Crispy Chicken](item_name:to_item)
+    - swap [Classic Chicken Burger](item_name:from_item) with [Tower Burger](item_name:to_item)
+    - can I replace [Regular Fries](item_name:from_item) with [Large Fries](item_name:to_item)
+    - change [Mashed Potatoes](item_name:from_item) to [Coleslaw](item_name:to_item)
+    - swap [Iced Tea](item_name:from_item) for [Mountain Dew](item_name:to_item)
+    - I want to switch [Pepsi](item_name:from_item) with [Bottled Water](item_name:to_item)
+    - replace [Ice Cream Sundae](item_name:from_item) with [Apple Pie](item_name:to_item)
+    - can you change [Chicken Meal](item_name:from_item) to [Tender Combo](item_name:to_item)
+    - swap [Tower Combo](item_name:from_item) with [Zinger Combo](item_name:to_item)
+    - I'd like to replace [Zinger Burger](item_name:from_item) with [Mighty Zinger](item_name:to_item)
+    - change [Hot & Crispy Chicken](item_name:from_item) to [Chicken Tenders (3 pcs)](item_name:to_item)
+    - swap out [Popcorn Chicken](item_name:from_item) for [Original Recipe Chicken](item_name:to_item)
+    - give me [Tower Burger](item_name:to_item) instead of [Classic Chicken Burger](item_name:from_item)
+    - replace the [Large Fries](item_name:from_item) with [Regular Fries](item_name:to_item)
+    - I want [Coleslaw](item_name:to_item) not [Corn on the Cob](item_name:from_item)
+    - change my drink from [Coca Cola](item_name:from_item) to [Pepsi](item_name:to_item)
+    - switch [Mountain Dew](item_name:from_item) with [Iced Tea](item_name:to_item)
+    - replace my dessert [Chocolate Lava Cake](item_name:from_item) with [Ice Cream Sundae](item_name:to_item)
+    - I changed my mind swap [Apple Pie](item_name:from_item) for [Chocolate Lava Cake](item_name:to_item)
+    - can I get [Family Bucket](item_name:to_item) instead of [Chicken Meal](item_name:from_item)
+    - swap my combo [Zinger Combo](item_name:from_item) to [Tower Combo](item_name:to_item)
+    - replace [Tender Combo](item_name:from_item) with [Chicken Meal](item_name:to_item)
+    - I want [Chicken Tenders (6 pcs)](item_name:to_item) not [Chicken Tenders (3 pcs)](item_name:from_item)
+    - switch [Mashed Potatoes](item_name:from_item) to [Corn on the Cob](item_name:to_item)
+    - change [Bottled Water](item_name:from_item) to [Iced Tea](item_name:to_item)
+    - swap [Regular Fries](item_name:from_item) to [Coleslaw](item_name:to_item) please
+    - replace [Pepsi](item_name:from_item) for [Coca Cola](item_name:to_item)
+    - I'd prefer [Original Recipe Chicken](item_name:to_item) over [Hot & Crispy Chicken](item_name:from_item)
+    - change [Zinger Burger](item_name:from_item) with [Classic Chicken Burger](item_name:to_item)
+    - swap my [Tower Burger](item_name:from_item) for [Mighty Zinger](item_name:to_item)
+    - replace [Popcorn Chicken](item_name:from_item) for [Chicken Tenders (6 pcs)](item_name:to_item)
+    - can you swap [Ice Cream Sundae](item_name:from_item) with [Apple Pie](item_name:to_item)
+    - instead of [Large Fries](item_name:from_item) give me [Mashed Potatoes](item_name:to_item)
+    - I'll take [Tower Combo](item_name:to_item) over [Zinger Combo](item_name:from_item)
+
+# =========================
+# CLEAR ORDER
+# =========================
+
+- intent: clear_order
+  examples: |
+    - clear my order
+    - cancel everything
+    - remove all items
+    - start over
+    - empty my cart
+    - delete everything
+    - clear cart
+    - reset my order
+    - I want to start fresh
+    - remove everything from my order
+    - clear all items
+    - cancel my entire order
+    - empty the cart
+    - wipe my order clean
+    - delete all items
+    - start a new order
+    - begin again
+    - I want to start over
+    - clear everything out
+    - remove all from cart
+    - cancel all items
+    - empty order
+    - reset cart
+    - delete my order
+    - clear the whole order
+    - start from scratch
+    - I changed my mind clear everything
+    - remove everything
+    - cancel it all
+    - scrap my order
+    - discard my order
+    - throw out my order
+    - new order please
+    - fresh start
+    - clean slate
+    - clear my cart completely
+    - remove my entire order
+    - start anew
+    - cancel the order
+    - delete order
+    - clear order
+    - reset everything
+    - empty everything
+    - remove order
+    - cancel cart
+    - clear items
+    - get rid of everything
+    - take everything out
+    - I don't want anything
+    - forget my order
+    - scratch everything
+    - undo everything
+    - void my order
+    - clear entire cart
+    - remove all orders
+    - delete all orders
+    - I want nothing
+    - cancel what I ordered
+    - remove what I added
+    - clear what's in my cart
+    - empty what I ordered
+    - start completely over
+    - begin from the start
+    - new beginning
+    - restart my order
+    - refresh my cart
+    - clear my basket
+    - empty my basket
+    - remove from basket
+    - delete from cart
+    - wipe everything
+    - erase my order
+    - blank my order
+    - zero out my order
+    - cancel all
+    - clear all
+    - remove all
+    - delete all
+
+# =========================
+# ASK MENU
+# =========================
+
+- intent: ask_menu
+  examples: |
+    - what do you have
+    - show me the menu
+    - what drinks are available
+    - what burgers do you have
+    - list desserts
+    - what combos are there
+    - can I see the menu
+    - menu please
+    - what's on the menu
+    - show menu
+    - display menu
+    - I want to see the menu
+    - what food do you have
+    - what can I order
+    - list your items
+    - what are my options
+    - show me what you have
+    - what items are available
+    - let me see the menu
+    - pull up the menu
+    - open menu
+    - food options
+    - what's available
+    - what do you serve
+    - tell me about your menu
+    - what are the food items
+    - show me your offerings
+    - list all items
+    - what can I get
+    - display all items
+    - show all menu items
+    - what do you offer
+    - menu items please
+    - list menu items
+    - available items
+    - show available food
+    - what are my food choices
+    - list food options
+    - show food options
+    - what's cooking
+    - what do you sell
+    - tell me about your food
+    - show me your products
+    - what products do you have
+    - list products
+    - available food
+    - available drinks
+    - available desserts
+    - available combos
+    - available sides
+    - show me burgers
+    - show me chicken
+    - show me drinks
+    - show me sides
+    - show me desserts
+    - list burgers
+    - list chicken items
+    - list drink options
+    - list side dishes
+    - list dessert options
+    - what chicken do you have
+    - what sides are there
+    - what desserts do you offer
+    - beverage options
+    - display beverage menu
+    - show drink menu
+    - show food menu
+    - main menu
+    - full menu
+    - complete menu
+    - entire menu
+    - all menu items
+    - everything on menu
+    - what's everything you have
+    - show everything
+    - list everything
+    - display everything
+    - I'd like to see the menu
+    - can you show me the menu
+    - please show menu
+    - I need to see the menu
+    - bring up the menu
+    - get me the menu
+    - give me the menu
+    - menu
+    - food menu
+    - drink menu
+    - dessert menu
+    - burger menu
+    - chicken menu
+    - combo menu
+    - sides menu
+    - what's on offer
+    - what do you got
+
+# =========================
+# ASK RECOMMENDATION
+# =========================
+
+- intent: ask_recommendation
+  examples: |
+    - what do you recommend
+    - what is popular
+    - best selling item
+    - suggest something good
+    - what's your best combo
+    - give me a recommendation
+    - what should I order
+    - recommend something
+    - what's good here
+    - any recommendations
+    - what do people usually get
+    - most popular item
+    - best item on menu
+    - what's tasty
+    - suggest something
+    - top picks
+    - what's the specialty
+    - chef's recommendation
+    - house special
+    - what's the best
+    - customer favorites
+    - what do you suggest
+    - popular choices
+    - hot sellers
+    - trending items
+    - fan favorites
+    - signature items
+    - must try items
+    - what's worth ordering
+    - recommend a good burger
+    - suggest a drink
+    - what dessert is best
+    - best combo deal
+    - value for money option
+    - what's the most ordered
+    - frequently ordered
+    - top rated items
+    - highest rated
+    - five star items
+    - award winning items
+    - recommend something filling
+    - suggest something light
+    - what's perfect for lunch
+    - dinner recommendation
+    - snack suggestion
+    - best chicken option
+    - most delicious item
+    - tastiest option
+    - your favorite dish
+    - what would you get
+    - help me choose
+    - I can't decide recommend something
+    - what's everyone ordering
+    - popular right now
+    - crowd pleasers
+    - customer choice
+    - editor's pick
+    - staff recommendation
+    - best value combo
+    - premium option
+    - budget friendly suggestion
+    - something new
+    - something classic
+    - traditional choice
+    - modern option
+    - unique item
+    - special item
+    - limited time favorite
+    - all time favorite
+    - legendary item
+    - iconic dish
+    - recommend for first timer
+    - first time here what's good
+    - never been here suggest something
+    - new customer suggestion
+    - returning customer favorite
+    - what should I try
+    - must have item
+    - can't miss item
+    - definite order
+    - go to item
+    - reliable choice
+    - safe bet
+    - adventurous choice
+    - spicy recommendation
+    - mild recommendation
+    - kids favorite
+    - family favorite
+    - shareable option
+    - individual portion suggestion
+    - quick bite recommendation
+    - filling meal suggestion
+
+# =========================
+# AFFIRM (Merged with upsell_accept)
+# =========================
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - correct
+    - that's right
+    - yep
+    - yup
+    - absolutely
+    - definitely
+    - of course
+    - sure
+    - certainly
+    - indeed
+    - affirmative
+    - right
+    - exactly
+    - precisely
+    - you got it
+    - that's correct
+    - that's it
+    - bingo
+    - spot on
+    - on point
+    - perfect
+    - exactly right
+    - totally right
+    - completely right
+    - absolutely right
+    - yes that's it
+    - yes exactly
+    - yes correct
+    - yes right
+    - yes perfect
+    - that's perfect
+    - works for me
+    - sounds right
+    - looks right
+    - seems right
+    - all correct
+    - all right
+    - everything's right
+    - everything's correct
+    - confirmed
+    - I confirm
+    - confirming
+    - verification
+    - verified
+    - approved
+    - I approve
+    - accepted
+    - I accept
+    - agreed
+    - I agree
+    - concur
+    - I concur
+    - positive
+    - positively
+    - yes indeed
+    - yes certainly
+    - yes absolutely
+    - yes definitely
+    - for sure yes
+    - sure thing
+    - you bet
+    - totally
+    - completely
+    - hundred percent
+    - one hundred percent
+    - 100 percent
+    - no doubt
+    - without doubt
+    - undoubtedly
+    - unquestionably
+    - yes sir
+    - yes ma'am
+    - roger
+    - roger that
+    - copy
+    - copy that
+    - understood
+    - got it
+    - I got it
+    - yes I understand
+    - makes sense
+    - that makes sense
+    - yes please
+    - please yes
+    - okay yes
+    - yes okay
+    - yes sure
+    - sure yes
+    - yes of course
+    - of course yes
+    - naturally
+    - obviously
+    - clearly
+    - evidently
+    - uh huh
+    - mhm
+    - mm hmm
+    - yea
+    - ya
+    - yah
+    - yass
+    - yasss
+    - yep yep
+    - yes yes
+    - yeah yeah
+    - aye
+    - aye aye
+    - yes add it
+    - sure add fries
+    - okay add the drink
+    - sounds good
+    - why not
+    - go ahead
+    - add it
+    - I'll take it
+    - yes I want it
+    - okay sure
+    - yeah add that
+    - definitely add it
+    - yes go ahead
+    - add it to my order
+    - sure add it
+    - okay add it
+    - I'd like that
+    - yes include it
+    - that sounds good add it
+    - go for it
+    - yes please add that
+    - I'll have that too
+    - throw it in
+    - add that as well
+    - yes put it in
+    - include it
+    - sounds great add it
+    - perfect add it
+    - yeah that's fine
+    - yes that works
+    - okay that sounds good
+    - alright add it
+    - fine add it
+    - I guess add it
+    - might as well
+    - sure why not
+    - let's do it
+    - yes let's add it
+    - good idea add it
+    - great suggestion add it
+    - I want that
+    - I need that
+    - add that
+    - throw that in
+    - include that
+    - put that in
+    - get that too
+    - I'll order that
+    - order that as well
+    - add it to cart
+    - put it in cart
+
+# =========================
+# DENY (Merged with upsell_reject)
+# =========================
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - wrong
+    - that's not what I meant
+    - nah
+    - negative
+    - not correct
+    - that's wrong
+    - incorrect
+    - not right
+    - that's not right
+    - no way
+    - absolutely not
+    - definitely not
+    - certainly not
+    - never
+    - not at all
+    - by no means
+    - under no circumstances
+    - I disagree
+    - disagree
+    - I don't agree
+    - not agree
+    - no I don't
+    - I don't think so
+    - not really
+    - not quite
+    - not exactly
+    - no that's not it
+    - that's incorrect
+    - you're wrong
+    - mistaken
+    - that's a mistake
+    - error
+    - that's an error
+    - false
+    - that's false
+    - untrue
+    - that's untrue
+    - no sir
+    - no ma'am
+    - negative sir
+    - I deny
+    - denied
+    - rejection
+    - I reject
+    - rejected
+    - declined
+    - I decline
+    - refused
+    - I refuse
+    - disapproved
+    - I disapprove
+    - not approved
+    - unapproved
+    - not accepted
+    - unaccepted
+    - not what I wanted
+    - not what I said
+    - not what I ordered
+    - wrong item
+    - wrong order
+    - incorrect item
+    - incorrect order
+    - that's not my order
+    - not my order
+    - I didn't say that
+    - I didn't order that
+    - I didn't want that
+    - I never said that
+    - misunderstood
+    - you misunderstood
+    - that's a misunderstanding
+    - no no no
+    - nope nope
+    - nah nah
+    - not a chance
+    - no chance
+    - zero chance
+    - not happening
+    - won't happen
+    - can't happen
+    - shouldn't happen
+    - wrong wrong
+    - all wrong
+    - completely wrong
+    - totally wrong
+    - absolutely wrong
+    - entirely wrong
+    - not even close
+    - far from it
+    - way off
+    - off base
+    - miss
+    - missed
+    - you missed
+    - try again
+    - guess again
+    - no thanks
+    - not now
+    - skip it
+    - I'm good
+    - no thank you
+    - pass
+    - I'll pass
+    - not interested
+    - no need
+    - don't add it
+    - skip that
+    - not this time
+    - maybe later
+    - don't include it
+    - leave it out
+    - I'll skip that
+    - no additional items
+    - nothing else
+    - that's all
+    - just what I ordered
+    - only what I have
+    - no extras
+    - no add ons
+    - I'm fine
+    - I'm okay
+    - all good
+    - we're good
+    - that's enough
+    - sufficient
+    - plenty
+    - enough food
+    - no more
+    - stop there
+    - that's it
+    - nothing more
+    - don't need it
+    - not required
+    - unnecessary
+    - I don't need that
+    - won't need that
+    - skip the extras
+    - pass on extras
+    - no extras please
+    - no bonus items
+    - no side items
+    - no additional
+    - nah I'm good
+    - nope thanks
+    - no but thanks
+    - thanks but no
+    - appreciate it but no
+    - not for me
+    - not my thing
+    - I don't like that
+    - not today
+    - another time
+    - next time
+    - not right now
+    - for now no
+    - just the order
+    - only my order
+    - stick to my order
+    - keep my order as is
+    - no changes
+    - no additions
+    - nothing to add
+    - don't add anything
+    - leave my order alone
+    - my order is complete
+    - order is done
+    - I'm done ordering
+
+# =========================
+# GREET
+# =========================
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good evening
+    - good morning
+    - good afternoon
+    - greetings
+    - howdy
+    - hi there
+    - hello there
+    - hey there
+    - what's up
+    - sup
+    - yo
+    - hiya
+    - heya
+    - hola
+    - bonjour
+    - ciao
+    - salutations
+    - g'day
+    - good day
+    - morning
+    - afternoon
+    - evening
+    - hi hi
+    - hello hello
+    - hey hey
+    - hi friend
+    - hello friend
+    - hey friend
+    - hi buddy
+    - hello buddy
+    - hey buddy
+    - hi pal
+    - hello pal
+    - hey pal
+    - hi mate
+    - hello mate
+    - hey mate
+    - wassup
+    - what's going on
+    - how's it going
+    - how are you
+    - how do you do
+    - nice to meet you
+    - pleased to meet you
+    - good to see you
+    - hi everyone
+    - hello everyone
+    - hey everyone
+    - hi all
+    - hello all
+    - hey all
+    - hi folks
+    - hello folks
+    - hey folks
+    - hi guys
+    - hello guys
+    - hey guys
+    - hi team
+    - hello team
+    - I'm here
+    - here I am
+    - arrived
+    - just arrived
+    - I'm ready
+    - let's go
+    - let's start
+    - let's begin
+    - ready to order
+    - I want to order
+    - looking to order
+    - here to order
+    - came to order
+    - I'm hungry
+    - feed me
+    - time to eat
+    - dinner time
+    - lunch time
+    - breakfast time
+    - snack time
+    - what can I get
+    - hello QuickServe
+    - hi QuickServe
+    - hey QuickServe
+    - aloha
+    - namaste
+    - shalom
+    - konnichiwa
+    - ni hao
+    - anyoung
+    - salaam
+    - welcome
+    - I'm back
+    - back again
+    - returned
+    - here again
+    - hello again
+    - hi again
+    - hey again
+
+# =========================
+# GOODBYE
+# =========================
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - see ya
+    - take care
+    - later
+    - catch you later
+    - peace
+    - peace out
+    - cya
+    - ttyl
+    - talk to you later
+    - gotta go
+    - I'm leaving
+    - I'm out
+    - I'm done
+    - farewell
+    - au revoir
+    - adios
+    - ciao
+    - sayonara
+    - hasta la vista
+    - arrivederci
+    - auf wiedersehen
+    - good night
+    - night
+    - nighty night
+    - sweet dreams
+    - have a good one
+    - have a good day
+    - have a great day
+    - have a nice day
+    - have a wonderful day
+    - enjoy your day
+    - enjoy your meal
+    - enjoy your food
+    - thanks for everything
+    - thanks for your help
+    - thank you so much
+    - thanks a lot
+    - many thanks
+    - appreciate it
+    - I appreciate it
+    - grateful
+    - much appreciated
+    - thanks again
+    - that's all I need
+    - that's everything
+    - I'm finished
+    - I'm all set
+    - all done
+    - we're done
+    - order complete
+    - finish order
+    - complete order
+    - finalize order
+    - submit order
+    - place order
+    - confirm order
+    - proceed to checkout
+    - go to checkout
+    - ready to pay
+    - I'll pay now
+    - process payment
+    - pay now
+    - payment please
+    - bill please
+    - check please
+    - receipt please
+    - close order
+    - end order
+    - done ordering
+    - finished ordering
+    - complete my order
+    - finalize my order
+    - that wraps it up
+    - wrap it up
+    - send my order
+    - deliver my order
+    - I want to checkout
+    - proceed to payment
+    - I'm ready to pay
+    - take my money
+    - here's my payment
+    - process my order
+    - over and out
+    - signing off
+    - logging off
+    - disconnecting
+    - ending chat
+    - closing chat
+    - end conversation
+    - finish conversation
+    - done chatting
+    - finished chatting
+    - until next time
+    - see you next time
+    - come back later
+    - be back
+    - I'll be back
+    - returning later
+    - thank you
+    - thanks
+    - thankyou
+    - thx
+    - ty
+    - cheers
+    - checkout
+    - check out
+    - that's all
+    - done
+    - finished
+
+# =========================
+# LOOKUP TABLE
+# =========================
+
+- lookup: item_name
+  examples: |
+    - Original Recipe Chicken
+    - Hot & Crispy Chicken
+    - Popcorn Chicken
+    - Chicken Tenders (3 pcs)
+    - Chicken Tenders (6 pcs)
+    - Zinger Burger
+    - Classic Chicken Burger
+    - Tower Burger
+    - Mighty Zinger
+    - Regular Fries
+    - Large Fries
+    - Coleslaw
+    - Mashed Potatoes
+    - Corn on the Cob
+    - Coca Cola
+    - Pepsi
+    - Mountain Dew
+    - Iced Tea
+    - Bottled Water
+    - Chocolate Lava Cake
+    - Ice Cream Sundae
+    - Apple Pie
+    - Zinger Combo
+    - Chicken Meal
+    - Family Bucket
+    - Tender Combo
+    - Tower Combo
+
+# =========================
+# SYNONYMS
+# =========================
+
+- synonym: Zinger Burger
+  examples: |
+    - zinger
+    - zinger burger
+    - the zinger
+    - a zinger
+
+- synonym: Tower Burger
+  examples: |
+    - tower
+    - tower burger
+    - the tower
+    - a tower
+
+- synonym: Mighty Zinger
+  examples: |
+    - mighty
+    - mighty zinger
+    - the mighty
+    - big zinger
+
+- synonym: Regular Fries
+  examples: |
+    - fries
+    - small fries
+    - regular fries
+    - normal fries
+
+- synonym: Large Fries
+  examples: |
+    - large fries
+    - big fries
+    - extra fries
+
+- synonym: Coca Cola
+  examples: |
+    - coke
+    - coca cola
+    - cola
+
+- synonym: Pepsi
+  examples: |
+    - pepsi
+    - pepsi cola
+
+- synonym: Popcorn Chicken
+  examples: |
+    - popcorn
+    - popcorn chicken
+    - popcorn bites
+
+- synonym: Original Recipe Chicken
+  examples: |
+    - original
+    - original recipe
+    - original chicken
+    - classic chicken
+
+- synonym: Hot & Crispy Chicken
+  examples: |
+    - hot crispy
+    - hot and crispy
+    - crispy chicken
+    - hot chicken

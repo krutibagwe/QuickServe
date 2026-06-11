@@ -1,0 +1,111 @@
+version: "3.1"
+
+rules:
+
+# =========================
+# Fallback Handling
+# =========================
+
+- rule: Handle low confidence fallback
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback
+
+# =========================
+# Greeting (Always respond)
+# =========================
+
+- rule: Greet user
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+# =========================
+# Goodbye (Always respond)
+# =========================
+
+- rule: Say goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+# =========================
+# Menu Request (Always respond)
+# =========================
+
+- rule: Show menu
+  steps:
+    - intent: ask_menu
+    - action: utter_show_menu
+
+# =========================
+# Recommendation Request (Always respond)
+# =========================
+
+- rule: Give recommendation
+  steps:
+    - intent: ask_recommendation
+    - action: utter_recommendation
+
+# =========================
+# Clear Order (Always respond)
+# =========================
+
+- rule: Confirm clear order
+  steps:
+    - intent: clear_order
+    - action: utter_clear_confirmation
+
+# =========================
+# Add Item (Always respond)
+# =========================
+
+- rule: Acknowledge add item
+  steps:
+    - intent: add_item
+    - action: utter_acknowledge_add
+
+# =========================
+# Remove Item (Always respond)
+# =========================
+
+- rule: Acknowledge remove item
+  steps:
+    - intent: remove_item
+    - action: utter_acknowledge_remove
+
+# =========================
+# Modify Item (Always respond)
+# =========================
+
+- rule: Acknowledge modify item
+  steps:
+    - intent: modify_item
+    - action: utter_acknowledge_modify
+
+# =========================
+# Replace Item (Always respond)
+# =========================
+
+- rule: Acknowledge replace item
+  steps:
+    - intent: replace_item
+    - action: utter_acknowledge_replace
+
+# =========================
+# Affirm (Always respond)
+# =========================
+
+- rule: Confirm affirm
+  steps:
+    - intent: affirm
+    - action: utter_confirm
+
+# =========================
+# Deny (Always respond)
+# =========================
+
+- rule: Confirm deny
+  steps:
+    - intent: deny
+    - action: utter_deny_response

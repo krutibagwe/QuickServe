@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuickServe Voice POS — Redesign Wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', 'Chalkboard SE', cursive; background: #f5f5f5; color: #333; font-size: 13px; }
+
+  /* ── Layout ── */
+  .page { display: flex; height: 100vh; overflow: hidden; }
+
+  /* ── LEFT PANEL ── */
+  .left-panel { flex: 1; display: flex; flex-direction: column; border-right: 2px dashed #999; background: #fafafa; overflow: hidden; }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel { width: 440px; flex-shrink: 0; display: flex; flex-direction: column; background: #fff; border-left: 2px solid #ccc; }
+
+  /* Wireframe element styles */
+  .wire-box { border: 2px solid #999; border-radius: 6px; background: #fff; }
+  .wire-box-dashed { border: 2px dashed #aaa; border-radius: 6px; background: #f5f5f5; }
+  .wire-pill { border: 2px solid #666; border-radius: 999px; padding: 4px 14px; background: #fff; display: inline-block; font-size: 11px; }
+  .wire-pill-filled { border-radius: 999px; padding: 4px 14px; background: #333; color: #fff; display: inline-block; font-size: 11px; }
+  .wire-btn { border: 2px solid #333; background: #fff; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-family: inherit; }
+  .wire-btn-primary { border: 2px solid #333; background: #333; color: #fff; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-family: inherit; }
+  .wire-circle { border-radius: 50%; border: 2px solid #666; display: flex; align-items: center; justify-content: center; }
+  .wire-input { border: 2px solid #999; border-radius: 4px; padding: 6px 10px; background: #fff; font-family: inherit; font-size: 12px; }
+
+  /* Labels / badges */
+  .badge-reuse { position: absolute; top: -9px; right: -6px; background: #4CAF50; color: #fff; padding: 2px 7px; border-radius: 3px; font-size: 10px; font-family: Arial, sans-serif; font-weight: bold; z-index: 10; white-space: nowrap; }
+  .badge-new   { position: absolute; top: -9px; right: -6px; background: #FF9800; color: #fff; padding: 2px 7px; border-radius: 3px; font-size: 10px; font-family: Arial, sans-serif; font-weight: bold; z-index: 10; white-space: nowrap; }
+  .label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .section-heading { font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: #333; }
+
+  /* Hatching pattern for image placeholders */
+  .hatch { background-image: repeating-linear-gradient(45deg, #ddd 0, #ddd 1px, transparent 0, transparent 50%); background-size: 8px 8px; background-color: #f0f0f0; }
+
+  /* Annotation callouts */
+  .annotation { background: #fffde7; border: 1px solid #f9a825; border-radius: 4px; padding: 5px 8px; font-size: 11px; color: #333; position: absolute; }
+  .annotation-arrow { font-size: 16px; color: #f9a825; }
+
+  /* Section dividers */
+  hr.wire { border: none; border-top: 2px dashed #ccc; margin: 8px 0; }
+
+  /* Status states */
+  .state-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; border: 2px solid #666; }
+  .state-dot.active { background: #333; }
+  .state-dot.pulse { background: #555; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{ opacity:1 } 50%{ opacity:0.3 } }
+
+  /* Tabs */
+  .tabs { display: flex; border-bottom: 2px solid #ccc; }
+  .tab { padding: 8px 14px; border: 2px solid #ccc; border-bottom: none; margin-right: -2px; background: #f5f5f5; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .tab.active { background: #fff; border-bottom: 2px solid #fff; color: #000; }
+
+  /* Page title banner */
+  .page-title-bar { background: #eee; border-bottom: 2px solid #ccc; padding: 6px 16px; font-size: 11px; color: #666; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .title-chip { border: 1px solid #999; border-radius: 4px; padding: 2px 8px; font-size: 10px; background: #fff; }
+
+  /* Scrollable zones */
+  .scroll-zone { overflow-y: auto; }
+  .scroll-hint { font-size: 10px; color: #999; text-align: center; padding: 3px 0; border-top: 1px dashed #ddd; }
+
+  /* Grid helpers */
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .flex-1 { flex: 1; }
+  .items-center { align-items: center; }
+  .justify-center { justify-content: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .p-3 { padding: 12px; }
+  .p-4 { padding: 16px; }
+  .mb-2 { margin-bottom: 8px; }
+  .mb-3 { margin-bottom: 12px; }
+  .relative { position: relative; }
+  .text-sm { font-size: 12px; }
+  .text-xs { font-size: 10px; }
+  .muted { color: #888; }
+  .bold { font-weight: bold; }
+  .text-center { text-align: center; }
+  .overflow-hidden { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     WIREFRAME: QuickServe Voice POS — Redesigned /order page
+     Approach: Balanced — better IA, persistent wake-word indicator,
+     tabbed right panel, improved empty states, framer-motion entries
+════════════════════════════════════════════════════════════ -->
+
+<div style="padding:6px 12px; background:#333; color:#fff; font-size:11px; font-family:Arial,sans-serif; display:flex; align-items:center; gap:12px;">
+  <strong>QuickServe — /order Redesign Wireframe</strong>
+  <span style="background:#FF9800;padding:2px 6px;border-radius:3px;font-size:10px;">[NEW]</span> = New component to create &nbsp;|&nbsp;
+  <span style="background:#4CAF50;padding:2px 6px;border-radius:3px;font-size:10px;">[REUSE]</span> = Reuse from codebase / shadcn
+  <span style="margin-left:auto; color:#ccc;">Responsive: flex-col on mobile, flex-row on md+</span>
+</div>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════════════
+       LEFT PANEL — Voice Assistant Canvas
+  ══════════════════════════════════════════════════════ -->
+  <div class="left-panel">
+
+    <!-- Top status bar -->
+    <!-- REUSABLE: WavyBackground from src/components/ui/wavy-background.tsx -->
+    <div class="relative" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+
+      <!-- Animated ambient background (sketch) -->
+      <div class="hatch" style="position:absolute; inset:0; opacity:0.18; z-index:0;"></div>
+      <div style="position:absolute; inset:0; z-index:0; background: repeating-linear-gradient(160deg, #ddd 0px, #eee 80px, #d8d8d8 160px); opacity:0.5;"></div>
+      <div style="position:absolute; bottom:0; left:0; right:0; height:40%; border-top:3px wavy #bbb; background: linear-gradient(to top, #e8e8e8, transparent); z-index:1; opacity:0.4;"></div>
+
+      <!-- ── TOP BAR: Logo + Wake Word Indicator ── -->
+      <div style="position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:2px dashed #ccc; background:rgba(255,255,255,0.85);">
+        <div style="font-size:15px; font-weight:bold; letter-spacing:0.08em;">⚡ QuickServe</div>
+
+        <!-- NEW: WakeWordBadge component -->
+        <div class="relative">
+          <span class="badge-new">[NEW] WakeWordBadge</span>
+          <div class="wire-box" style="padding:6px 12px; display:flex; align-items:center; gap:8px; border-color:#666;">
+            <span class="state-dot pulse"></span>
+            <span style="font-size:11px; font-weight:bold;">Listening for "Hello"...</span>
+            <!-- Annotation: only shown when wakeWordListening=true, hidden when isStreaming=true -->
+          </div>
+        </div>
+
+        <!-- Inactivity timer chip (NEW) -->
+        <div class="relative">
+          <span class="badge-new" style="right:-30px;">[NEW] IdleTimer</span>
+          <div class="wire-pill" style="font-size:11px; padding:5px 12px;">
+            ⏱ Session: 04:32
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MAIN VOICE AREA ── -->
+      <div style="position:relative; z-index:5; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+
+        <!-- State-aware status badge (AI SPEAKING / PROCESSING) -->
+        <!-- REUSABLE: Badge from @/components/ui/badge (shadcn) -->
+        <div class="relative mb-3">
+          <span class="badge-reuse">[REUSE] shadcn/Badge</span>
+          <div class="wire-pill" style="padding:6px 18px; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
+            <span class="state-dot active"></span>
+            HEARING YOU
+          </div>
+        </div>
+
+        <!-- ── Microphone Button (enlarged, centered) ── -->
+        <!-- REUSABLE: Custom mic button — keep from page.tsx  -->
+        <div class="relative" style="margin:12px 0;">
+          <span class="badge-reuse" style="top:-10px; right:-80px;">[REUSE] MicButton (page.tsx:583)</span>
+
+          <!-- Pulse rings (animated in real impl) -->
+          <div class="wire-circle" style="width:260px; height:260px; border-style:dashed; border-color:#bbb; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:0;"></div>
+          <div class="wire-circle" style="width:220px; height:220px; border-style:dashed; border-color:#aaa; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:0;"></div>
+
+          <!-- Main circle button -->
+          <div class="wire-circle" style="width:180px; height:180px; border:3px solid #333; background:#fff; position:relative; z-index:2;">
+            <div style="text-align:center;">
+              <div style="font-size:32px; margin-bottom:4px;">🎙</div>
+              <div style="font-size:10px; font-weight:bold; letter-spacing:0.05em;">LISTENING</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status label -->
+        <div style="margin:16px 0 4px; font-size:22px; font-weight:900; letter-spacing:0.04em; text-transform:uppercase;">I'M LISTENING</div>
+        <div style="font-size:12px; color:#666; max-width:320px; text-align:center; line-height:1.5;">Speak your order naturally. Pause when you're done.</div>
+
+        <!-- ── Voice Level Bar ── -->
+        <!-- REUSABLE: reuse existing VoiceLevel bar (page.tsx:628) -->
+        <div class="relative" style="margin-top:16px; width:280px;">
+          <span class="badge-reuse" style="top:-9px;">[REUSE] VoiceLevel (page.tsx:628)</span>
+          <div class="wire-box" style="height:10px; border-radius:999px; overflow:hidden; background:#eee;">
+            <div style="width:45%; height:100%; background:#333; border-radius:999px;"></div>
+          </div>
+          <div style="text-align:center; font-size:10px; color:#888; margin-top:3px;">Voice level</div>
+        </div>
+
+        <!-- ── Live Transcript Box (scrollable) ── -->
+        <!-- NEW: TranscriptScrollBox — replaces loose message list -->
+        <div class="relative" style="margin-top:20px; width:100%; max-width:480px;">
+          <span class="badge-new">[NEW] TranscriptScrollBox</span>
+
+          <div class="wire-box" style="border-radius:8px; overflow:hidden;">
+            <!-- User line -->
+            <div style="padding:8px 12px; border-bottom:1px dashed #ccc; background:#f5f5f5;">
+              <span style="font-size:10px; color:#888; margin-right:6px; text-transform:uppercase;">You:</span>
+              <span style="font-size:12px;">"I'd like a Margherita pizza and a Coke"</span>
+            </div>
+            <!-- AI line -->
+            <div style="padding:8px 12px; border-bottom:1px dashed #ccc; background:#fff;">
+              <span style="font-size:10px; color:#888; margin-right:6px; text-transform:uppercase;">AI:</span>
+              <span style="font-size:12px; font-style:italic;">"Great! I've added a Margherita pizza and Coke to your order. Anything else?"</span>
+            </div>
+            <!-- Partial live line -->
+            <div style="padding:6px 12px; background:#fefefe; display:flex; align-items:center; gap:6px;">
+              <span class="state-dot pulse" style="width:7px;height:7px;"></span>
+              <span style="font-size:11px; color:#999; font-style:italic;">"and also a garlic brea..."</span>
+              <span style="font-size:10px; color:#bbb;">(live)</span>
+            </div>
+            <div class="scroll-hint">↑ scroll for full history</div>
+          </div>
+        </div>
+
+      </div><!-- end main voice area -->
+
+      <!-- Annotation callouts -->
+      <div style="position:absolute; left:10px; bottom:100px; z-index:20;">
+        <div class="annotation" style="max-width:180px;">
+          ⚠ <strong>Fix #2:</strong> Wake word badge appears here only when <code>wakeWordListening=true</code>. Hidden when <code>isStreaming=true</code>.
+        </div>
+      </div>
+      <div style="position:absolute; left:10px; bottom:30px; z-index:20;">
+        <div class="annotation" style="max-width:200px;">
+          ⚠ <strong>Fix #6:</strong> TranscriptScrollBox has <code>max-h</code> + <code>overflow-y: auto</code> — no more content overflow on long sessions.
+        </div>
+      </div>
+
+    </div><!-- end WavyBackground wrapper -->
+  </div><!-- end left panel -->
+
+
+  <!-- ══════════════════════════════════════════════════════
+       RIGHT PANEL — Order, Menu & Conversation
+  ══════════════════════════════════════════════════════ -->
+  <!-- Note: width is responsive — w-full on mobile, w-[440px] on md+ -->
+  <div class="right-panel">
+
+    <!-- ── Header Row ── -->
+    <div style="padding:12px 16px; border-bottom:2px solid #ccc; background:#f5f5f5; display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
+      <div style="font-size:14px; font-weight:900; letter-spacing:0.06em; text-transform:uppercase;">Your Order</div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <!-- shadcn Select for language (replaces raw <select>) -->
+        <!-- REUSABLE: Select from @/components/ui/select (shadcn) + Tooltip for disabled state -->
+        <div class="relative">
+          <span class="badge-reuse" style="top:-9px; right:-4px;">[REUSE] shadcn/Select + Tooltip</span>
+          <div class="wire-box" style="padding:5px 12px; display:flex; align-items:center; gap:6px; min-width:100px; cursor:pointer;">
+            <span style="font-size:11px;">🌐 English</span>
+            <span style="margin-left:auto; font-size:10px;">▾</span>
+          </div>
+        </div>
+
+        <!-- Clear Order button (NEW) -->
+        <div class="relative">
+          <span class="badge-new" style="top:-9px; right:-4px;">[NEW] ClearOrderBtn</span>
+          <div class="wire-btn" style="padding:5px 10px; font-size:11px; color:#999; border-color:#ccc;">🗑 Clear</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tabs: Order | Menu | Conversation ── -->
+    <!-- NEW: RightPanelTabs — restructures the right panel to 3 tabs -->
+    <div class="relative" style="flex-shrink:0;">
+      <span class="badge-new" style="top:4px; right:8px; z-index:10;">[NEW] RightPanelTabs</span>
+      <div class="tabs">
+        <div class="tab active">🛒 Order (3)</div>
+        <div class="tab">🍽 Menu</div>
+        <div class="tab">💬 Chat</div>
+      </div>
+    </div>
+
+    <!-- ══════════ TAB: ORDER ══════════ -->
+    <div style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+
+      <!-- Order Items (scrollable) -->
+      <div class="scroll-zone" style="flex:1; padding:12px;">
+
+        <!-- ── Order Item Cards ── -->
+        <!-- NEW: AnimatedOrderItem wraps shadcn/Card with framer-motion entry animation -->
+        <!-- REUSABLE: Card from @/components/ui/card (shadcn) -->
+
+        <!-- Item 1 -->
+        <div class="relative mb-2">
+          <span class="badge-new">[NEW] AnimatedOrderItem (framer-motion)</span>
+          <div class="wire-box" style="padding:10px 12px; border-radius:8px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <!-- Category icon (replaces hardcoded 🍔) -->
+                <!-- NEW: CategoryIcon lookup map -->
+                <div class="relative">
+                  <span class="badge-new" style="top:-9px; left:0; right:auto;">[NEW] CategoryIcon</span>
+                  <div class="wire-circle" style="width:36px;height:36px;border-color:#999;">🍕</div>
+                </div>
+                <div>
+                  <div style="font-weight:bold; font-size:13px;">Margherita Pizza</div>
+                  <div style="font-size:10px; color:#888; text-transform:capitalize;">Pizza • Popular ⭐</div>
+                </div>
+              </div>
+              <div style="font-weight:bold; font-size:14px;">$12.99</div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px dashed #ddd;">
+              <span style="font-size:11px; color:#666;">Qty</span>
+              <!-- REUSABLE: shadcn/Button for quantity controls (min 44px touch target) -->
+              <div class="relative">
+                <span class="badge-reuse" style="top:-9px; right:-4px;">[REUSE] shadcn/Button (icon, 44px)</span>
+                <div style="display:flex; align-items:center; gap:4px;">
+                  <div class="wire-btn" style="padding:8px 12px; font-size:14px; min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;">−</div>
+                  <div style="width:32px; text-align:center; font-weight:bold;">1</div>
+                  <div class="wire-btn" style="padding:8px 12px; font-size:14px; min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;">+</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative mb-2">
+          <div class="wire-box" style="padding:10px 12px; border-radius:8px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="wire-circle" style="width:36px;height:36px;border-color:#999;">🥤</div>
+                <div>
+                  <div style="font-weight:bold; font-size:13px;">Coca-Cola</div>
+                  <div style="font-size:10px; color:#888; text-transform:capitalize;">Drinks</div>
+                </div>
+              </div>
+              <div style="font-weight:bold; font-size:14px;">$2.99</div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px dashed #ddd;">
+              <span style="font-size:11px; color:#666;">Qty</span>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <div class="wire-btn" style="padding:8px 12px; font-size:14px; min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;">−</div>
+                <div style="width:32px; text-align:center; font-weight:bold;">2</div>
+                <div class="wire-btn" style="padding:8px 12px; font-size:14px; min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;">+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-hint">scroll for more items ↓</div>
+      </div>
+
+      <!-- ── Order Totals & Payment ── -->
+      <!-- REUSABLE: Separator from @/components/ui/separator (shadcn) -->
+      <div style="padding:12px 16px; border-top:2px solid #ccc; flex-shrink:0;">
+
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;">
+          <span style="color:#666;">Subtotal</span><span style="font-weight:bold;">$18.97</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+          <span style="color:#666;">Tax (8%)</span><span style="font-weight:bold;">$1.52</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding-top:8px; border-top:2px solid #ccc; margin-bottom:12px;">
+          <span style="font-size:15px; font-weight:900; text-transform:uppercase;">Total</span>
+          <span style="font-size:20px; font-weight:900;">$20.49</span>
+        </div>
+
+        <!-- REUSABLE: Button from @/components/ui/button (shadcn) -->
+        <div class="relative">
+          <span class="badge-reuse" style="top:-9px; right:-4px;">[REUSE] shadcn/Button (primary, full-width)</span>
+          <div class="wire-btn-primary" style="width:100%; text-align:center; padding:14px; font-size:14px; font-weight:bold; border-radius:8px; letter-spacing:0.05em; display:flex; align-items:center; justify-content:center; gap:8px;">
+            💳 Complete Payment
+          </div>
+        </div>
+
+        <!-- Annotation -->
+        <div class="annotation" style="position:relative; margin-top:8px; left:0; right:0;">
+          ⚠ <strong>Fix #7:</strong> Language select shows <code>Tooltip</code> "Cannot change language during active session" when disabled.
+        </div>
+      </div>
+
+    </div><!-- end order tab content -->
+
+  </div><!-- end right panel -->
+
+</div><!-- end .page -->
+
+<!-- ══════════════════════════════════════════════════════
+     SUPPLEMENTARY: Mobile layout preview (responsive fallback)
+══════════════════════════════════════════════════════ -->
+<div style="border-top:3px solid #333; padding:12px; background:#eee; font-family: 'Comic Sans MS', cursive;">
+  <div style="font-weight:bold; margin-bottom:8px; font-size:13px;">📱 Responsive Fallback (< md breakpoint)</div>
+  <div style="display:flex; gap:16px; flex-wrap:wrap;">
+
+    <!-- Mobile voice panel -->
+    <div style="width:220px;">
+      <div style="font-size:10px; color:#666; text-transform:uppercase; margin-bottom:4px;">Step 1 — Voice Canvas (stacked top)</div>
+      <div class="wire-box" style="padding:16px; text-align:center; border-radius:8px; height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+        <div class="wire-circle" style="width:80px;height:80px;border:2px solid #666;">🎙</div>
+        <div style="font-size:11px; font-weight:bold;">TAP TO ORDER</div>
+        <div class="wire-box" style="height:6px; width:100%; border-radius:99px; overflow:hidden; background:#eee;"><div style="width:30%;height:100%;background:#666;"></div></div>
+        <div style="font-size:10px; color:#888; max-width:160px; text-align:center;">Voice level bar + transcript below</div>
+      </div>
+    </div>
+
+    <!-- Mobile order panel -->
+    <div style="width:220px;">
+      <div style="font-size:10px; color:#666; text-transform:uppercase; margin-bottom:4px;">Step 2 — Order Panel (stacked below)</div>
+      <div class="wire-box" style="border-radius:8px; overflow:hidden; height:200px;">
+        <div style="background:#f5f5f5; border-bottom:2px dashed #ccc; padding:8px 12px; font-size:11px; font-weight:bold;">YOUR ORDER</div>
+        <div class="tabs" style="font-size:10px;">
+          <div class="tab active" style="padding:5px 8px;">🛒 Order</div>
+          <div class="tab" style="padding:5px 8px;">🍽 Menu</div>
+          <div class="tab" style="padding:5px 8px;">💬 Chat</div>
+        </div>
+        <div style="padding:8px; font-size:11px;">
+          <div class="wire-box-dashed" style="padding:8px; margin-bottom:6px;">Item 1 · Margherita Pizza · $12.99</div>
+          <div class="wire-box-dashed" style="padding:8px;">Item 2 · Coca-Cola × 2 · $5.98</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Annotation -->
+    <div style="max-width:200px;">
+      <div class="annotation" style="position:relative; top:0; left:0;">
+        ⚠ <strong>Fix #3:</strong> On mobile, panels stack vertically (<code>flex-col</code>). Voice area takes top 45vh. Order panel takes remaining 55vh and is fully scrollable.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     KEY CHANGES SUMMARY
+══════════════════════════════════════════════════════ -->
+<div style="padding:12px 16px; border-top:3px solid #999; background:#fff; font-family:'Comic Sans MS',cursive;">
+  <div style="font-weight:bold; font-size:13px; margin-bottom:8px;">📋 Key Redesign Changes vs Current Implementation</div>
+  <table style="border-collapse:collapse; width:100%; font-size:11px;">
+    <thead>
+      <tr style="background:#eee;">
+        <th style="padding:5px 8px; border:1px solid #ccc; text-align:left;">#</th>
+        <th style="padding:5px 8px; border:1px solid #ccc; text-align:left;">What Changed</th>
+        <th style="padding:5px 8px; border:1px solid #ccc; text-align:left;">Why</th>
+        <th style="padding:5px 8px; border:1px solid #ccc; text-align:left;">Component</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:5px 8px;border:1px solid #ccc;">1</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>Wake Word Badge</strong> in header</td><td style="padding:5px 8px;border:1px solid #ccc;">Users need to know the system is listening</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#FF9800;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[NEW]</span> WakeWordBadge</td></tr>
+      <tr style="background:#f9f9f9;"><td style="padding:5px 8px;border:1px solid #ccc;">2</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>Tabbed right panel</strong> (Order / Menu / Chat)</td><td style="padding:5px 8px;border:1px solid #ccc;">Reduces right panel clutter, conversation accessible</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#FF9800;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[NEW]</span> RightPanelTabs</td></tr>
+      <tr><td style="padding:5px 8px;border:1px solid #ccc;">3</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>Transcript ScrollBox</strong> in left panel</td><td style="padding:5px 8px;border:1px solid #ccc;">Prevents overflow on long sessions</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#FF9800;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[NEW]</span> TranscriptScrollBox</td></tr>
+      <tr style="background:#f9f9f9;"><td style="padding:5px 8px;border:1px solid #ccc;">4</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>Animated order items</strong> with framer-motion</td><td style="padding:5px 8px;border:1px solid #ccc;">Voice ↔ cart cause-and-effect feedback loop</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#FF9800;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[NEW]</span> AnimatedOrderItem</td></tr>
+      <tr><td style="padding:5px 8px;border:1px solid #ccc;">5</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>shadcn/Select</strong> replaces raw &lt;select&gt;</td><td style="padding:5px 8px;border:1px solid #ccc;">Design system consistency + Tooltip when disabled</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#4CAF50;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[REUSE]</span> shadcn/Select + Tooltip</td></tr>
+      <tr style="background:#f9f9f9;"><td style="padding:5px 8px;border:1px solid #ccc;">6</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>shadcn/Button</strong> replaces raw &lt;button&gt;</td><td style="padding:5px 8px;border:1px solid #ccc;">Consistent focus, hover, disabled states</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#4CAF50;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[REUSE]</span> shadcn/Button</td></tr>
+      <tr><td style="padding:5px 8px;border:1px solid #ccc;">7</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>CategoryIcon map</strong> replaces hardcoded 🍔</td><td style="padding:5px 8px;border:1px solid #ccc;">Accurate visual context per food category</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#FF9800;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[NEW]</span> CategoryIcon</td></tr>
+      <tr style="background:#f9f9f9;"><td style="padding:5px 8px;border:1px solid #ccc;">8</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>44px touch targets</strong> on qty buttons</td><td style="padding:5px 8px;border:1px solid #ccc;">WCAG 2.5.5 / POS kiosk accessibility</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#4CAF50;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[REUSE]</span> shadcn/Button (icon size)</td></tr>
+      <tr><td style="padding:5px 8px;border:1px solid #ccc;">9</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>Responsive layout</strong> (flex-col on mobile)</td><td style="padding:5px 8px;border:1px solid #ccc;">Works on tablets + smaller kiosk screens</td><td style="padding:5px 8px;border:1px solid #ccc;">Tailwind <code>md:flex-row</code> + <code>md:w-[440px]</code></td></tr>
+      <tr style="background:#f9f9f9;"><td style="padding:5px 8px;border:1px solid #ccc;">10</td><td style="padding:5px 8px;border:1px solid #ccc;"><strong>Session idle timer</strong> + Clear Order button</td><td style="padding:5px 8px;border:1px solid #ccc;">Public kiosk hygiene — auto-reset on inactivity</td><td style="padding:5px 8px;border:1px solid #ccc;"><span style="background:#FF9800;color:#fff;padding:1px 5px;border-radius:2px;font-size:10px;">[NEW]</span> IdleTimer + ClearOrderBtn</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
